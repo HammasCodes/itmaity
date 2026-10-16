@@ -1,0 +1,116 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import ArrowIcon from '../icons/ArrowIcon.astro';
+import ContactField from './islands/ContactField';
+import MagneticLink from './islands/MagneticLink';
+import { brand } from '../data/content.ts';
+---
+
+<section id="contact" class="relative py-28 md:py-36">
+  <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+    <div class="relative overflow-hidden rounded-[32px] border border-line bg-bg-raised p-8 md:p-16">
+      <div class="absolute inset-0" aria-hidden="true">
+        <ContactField client:visible />
+      </div>
+
+      <div class="relative z-10 grid gap-14 lg:grid-cols-[1fr_1fr]">
+        <div>
+          <SectionHeading
+            index="07"
+            eyebrow="Let's build"
+            title="Have an idea? Let's make it real."
+            description="Tell us what you're building and we'll help you turn it into a scalable digital product."
+          />
+
+          <dl class="mt-10 space-y-5">
+            <div>
+              <dt class="font-mono text-[11px] uppercase tracking-wide text-ink-dim">Email</dt>
+              {brand.emails.map((email) => (
+                <dd>
+                  <a href={`mailto:${email}`} class="inline-block text-sm leading-[26px] text-ink-muted transition-colors hover:text-ink">{email}</a>
+                </dd>
+              ))}
+            </div>
+            <div>
+              <dt class="font-mono text-[11px] uppercase tracking-wide text-ink-dim">Phone</dt>
+              {brand.phones.map((phone) => (
+                <dd>
+                  <a href={`tel:${phone.replace(/-/g, '')}`} class="inline-block text-sm leading-[26px] text-ink-muted transition-colors hover:text-ink">{phone}</a>
+                </dd>
+              ))}
+            </div>
+            <div>
+              <dt class="font-mono text-[11px] uppercase tracking-wide text-ink-dim">Studio</dt>
+              <dd class="max-w-xs text-sm leading-relaxed text-ink-muted">{brand.legalAddress}</dd>
+            </div>
+          </dl>
+
+          <div class="mt-10 w-fit">
+            <MagneticLink client:visible href={brand.whatsapp} label="Chat on WhatsApp" external />
+          </div>
+        </div>
+
+        <form
+          id="contact-form"
+          data-to-email={brand.emails[0]}
+          class="space-y-4 rounded-3xl border border-line bg-panel p-7"
+        >
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="first-name" class="text-xs font-medium text-ink-muted">First name</label>
+              <input id="first-name" name="first-name" type="text" required
+                class="mt-2 w-full rounded-xl border border-line bg-panel px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-accent-soft" />
+            </div>
+            <div>
+              <label for="last-name" class="text-xs font-medium text-ink-muted">Last name</label>
+              <input id="last-name" name="last-name" type="text"
+                class="mt-2 w-full rounded-xl border border-line bg-panel px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-accent-soft" />
+            </div>
+          </div>
+          <div>
+            <label for="email" class="text-xs font-medium text-ink-muted">Email</label>
+            <input id="email" name="email" type="email" required
+              class="mt-2 w-full rounded-xl border border-line bg-panel px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-accent-soft" />
+          </div>
+          <div>
+            <label for="subject" class="text-xs font-medium text-ink-muted">Subject</label>
+            <input id="subject" name="subject" type="text" required
+              class="mt-2 w-full rounded-xl border border-line bg-panel px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-accent-soft" />
+          </div>
+          <div>
+            <label for="message" class="text-xs font-medium text-ink-muted">Your message</label>
+            <textarea id="message" name="message" rows="4" required
+              class="mt-2 w-full resize-none rounded-xl border border-line bg-panel px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-accent-soft"></textarea>
+          </div>
+          <button
+            type="submit"
+            class="btn w-full items-center justify-center gap-2 rounded-xl bg-white-btn px-5 py-3.5 text-sm font-medium text-btn-ink transition-opacity hover:opacity-90"
+          >
+            Submit form
+            <ArrowIcon />
+          </button>
+          <p class="text-center text-[11px] text-ink-dim">Opens your email app with the message prefilled.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const targetEmail = form.dataset.toEmail ?? '';
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const first = data.get('first-name') || '';
+      const last = data.get('last-name') || '';
+      const email = data.get('email') || '';
+      const subject = data.get('subject') || 'Project enquiry';
+      const message = data.get('message') || '';
+      const body = `Name: ${first} ${last}\nEmail: ${email}\n\n${message}`;
+      const mailto = `mailto:${targetEmail}?subject=${encodeURIComponent(String(subject))}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+    });
+  }
+</script>

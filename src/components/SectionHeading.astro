@@ -1,0 +1,53 @@
+---
+import SplitText from '@/components/bits/SplitText';
+import DecryptedText from '@/components/bits/DecryptedText';
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  index?: string;
+  align?: 'left' | 'center';
+  size?: 'xl' | 'lg';
+}
+
+const { eyebrow, title, description, index, align = 'left', size = 'xl' } = Astro.props;
+const isCenter = align === 'center';
+const titleSize =
+  size === 'xl'
+    ? 'text-[clamp(2.4rem,5.6vw,4.8rem)] leading-[1.0] tracking-[-0.045em]'
+    : 'text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.04] tracking-[-0.04em]';
+---
+
+<div class={`max-w-3xl ${isCenter ? 'mx-auto text-center' : ''}`} data-parallax>
+  <Eyebrow index={index}>
+    <DecryptedText
+      client:visible
+      text={eyebrow}
+      animateOn="view"
+      sequential
+      speed={35}
+      characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+      encryptedClassName="text-ink-dim"
+    />
+  </Eyebrow>
+  <SplitText
+    client:visible={{ rootMargin: "600px" }}
+    tag="h2"
+    text={title}
+    splitType="words"
+    delay={60}
+    duration={1.1}
+    ease="power3.out"
+    from={{ opacity: 0, y: 34, filter: 'blur(10px)' }}
+    to={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+    threshold={0.2}
+    rootMargin="-40px"
+    textAlign={isCenter ? 'center' : 'left'}
+    className={`mt-6 block! overflow-visible! font-medium text-ink text-balance ${titleSize}`}
+  />
+  {description && (
+    <p class="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-ink-muted">{description}</p>
+  )}
+</div>

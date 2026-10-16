@@ -1,0 +1,42 @@
+---
+import ArrowIcon from '../icons/ArrowIcon.astro';
+import { brand, nav } from '../data/content.ts';
+---
+
+<div
+  id="sticky-nav"
+  class="pointer-events-none invisible fixed inset-x-0 top-4 z-40 flex justify-center px-4 opacity-0 transition-[opacity,visibility] duration-300 data-[shown]:visible data-[shown]:opacity-100"
+>
+  <nav
+    class="glass pointer-events-auto flex w-full max-w-3xl items-center gap-4 rounded-full px-5 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
+    aria-label="Sticky"
+  >
+    <a href="#top" class="text-sm font-extrabold tracking-wide text-ink">{brand.name}</a>
+    <div class="hidden flex-1 items-center justify-center gap-6 md:flex">
+      {nav.map((item) => (
+        <a href={item.href} class="text-xs font-medium text-ink-muted transition-colors hover:text-ink">{item.label}</a>
+      ))}
+    </div>
+    <a
+      href="#contact"
+      class="ml-auto flex items-center gap-2 rounded-full bg-white-btn px-4 py-2 text-xs font-medium text-btn-ink transition-opacity hover:opacity-90"
+    >
+      Get Started
+      <ArrowIcon />
+    </a>
+  </nav>
+</div>
+
+<script>
+  // The hero is pinned (it stays in the viewport while content rises over it),
+  // so visibility is tied to scroll distance rather than hero intersection.
+  // The wrapper spans the full width and stays pointer-events: none; only the
+  // pill takes input, and visibility (not just opacity) keeps the hidden pill
+  // from swallowing clicks on the hero's own nav.
+  const bar = document.getElementById('sticky-nav');
+  if (bar) {
+    const update = () => bar.toggleAttribute('data-shown', window.scrollY > window.innerHeight * 0.6);
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>

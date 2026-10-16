@@ -1,0 +1,49 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import MissionReveal from './islands/MissionReveal';
+import TeamPixels from './islands/TeamPixels';
+import { mission, vision, aboutStats } from '../data/content.ts';
+---
+
+<section id="about" class="relative py-28 md:py-40">
+  <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+    <SectionHeading
+      index="05"
+      eyebrow="Who we are"
+      title="More than a service provider. Your digital growth partner."
+      description="We combine engineering discipline with creative thinking to deliver scalable IT solutions, from website development to AI automation."
+    />
+
+    <div class="mt-20 grid gap-10 border-t border-line pt-10 md:mt-28 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-16">
+      <p class="font-mono text-[11px] tracking-[0.2em] text-accent-soft uppercase">Our mission</p>
+      <MissionReveal client:visible={{ rootMargin: "600px" }} text={mission} />
+    </div>
+
+    <div class="mt-16 grid gap-10 border-t border-line pt-10 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-16">
+      <p class="font-mono text-[11px] tracking-[0.2em] text-accent-soft uppercase">Our vision</p>
+      <p class="max-w-3xl text-[clamp(1.1rem,1.6vw,1.3rem)] leading-relaxed text-ink-muted">{vision}</p>
+    </div>
+
+    <dl class="about-stats mt-16 grid gap-x-10 gap-y-8 border-t border-line pt-10 sm:grid-cols-3">
+      {aboutStats.map((stat) => (
+        <div class="reveal-item">
+          <dt class="font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">{stat.label}</dt>
+          <dd class="mt-3 text-[clamp(2rem,3.6vw,3rem)] leading-none font-medium tracking-[-0.045em] text-ink">{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="mt-28">
+      <div class="mb-10 flex items-end justify-between gap-6">
+        <p class="font-mono text-[11px] tracking-[0.2em] text-ink-dim uppercase">Our team</p>
+        <p class="hidden text-xs text-ink-dim md:block">Hover a card to meet them</p>
+      </div>
+      <TeamPixels client:visible />
+    </div>
+  </div>
+</section>
+
+<script>
+  import { revealGroup } from '../scripts/reveal.ts';
+  revealGroup(document.querySelector('.about-stats'), { stepMs: 90 });
+</script>

@@ -1,0 +1,20 @@
+---
+interface Props {
+  index?: string;
+}
+
+const { index } = Astro.props;
+---
+
+<p class="inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-panel/60 py-1.5 pr-4 pl-2.5 font-mono text-[11px] tracking-[0.2em] text-ink-muted uppercase">
+  <span class="eyebrow-dot relative flex h-2 w-2 items-center justify-center" aria-hidden="true">
+    <span class="absolute inset-0 rounded-full bg-accent-soft/40"></span>
+    <span class="relative h-1.5 w-1.5 rounded-full bg-accent-soft"></span>
+  </span>
+  {index && (
+    <span class="text-accent-soft">
+      {index}<span class="mx-1.5 text-ink-dim">/</span>
+    </span>
+  )}
+  <slot />
+</p>

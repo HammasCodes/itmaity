@@ -1,0 +1,14 @@
+---
+import StatsBand from './islands/StatsBand';
+---
+
+<section aria-label="ITMAITY in numbers" class="relative border-y border-line bg-bg-raised">
+  <div class="mx-auto max-w-[1440px]">
+    <StatsBand client:idle />
+  </div>
+</section>
+
+<script>
+  import { revealGroup } from '../scripts/reveal.ts';
+  revealGroup(document.querySelector('.stats-band'), { stepMs: 70 });
+</script>

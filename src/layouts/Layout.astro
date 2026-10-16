@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+import Cursor from '@/components/Cursor.astro';
+import { heroPosterAvif, HERO_VIDEO_ORIGIN } from '@/components/heroMedia';
+// Same file the @fontsource CSS references, so Vite emits it once and the
+// preload is reused by the @font-face request rather than fetched twice.
+import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'ITMAITY | Software, Digital and Systems, Engineered to Grow',
+  description = 'ITMAITY builds high-performance websites, mobile apps, enterprise software and AI systems for growing businesses, backed by Pan-India IT infrastructure and round the clock support.',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" class="anim">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <meta name="theme-color" content="#050507" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- The hero entrance waits on document.fonts.ready, and the poster is the
+         LCP element: fetch both at the highest priority. -->
+    <link rel="preload" href={heroPosterAvif.src} as="image" type="image/avif" fetchpriority="high" />
+    <link rel="preload" href={jakartaLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="dns-prefetch" href={HERO_VIDEO_ORIGIN} />
+
+    <script is:inline>
+      /* Entrance arming: must run synchronously, before paint, so there is
+         no flash of unanimated content. Ported from design-prompt.md §10A. */
+      (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.remove('anim');
+          return;
+        }
+        document.documentElement.classList.add('js-reveal');
+
+        var started = false;
+        var bootTimer = null;
+
+        function clean() {
+          document.documentElement.classList.remove('anim', 'go');
+          document.removeEventListener('animationend', onEnd, true);
+        }
+
+        function onEnd(e) {
+          if (e.animationName === 'pillIn' && e.target.classList && e.target.classList.contains('btn-ghost')) {
+            clean();
+          }
+        }
+
+        function start() {
+          if (started) return;
+          started = true;
+          if (bootTimer) clearTimeout(bootTimer);
+          document.addEventListener('animationend', onEnd, true);
+          setTimeout(clean, 2600);
+          document.documentElement.classList.add('go');
+        }
+
+        function boot() {
+          bootTimer = setTimeout(start, 900);
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(start, start);
+          } else {
+            start();
+          }
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', boot);
+        } else {
+          boot();
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+    <Cursor />
+  </body>
+</html>

@@ -1,0 +1,91 @@
+---
+import { getImage } from 'astro:assets';
+import SectionHeading from './SectionHeading.astro';
+import WorkIndex from './islands/WorkIndex';
+import WorkWall from './islands/WorkWall';
+import NetworkRadar from './islands/NetworkRadar';
+import type { WorkShots } from './islands/workShots';
+import { networking } from '../data/content.ts';
+
+// Screenshots of each client's live landing page, captured from the URLs
+// linked on the original itmaity.com/our-work page.
+const modules = import.meta.glob<{ default: ImageMetadata }>('../assets/work/*.webp', { eager: true });
+const shots: WorkShots = {};
+for (const [path, mod] of Object.entries(modules)) {
+  const slug = path.split('/').pop()!.replace('.webp', '');
+  const [wall, preview] = await Promise.all([
+    getImage({ src: mod.default, width: 640, format: 'webp', quality: 72 }),
+    getImage({ src: mod.default, width: 1100, format: 'webp', quality: 78 }),
+  ]);
+  shots[slug] = { wall: wall.src, preview: preview.src };
+}
+const liveCount = Object.keys(shots).length;
+---
+
+<section id="work" class="relative py-28 md:py-40">
+  <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+    <SectionHeading
+      index="02"
+      eyebrow="Our work"
+      title="Live platforms, not mockups."
+      description="Enterprise billing systems, healthcare portals and mobile applications engineered to scale real businesses. Every frame below is a client site running today."
+    />
+  </div>
+
+  <div class="relative mt-16 h-[min(78vh,720px)] min-h-[460px] overflow-hidden border-y border-line bg-bg md:mt-20">
+    <WorkWall client:visible={{ rootMargin: "800px" }} shots={shots} />
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 px-6 pb-6 md:px-10 md:pb-8">
+      <p class="rounded-full border border-line-strong bg-bg/90 px-4 py-2 font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase backdrop-blur">
+        <span class="text-accent-soft">{liveCount}</span> live client platforms
+      </p>
+      <p class="hidden rounded-full border border-line-strong bg-bg/90 px-4 py-2 font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase backdrop-blur md:block">
+        Hover a frame to bring it into focus
+      </p>
+    </div>
+  </div>
+
+  <div class="mx-auto mt-20 max-w-[1280px] px-6 md:px-10">
+    <WorkIndex client:visible shots={shots} />
+  </div>
+
+  <div class="mx-auto mt-32 max-w-[1280px] px-6 md:px-10">
+    <div class="grid items-start gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-20">
+      <div>
+        <div class="relative aspect-square w-full max-w-[520px] overflow-hidden rounded-[28px] border border-line bg-bg-raised">
+          <NetworkRadar client:visible />
+          <div class="pointer-events-none absolute inset-x-6 bottom-6 flex items-end justify-between font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">
+            <span><span class="text-accent-soft">{networking.locations.length}</span> sites tracked</span>
+            <span>Pan-India</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <SectionHeading eyebrow="Field infrastructure" title={networking.heading} description={networking.intro} size="lg" />
+
+        <div class="mt-10 flex items-center justify-between gap-6 border-y border-line-strong py-6">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">Featured deployment</p>
+            <p class="mt-2 text-[clamp(1.25rem,2.2vw,1.6rem)] font-medium tracking-[-0.03em] text-ink">{networking.featured}</p>
+          </div>
+          <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-accent-soft" aria-hidden="true"></span>
+        </div>
+
+        <ol class="locations mt-6">
+          {networking.locations.map((loc, i) => (
+            <li class="reveal-item relative flex items-baseline gap-5 py-4">
+              <span class="w-7 shrink-0 font-mono text-[11px] text-ink-dim">{String(i + 1).padStart(2, '0')}</span>
+              <span class="text-[1.02rem] text-ink-muted">{loc}</span>
+              <span class="draw-line absolute inset-x-0 bottom-0 h-px bg-line" aria-hidden="true"></span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { revealGroup } from '../scripts/reveal.ts';
+  revealGroup(document.querySelector('.locations'), { stepMs: 45 });
+</script>

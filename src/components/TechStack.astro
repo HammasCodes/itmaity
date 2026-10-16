@@ -1,0 +1,17 @@
+---
+import TechVelocity from './islands/TechVelocity';
+import Eyebrow from './Eyebrow.astro';
+---
+
+<section aria-labelledby="stack-title" class="relative overflow-hidden border-y border-line bg-bg-raised py-20 md:py-28">
+  <div class="mx-auto mb-12 flex max-w-[1280px] flex-col gap-4 px-6 md:mb-16 md:flex-row md:items-end md:justify-between md:px-10">
+    <div>
+      <Eyebrow>Capabilities</Eyebrow>
+      <h2 id="stack-title" class="mt-4 text-[clamp(1.6rem,2.6vw,2.1rem)] font-medium tracking-[-0.03em] text-ink">Our tech stack</h2>
+    </div>
+    <p class="max-w-sm text-sm leading-relaxed text-ink-muted">
+      Modern, reliable technologies behind every scalable, high-performance build. Scroll faster and it keeps up.
+    </p>
+  </div>
+  <TechVelocity client:visible />
+</section>

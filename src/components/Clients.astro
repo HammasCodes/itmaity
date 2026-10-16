@@ -1,0 +1,13 @@
+---
+import ClientLoop from './islands/ClientLoop';
+import Eyebrow from './Eyebrow.astro';
+---
+
+<section aria-labelledby="clients-title" class="relative py-20 md:py-24">
+  <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+    <div id="clients-title"><Eyebrow>Trusted partnerships</Eyebrow></div>
+  </div>
+  <div class="mt-10">
+    <ClientLoop client:visible />
+  </div>
+</section>

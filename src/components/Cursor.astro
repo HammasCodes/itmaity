@@ -1,0 +1,39 @@
+---
+// A precise dot with a trailing ring. Over links and buttons the ring swells
+// and inverts what's beneath it; over elements with `data-cursor="Label"` it
+// becomes a solid disc carrying that word. Fine pointers only; touch devices
+// keep the native behaviour.
+//
+// Plain script rather than a React island: this runs on every page load, and
+// as an island it pulled the whole React runtime onto the critical path.
+//
+// Ring and dot are each `fixed` (no wrapper): mix-blend-mode only blends with
+// the page when the element isn't nested inside its own stacking context.
+---
+
+<div
+  id="cursor-ring"
+  aria-hidden="true"
+  class="pointer-events-none fixed top-0 left-0 z-9999 flex items-center justify-center rounded-full transition-[width,height,background-color,border-color,opacity] duration-500 ease-[cubic-bezier(.16,1,.3,1)]"
+  style="visibility: hidden; width: 34px; height: 34px; opacity: 0; border: 1px solid transparent; background-color: transparent; mix-blend-mode: normal;"
+>
+  <span
+    id="cursor-label"
+    class="font-mono text-[10px] font-medium tracking-[0.16em] text-btn-ink uppercase transition-opacity duration-300"
+    style="opacity: 0;"></span>
+</div>
+<div
+  id="cursor-dot"
+  aria-hidden="true"
+  class="pointer-events-none fixed top-0 left-0 z-9999 h-1.5 w-1.5 rounded-full bg-white mix-blend-difference transition-opacity duration-300"
+  style="visibility: hidden; opacity: 0;"
+>
+</div>
+
+<script>
+  // Loaded after the poster paint: the cursor is not needed for first render,
+  // and this keeps GSAP off the critical path.
+  import { afterPosterPaint } from '../scripts/after-paint.ts';
+  afterPosterPaint().then(() => import('../scripts/cursor.ts'));
+</script>
+

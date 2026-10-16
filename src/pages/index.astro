@@ -1,0 +1,63 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyNav from '../components/StickyNav.astro';
+import Hero from '../components/Hero.astro';
+import Stats from '../components/Stats.astro';
+import Capabilities from '../components/Capabilities.astro';
+import OurWork from '../components/OurWork.astro';
+import Pricing from '../components/Pricing.astro';
+import TechStack from '../components/TechStack.astro';
+import Clients from '../components/Clients.astro';
+import Hardware from '../components/Hardware.astro';
+import About from '../components/About.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <div id="top"></div>
+  <StickyNav />
+  <Hero />
+
+  <!-- Content rises over the pinned hero; each panel emerges as a card. -->
+  <div class="relative z-10">
+    <div data-panel class="panel bg-bg">
+      <Stats />
+      <Capabilities />
+    </div>
+    <div data-panel class="panel bg-bg-raised">
+      <OurWork />
+    </div>
+    <div data-panel class="panel bg-bg">
+      <Pricing />
+    </div>
+    <div data-panel class="panel bg-bg-raised">
+      <TechStack />
+      <Clients />
+    </div>
+    <div data-panel class="panel bg-bg">
+      <Hardware />
+    </div>
+    <div data-panel class="panel bg-bg-raised">
+      <About />
+    </div>
+    <div data-panel class="panel bg-bg">
+      <Faq />
+      <Contact />
+    </div>
+    <div data-panel class="panel bg-bg-raised">
+      <Footer />
+    </div>
+  </div>
+
+  <script>
+    // Smooth scroll and the scroll choreography are not needed for the first
+    // paint; load them right after it so they never compete with the LCP image.
+    import { afterPosterPaint } from '../scripts/after-paint.ts';
+    afterPosterPaint().then(() => {
+      import('../scripts/smooth-scroll.ts');
+      import('../scripts/section-reveal.ts');
+    });
+  </script>
+</Layout>
