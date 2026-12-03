@@ -22,6 +22,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 <!doctype html>
 <html lang="en" class="anim">
   <head>
+    <!-- Google tag (itmaity.info) -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-0KZ9FVNP9N"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-0KZ9FVNP9N');
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
@@ -36,8 +44,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <meta name="theme-color" content="#050507" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon-m.png" type="image/png" />
 
     <!-- The hero entrance waits on document.fonts.ready, and the poster is the
          LCP element: fetch both at the highest priority. -->

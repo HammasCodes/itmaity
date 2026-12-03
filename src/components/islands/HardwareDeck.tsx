@@ -66,7 +66,7 @@ export default function HardwareDeck() {
           delay={3600}
           cardRadius={24}
           dim={0.55}
-          theme="dark"
+          theme="light"
           onChange={setActive}
         >
           {hardware.map((item, i) => (

@@ -3,6 +3,8 @@ import SectionHeading from './SectionHeading.astro';
 import ArrowIcon from '../icons/ArrowIcon.astro';
 import ContactField from './islands/ContactField';
 import MagneticLink from './islands/MagneticLink';
+import ContactCommit from './islands/ContactCommit';
+import ContactSling from './islands/ContactSling';
 import { brand } from '../data/content.ts';
 ---
 
@@ -50,11 +52,12 @@ import { brand } from '../data/content.ts';
           </div>
         </div>
 
-        <form
-          id="contact-form"
-          data-to-email={brand.emails[0]}
-          class="space-y-4 rounded-3xl border border-line bg-panel p-7"
-        >
+        <div>
+          <form
+            id="contact-form"
+            data-to-email={brand.emails[0]}
+            class="space-y-4 rounded-3xl border border-line bg-white p-7"
+          >
           <div class="grid grid-cols-2 gap-4">
             <div>
               <label for="first-name" class="text-xs font-medium text-ink-muted">First name</label>
@@ -89,8 +92,12 @@ import { brand } from '../data/content.ts';
             Submit form
             <ArrowIcon />
           </button>
-          <p class="text-center text-[11px] text-ink-dim">Opens your email app with the message prefilled.</p>
-        </form>
+            <p class="text-center text-[11px] text-ink-dim">Opens your email app with the message prefilled.</p>
+          </form>
+
+          <ContactCommit client:visible />
+          <ContactSling client:visible />
+        </div>
       </div>
     </div>
   </div>

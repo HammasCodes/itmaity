@@ -1,0 +1,50 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import ArrowIcon from '../icons/ArrowIcon.astro';
+
+const sites = [
+  {
+    domain: 'itmaity.com',
+    url: 'https://itmaity.com/',
+    title: 'Software, website and app development company in India',
+    description: 'ITMAITY, based in Raiganj, West Bengal, builds custom software, websites and mobile apps for businesses across India, from small shops and clinics to growing companies.',
+    services: ['Web development', 'App development', 'SEO and digital marketing', 'GST billing software', 'Pathology lab software'],
+    cta: 'Explore ITMAITY software and app development services',
+  },
+  {
+    domain: 'itmaity.in',
+    url: 'https://itmaity.in/',
+    title: 'IT software and web development company in Kolkata',
+    description: 'Looking for an IT partner in Kolkata? ITMAITY offers software and web development for businesses in Kolkata and PAN India.',
+    services: ['Software development', 'Web development', 'Kolkata', 'PAN India'],
+    cta: 'Visit ITMAITY software and web development in Kolkata',
+  },
+];
+---
+
+<section id="network" class="relative py-20 md:py-28">
+  <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+    <SectionHeading eyebrow="ITMAITY network" title="Software and web development across India." description="ITMAITY also operates at itmaity.com and itmaity.in. Pick the site that fits what you need." size="lg" />
+    <ul class="mt-12 grid gap-5 md:grid-cols-2">
+      {sites.map((site) => (
+        <li>
+          <a href={site.url} target="_blank" rel="noopener" class="group flex h-full flex-col rounded-3xl border border-line bg-panel p-8 transition-colors duration-300 hover:border-accent md:p-10">
+            <span class="flex items-center justify-between gap-4 font-mono text-[11px] tracking-[0.2em] text-accent uppercase">
+              {site.domain}
+              <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><ArrowIcon /></span>
+            </span>
+            <h3 class="mt-6 text-[clamp(1.3rem,2vw,1.7rem)] font-medium tracking-[-0.03em] text-balance text-ink">{site.title}</h3>
+            <p class="mt-4 leading-relaxed text-ink-muted">{site.description}</p>
+            <ul class="mt-6 mb-8 flex flex-wrap gap-2">
+              {site.services.map((service) => (
+                <li class="rounded-full border border-line-strong px-3 py-1 text-[13px] text-ink-muted">{service}</li>
+              ))}
+            </ul>
+            <span class="mt-auto font-medium text-accent">{site.cta}</span>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

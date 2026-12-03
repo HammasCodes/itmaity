@@ -44,7 +44,7 @@ export default function CapabilityIndex() {
     <div className="grid gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
       <div>
         <div
-          className="relative aspect-square w-full max-w-[540px] cursor-grab overflow-hidden rounded-[28px] border border-line bg-bg-raised active:cursor-grabbing"
+          className="relative aspect-square w-full max-w-[540px] cursor-grab overflow-hidden rounded-[28px] border border-line bg-white active:cursor-grabbing"
           data-cursor="Drag"
           onPointerDown={grab}
           onPointerUp={release}
@@ -62,9 +62,9 @@ export default function CapabilityIndex() {
               grayscale={false}
               dim={0.6}
               showInfo={false}
-              theme="dark"
-              accentColor="#a78bfa"
-              backgroundColor="#0b0b0e"
+              theme="light"
+              accentColor="#1456c8"
+              backgroundColor="#ffffff"
               onActiveChange={(_, index) => {
                 if (draggingRef.current) setActive(index % capabilities.length);
               }}

@@ -1,6 +1,7 @@
 ---
 import FooterWordmark from './islands/FooterWordmark';
 import { brand } from '../data/content.ts';
+import logo from '../assets/logo.webp';
 
 const usefulLinks = [
   { label: 'Our Work', href: '#work' },
@@ -17,7 +18,9 @@ const year = new Date().getFullYear();
   <div class="mx-auto max-w-[1280px] px-6 md:px-10">
     <div class="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
       <div>
-        <a href="#top" class="text-xl font-extrabold tracking-wide text-ink">{brand.name}</a>
+        <a href="#top" class="flex items-center" aria-label="ITMAITY home">
+          <img src={logo.src} width={logo.width} height={logo.height} alt="" aria-hidden="true" class="h-7 w-auto" />
+        </a>
         <p class="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">{brand.tagline}</p>
         <div class="mt-6 flex flex-wrap gap-3">
           {brand.social.map((s) => (

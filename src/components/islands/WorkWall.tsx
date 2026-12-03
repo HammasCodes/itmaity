@@ -35,7 +35,7 @@ export default function WorkWall({ shots }: { shots: WorkShots }) {
         fade={0}
         dim={0.45}
         grayscale
-        overlayColor="#050507"
+        overlayColor="#ffffff"
       />}
     </div>
   );

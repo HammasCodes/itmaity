@@ -1,13 +1,6 @@
 import PixelTransition from '@/components/bits/PixelTransition';
 import { team } from '@/data/content';
 
-const initials = (name: string) =>
-  name
-    .split(' ')
-    .map((n) => n[0])
-    .slice(0, 2)
-    .join('');
-
 export default function TeamPixels() {
   return (
     <ul className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-5 lg:items-start lg:overflow-visible lg:px-0 lg:pb-0">
@@ -17,27 +10,46 @@ export default function TeamPixels() {
             className="w-full! rounded-[22px]! border border-line"
             aspectRatio="128%"
             gridSize={12}
-            pixelColor="#a78bfa"
+            pixelColor="#1456c8"
             pattern="ripple"
             pixelAnimation="pop"
             pixelShape="square"
             animationStepDuration={0.35}
             trigger="hover"
             firstContent={
-              <div className="flex h-full flex-col justify-between bg-panel p-5">
-                <span className="font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="text-[clamp(3.5rem,6vw,5rem)] leading-none font-medium tracking-[-0.06em] text-ink">
-                  {initials(member.name)}
-                </span>
-                <span className="text-sm text-ink-muted">{member.name}</span>
+              <div className="relative h-full w-full overflow-hidden bg-panel">
+                <img
+                  src={member.photo.src}
+                  width={member.photo.width}
+                  height={member.photo.height}
+                  alt={member.name}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover object-top grayscale transition-[filter] duration-500 hover:grayscale-0"
+                />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-[linear-gradient(to_top,rgba(11,11,14,0.80),rgba(11,11,14,0))] p-4 pt-14">
+                  <span className="font-mono text-[11px] tracking-[0.14em] text-white/70 uppercase">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-right text-sm font-medium text-white">{member.name}</span>
+                </div>
               </div>
             }
             secondContent={
-              <div className="flex h-full flex-col justify-end bg-accent-soft p-5 text-btn-ink">
-                <span className="font-mono text-[11px] tracking-[0.14em] uppercase opacity-70">{member.role}</span>
-                <span className="mt-2 text-2xl leading-tight font-medium tracking-[-0.03em]">{member.name}</span>
+              <div className="relative h-full w-full overflow-hidden bg-panel text-white">
+                <img
+                  src={member.photo.src}
+                  width={member.photo.width}
+                  height={member.photo.height}
+                  alt={member.name}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover object-top"
+                />
+                <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end bg-[linear-gradient(to_top,rgba(11,11,14,0.85),rgba(11,11,14,0))] p-5 pt-16">
+                  <span className="font-mono text-[11px] tracking-[0.14em] uppercase opacity-80">{member.role}</span>
+                  <span className="mt-2 text-2xl leading-tight font-medium tracking-[-0.03em]">{member.name}</span>
+                </div>
               </div>
             }
           />

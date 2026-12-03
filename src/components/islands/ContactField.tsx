@@ -5,8 +5,8 @@ export default function ContactField() {
     <DotGrid
       dotSize={3}
       gap={22}
-      baseColor="#26262e"
-      activeColor="#a78bfa"
+      baseColor="#c9cdd6"
+      activeColor="#1456c8"
       proximity={130}
       swell={0.7}
       glow={0}

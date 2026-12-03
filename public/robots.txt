@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://itmaity.info/sitemap.xml

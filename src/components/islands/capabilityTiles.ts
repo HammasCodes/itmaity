@@ -37,26 +37,26 @@ export async function buildCapabilityTiles(size = 512): Promise<string[]> {
     const ctx = canvas.getContext('2d')!;
     const pad = size * 0.11;
 
-    ctx.fillStyle = '#121216';
+    ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, size, size);
 
-    ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+    ctx.strokeStyle = 'rgba(11,11,14,0.12)';
     ctx.lineWidth = 2;
     ctx.strokeRect(1, 1, size - 2, size - 2);
 
-    ctx.fillStyle = '#a78bfa';
+    ctx.fillStyle = '#1456c8';
     ctx.font = `500 ${size * 0.052}px ${MONO}`;
     ctx.textBaseline = 'top';
     ctx.fillText(cap.index, pad, pad);
 
-    ctx.fillStyle = '#86868f';
+    ctx.fillStyle = '#71717e';
     ctx.textAlign = 'right';
     ctx.fillText('/ 08', size - pad, pad);
     ctx.textAlign = 'left';
 
     const titleSize = size * 0.125;
     ctx.font = `600 ${titleSize}px ${SANS}`;
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#0b0b0e';
     ctx.textBaseline = 'alphabetic';
     const lines = wrap(ctx, cap.title, size - pad * 2);
     const lineHeight = titleSize * 1.02;
@@ -68,7 +68,7 @@ export async function buildCapabilityTiles(size = 512): Promise<string[]> {
     }
 
     ctx.font = `400 ${size * 0.045}px ${MONO}`;
-    ctx.fillStyle = '#86868f';
+    ctx.fillStyle = '#71717e';
     ctx.fillText(cap.tags.join('  ·  ').toUpperCase(), pad, tagsY);
 
     return canvas.toDataURL('image/png');

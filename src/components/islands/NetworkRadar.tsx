@@ -4,7 +4,8 @@ import { networking } from '@/data/content';
 export default function NetworkRadar() {
   return (
     <Radar
-      color="#a78bfa"
+      color="#1456c8"
+      lightMode
       speed={0.7}
       trail={0.3}
       ringCount={5}

@@ -8,21 +8,23 @@
   --font-sans: "Plus Jakarta Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Near-black base with a single violet accent, kept deliberately quiet. */
-  --color-ink: #ffffff;
-  --color-ink-muted: #b8b8bf;
-  --color-ink-dim: #86868f;
-  --color-bg: #050507;
-  --color-bg-raised: #0b0b0e;
-  --color-panel: #121216;
-  --color-panel-raised: #18181d;
-  --color-line: rgba(255, 255, 255, 0.08);
-  --color-line-strong: rgba(255, 255, 255, 0.14);
-  --color-accent: #8b5cf6;
-  --color-accent-soft: #a78bfa;
-  --color-accent-dim: #6d28d9;
-  --color-white-btn: #fdfdfd;
-  --color-btn-ink: #050505;
+  /* Paper-white base with a single cobalt accent, kept deliberately quiet. */
+  --color-ink: #0b0b0e;
+  --color-ink-muted: #4b4b57;
+  --color-ink-dim: #71717e;
+  --color-bg: #ffffff;
+  --color-bg-raised: #f6f7fa;
+  --color-panel: #f4f5f8;
+  --color-panel-raised: #e8eaf0;
+  --color-line: rgba(11, 11, 14, 0.10);
+  --color-line-strong: rgba(11, 11, 14, 0.18);
+  --color-accent: #1456c8;
+  --color-accent-soft: #1456c8;
+  --color-accent-dim: #0f3e92;
+  /* Solid-button surface and the ink that sits on it. Named "white-btn"
+     historically; on the light theme it is the ink-black pill. */
+  --color-white-btn: #0b0b0e;
+  --color-btn-ink: #ffffff;
 
   --ease-reveal: cubic-bezier(.16, 1, .3, 1);
   --ease-soft: cubic-bezier(.25, .8, .3, 1);
@@ -35,7 +37,7 @@
 
   html {
     background: var(--color-bg);
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: auto;
   }
 
@@ -104,14 +106,14 @@ html.js-reveal .reveal-item.is-visible {
     text-wrap: balance;
   }
   .glass {
-    background: rgba(10, 10, 12, 0.72);
+    background: rgba(255, 255, 255, 0.72);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
     border: 1px solid var(--color-line);
   }
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.32);
+    -webkit-text-stroke: 1px rgba(11, 11, 14, 0.30);
   }
 }
 
@@ -145,7 +147,7 @@ html.js-reveal .split-parent:not(:has(.split-word)) {
   border-top-left-radius: var(--panel-r, 0px);
   border-top-right-radius: var(--panel-r, 0px);
   overflow: clip;
-  box-shadow: 0 -40px 80px -30px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 -40px 80px -30px rgba(11, 11, 14, 0.18);
   /* No will-change: these panels are thousands of pixels tall, and a
      permanent layer for each costs far more memory and raster time than the
      brief scrubbed scale saves. GSAP promotes them only while animating. */
@@ -212,6 +214,16 @@ html:not(.js-reveal) .draw-line {
   --u: min(calc(100vw / 1280), calc(100dvh / 760));
   --dx: 0;
   --dy: 6;
+  /* The hero sits on the black globe clip, so it keeps the dark palette
+     locally: white ink, glass-dark panels, white primary pill. */
+  --color-ink: #ffffff;
+  --color-ink-muted: #b8b8bf;
+  --color-ink-dim: #86868f;
+  --color-panel: #121216;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.14);
+  --color-white-btn: #fdfdfd;
+  --color-btn-ink: #050505;
   position: relative;
   width: 100vw;
   height: 100dvh;
@@ -245,6 +257,8 @@ html:not(.js-reveal) .draw-line {
   object-position: 51% 8%;
   display: block;
   pointer-events: none;
+  /* Rotate the clip's violet hue (~258deg) to the cobalt accent (~218deg). */
+  filter: hue-rotate(-40deg) saturate(1.15);
 }
 
 .bg-video {
@@ -261,6 +275,8 @@ html:not(.js-reveal) .draw-line {
   pointer-events: none;
   opacity: 0;
   transition: opacity .9s linear;
+  /* Match the poster's recolour so the cross-fade doesn't shift hue. */
+  filter: hue-rotate(-40deg) saturate(1.15);
 }
 .bg-video.is-active { opacity: 1; }
 

@@ -10,7 +10,7 @@ interface Props {
 export default function MagneticLink({ href, label, external = false, variant = 'solid' }: Props) {
   const tone =
     variant === 'solid'
-      ? 'bg-white-btn text-btn-ink hover:bg-white'
+      ? 'bg-white-btn text-btn-ink hover:opacity-90'
       : 'border border-line-strong text-ink hover:border-white-btn';
 
   return (

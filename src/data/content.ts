@@ -325,10 +325,16 @@ export const aboutStats = [
   { value: 'Pan-India', label: 'Trusted service presence' },
 ];
 
+import manishMaity from '../assets/team/manish-maity.jpg';
+import anayJana from '../assets/team/anay-jana.jpg';
+import tupenShil from '../assets/team/tupen-shil.png';
+import jeetRoy from '../assets/team/jeet-roy.jpg';
+import ranuBera from '../assets/team/ranu-bera.png';
+
 export const team = [
-  { name: 'Manish Maity', role: 'Operation Head' },
-  { name: 'Anay Jana', role: 'HR' },
-  { name: 'Tupen Shil', role: 'Senior Developer' },
-  { name: 'Jeet Roy', role: 'Digital Marketing Executive' },
-  { name: 'Ranu Bera', role: 'Junior Developer' },
+  { name: 'Manish Maity', role: 'Operation Head', photo: manishMaity },
+  { name: 'Anay Jana', role: 'HR', photo: anayJana },
+  { name: 'Tupen Shil', role: 'Senior Developer', photo: tupenShil },
+  { name: 'Jeet Roy', role: 'Digital Marketing Executive', photo: jeetRoy },
+  { name: 'Ranu Bera', role: 'Junior Developer', photo: ranuBera },
 ];

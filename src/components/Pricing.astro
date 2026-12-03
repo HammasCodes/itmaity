@@ -1,6 +1,7 @@
 ---
 import SectionHeading from './SectionHeading.astro';
 import PricingTabs from './islands/PricingTabs';
+import PricingTicket from './islands/PricingTicket';
 ---
 
 <section id="pricing" class="relative py-28 md:py-40">
@@ -13,6 +14,9 @@ import PricingTabs from './islands/PricingTabs';
     />
     <div class="mt-14">
       <PricingTabs client:visible />
+    </div>
+    <div class="mt-20">
+      <PricingTicket client:visible />
     </div>
   </div>
 </section>

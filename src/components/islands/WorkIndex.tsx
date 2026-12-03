@@ -89,7 +89,7 @@ function WorkRow({
       .to(trackRef.current, { yPercent: edge === 'top' ? 101 : -101 }, 0);
   };
 
-  const dot = <span className="h-2 w-2 shrink-0 rounded-full bg-accent" />;
+  const dot = <span className="h-2 w-2 shrink-0 rounded-full bg-white/70" />;
   const ticker = (
     <>
       <span className="px-7 text-[clamp(1.5rem,3.4vw,2.8rem)] font-medium tracking-[-0.035em]">{project.name}</span>
@@ -166,7 +166,7 @@ function WorkRow({
       <div
         ref={bandRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 translate-y-[101%] overflow-hidden bg-white-btn text-btn-ink"
+        className="pointer-events-none absolute inset-0 z-10 translate-y-[101%] overflow-hidden bg-accent text-white"
       >
         <div ref={trackRef} className="flex h-full w-max items-center">
           {armed &&
@@ -237,7 +237,7 @@ function CursorPreview({ project, shots }: { project: Project | null; shots: Wor
             animate={{ opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0% round 14px)' }}
             exit={{ opacity: 0, scale: 0.92, clipPath: 'inset(48% 48% 48% 48% round 14px)' }}
             transition={{ duration: 0.55, ease: EASE }}
-            className="overflow-hidden rounded-[14px] border border-line-strong bg-panel shadow-[0_40px_90px_-20px_rgba(0,0,0,0.85)]"
+            className="overflow-hidden rounded-[14px] border border-line-strong bg-panel shadow-[0_40px_90px_-20px_rgba(11,11,14,0.28)]"
           >
             <div className="flex items-center gap-3 border-b border-line px-3.5 py-2.5">
               <span className="flex gap-1.5">

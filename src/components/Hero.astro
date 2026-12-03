@@ -1,7 +1,9 @@
 ---
 import ArrowIcon from '../icons/ArrowIcon.astro';
+import RibbonTrail from './islands/RibbonTrail';
 import { HERO_VIDEO_SRC, heroPoster, heroPosterAvif } from './heroMedia';
 import { brand, nav, hero } from '../data/content.ts';
+import logo from '../assets/logo.webp';
 ---
 
 <main class="hero">
@@ -62,7 +64,9 @@ import { brand, nav, hero } from '../data/content.ts';
   </div>
 
   <header class="hero-nav">
-    <a class="hero-logo" href="#top">{brand.name}</a>
+    <a class="hero-logo" href="#top" aria-label="ITMAITY home">
+      <img src={logo.src} width={logo.width} height={logo.height} alt="" aria-hidden="true" class="h-7 w-auto" />
+    </a>
 
     <nav class="hero-nav-links" aria-label="Primary">
       {nav.map((item) => <a href={item.href}>{item.label}</a>)}
@@ -98,6 +102,7 @@ import { brand, nav, hero } from '../data/content.ts';
   </nav>
 
   <div class="hero-inner">
+    <RibbonTrail client:idle color="#1456c8" trail={24} />
     <h1>
       {hero.lines.map((line) => (
         <span class="ln"><span class="ln-i">{line}</span></span>

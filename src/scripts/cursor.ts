@@ -30,9 +30,11 @@ if (ring && dot && labelEl && window.matchMedia('(hover: hover) and (pointer: fi
     ring.style.width = `${size}px`;
     ring.style.height = `${size}px`;
     ring.style.opacity = mode === 'hidden' ? '0' : '1';
-    ring.style.border = `1px solid ${mode === 'default' ? 'rgba(255,255,255,0.45)' : 'transparent'}`;
-    ring.style.backgroundColor = mode === 'hover' || mode === 'label' ? '#ffffff' : 'transparent';
-    ring.style.mixBlendMode = mode === 'hover' ? 'difference' : 'normal';
+    // Accent-based so the cursor stays legible on both the black hero and the
+    // white content panels below it.
+    ring.style.border = `1px solid ${mode === 'default' ? 'rgba(20,86,200,0.65)' : 'transparent'}`;
+    ring.style.backgroundColor = mode === 'hover' || mode === 'label' ? '#1456c8' : 'transparent';
+    ring.style.mixBlendMode = 'normal';
     labelEl.textContent = label;
     labelEl.style.opacity = mode === 'label' ? '1' : '0';
     dot.style.opacity = mode === 'default' ? '1' : '0';
