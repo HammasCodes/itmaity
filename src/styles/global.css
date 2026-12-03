@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@import "@fontsource-variable/plus-jakarta-sans";
+@import "./jakarta.css";
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
 
@@ -11,7 +11,7 @@
   /* Paper-white base with a single cobalt accent, kept deliberately quiet. */
   --color-ink: #0b0b0e;
   --color-ink-muted: #4b4b57;
-  --color-ink-dim: #71717e;
+  --color-ink-dim: #5f5f6b;
   --color-bg: #ffffff;
   --color-bg-raised: #f6f7fa;
   --color-panel: #f4f5f8;
@@ -142,6 +142,7 @@ html.js-reveal .split-parent:not(:has(.split-word)) {
    overlaps the previous one so its rounded corners reveal the surface below. */
 .panel {
   position: relative;
+  isolation: isolate;
   transform-origin: 50% 0;
   border-top: 1px solid var(--color-line-strong);
   border-top-left-radius: var(--panel-r, 0px);
@@ -154,6 +155,23 @@ html.js-reveal .split-parent:not(:has(.split-word)) {
 }
 .panel + .panel {
   margin-top: -56px;
+}
+
+/* Offscreen panels skip layout and paint until they approach the viewport.
+   The enhancement loader lifts this before GSAP measures the page. */
+.panel {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 2000px;
+}
+.panel section,
+.panel footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+html.enhanced .panel,
+html.enhanced .panel section,
+html.enhanced .panel footer {
+  content-visibility: visible;
 }
 
 /* Custom cursor (fine pointers only, set by the Cursor island). Text fields
@@ -248,6 +266,12 @@ html:not(.js-reveal) .draw-line {
   .hero-bg { width: max(100vw, calc(100vh * 1.6)); height: max(62.5vw, 100vh); }
 }
 
+/* Mobile paints the viewport-sized box only; object-fit still covers it, but
+   the oversized 1.6 ratio box would rasterise roughly 3x the pixels. */
+@media (max-width: 768px) {
+  .hero-bg { width: 100vw; height: 100dvh; }
+}
+
 .bg-poster {
   position: absolute;
   inset: 0;
@@ -257,8 +281,6 @@ html:not(.js-reveal) .draw-line {
   object-position: 51% 8%;
   display: block;
   pointer-events: none;
-  /* Rotate the clip's violet hue (~258deg) to the cobalt accent (~218deg). */
-  filter: hue-rotate(-40deg) saturate(1.15);
 }
 
 .bg-video {
@@ -512,6 +534,15 @@ html:not(.js-reveal) .draw-line {
   100% { opacity: 0; }
 }
 
+/* Small screens keep the same layout without the continuous motion, which
+   removes render work from the first seconds of a mobile load. */
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .eyebrow-dot > span:first-child,
+  .hero-scroll-cue .wheel::after {
+    animation: none;
+  }
+}
+
 /* ---- Mobile menu ---- */
 .hero-menu { display: none; }
 @keyframes menuIn {
@@ -603,10 +634,10 @@ html:not(.js-reveal) .draw-line {
     position: absolute; left: 0; right: 0; top: 50%; width: auto; max-width: none;
     padding: 0 20px; transform: translateY(-47%);
   }
-  .hero-inner h1 { font-size: min(58px, calc((100vw - 44px) / 6.9)); line-height: 1.05; letter-spacing: -.02em; }
+  .hero-inner h1 { font-size: min(52px, calc((100vw - 44px) / 8.6)); line-height: 1.05; letter-spacing: -.02em; }
   .hero-sub {
     margin-top: 16px; font-size: clamp(15.5px, 4vw, 16.5px); line-height: 1.6;
-    letter-spacing: 0; max-width: 42ch; margin-left: auto; margin-right: auto;
+    letter-spacing: 0; max-width: 100%; margin-left: auto; margin-right: auto;
   }
   .hero-ctas { margin-top: 24px; gap: 10px; flex-wrap: wrap; }
   .btn-lg { height: 46px; border-radius: 23px; font-size: 15px; gap: 9px; }
@@ -619,13 +650,13 @@ html:not(.js-reveal) .draw-line {
   .hero-scroll-cue { display: none; }
 }
 
-@media (max-width: 353px) {
+@media (max-width: 480px) {
   .hero-ctas { flex-direction: column; align-items: center; }
   .btn-lg { width: min(100%, 272px); }
 }
 
 @media (max-width: 552px) and (max-height: 460px) {
-  .hero-inner h1 { font-size: min(40px, calc((100vw - 44px) / 6.9)); }
+  .hero-inner h1 { font-size: min(40px, calc((100vw - 44px) / 8.6)); }
   .hero-sub { margin-top: 12px; font-size: 15px; line-height: 1.5; }
   .hero-ctas { margin-top: 18px; }
   .hero-inner { transform: translateY(-44%); }

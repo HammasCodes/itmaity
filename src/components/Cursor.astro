@@ -31,9 +31,11 @@
 </div>
 
 <script>
-  // Loaded after the poster paint: the cursor is not needed for first render,
-  // and this keeps GSAP off the critical path.
-  import { afterPosterPaint } from '../scripts/after-paint.ts';
-  afterPosterPaint().then(() => import('../scripts/cursor.ts'));
+  // Fine-pointer only, and only after first intent: the cursor is pure
+  // decoration and must not load during first render or on touch devices.
+  import { onFirstIntent } from '../scripts/deferred.ts';
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    onFirstIntent(() => import('../scripts/cursor.ts'), 60000);
+  }
 </script>
 

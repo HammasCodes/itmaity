@@ -98,7 +98,7 @@ export default function PricingTabs() {
                       <Magnet padding={60} magnetStrength={3} maxOffset={14}>
                         <a
                           href="#contact"
-                          className="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-xs font-medium text-ink transition-colors duration-300 hover:border-white-btn hover:bg-white-btn hover:text-btn-ink"
+                          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-xs font-medium text-ink transition-colors duration-300 hover:border-white-btn hover:bg-white-btn hover:text-btn-ink"
                         >
                           Get Quote
                         </a>

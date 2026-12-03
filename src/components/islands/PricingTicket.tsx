@@ -9,6 +9,7 @@ export default function PricingTicket() {
     <div className="flex justify-center">
       <TearTicket
         imageAlt=""
+        ariaLabel="Get quote. Start a project. Tear to begin."
         scrim
         orientation="horizontal"
         width={520}

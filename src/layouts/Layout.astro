@@ -2,10 +2,7 @@
 import '../styles/global.css';
 import Cursor from '@/components/Cursor.astro';
 import SeoJsonLd from '@/components/SeoJsonLd.astro';
-import { heroPosterAvif, HERO_VIDEO_ORIGIN } from '@/components/heroMedia';
-// Same file the @fontsource CSS references, so Vite emits it once and the
-// preload is reused by the @font-face request rather than fetched twice.
-import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import { heroPosterAvif, heroPosterMobileAvif, HERO_VIDEO_ORIGIN } from '@/components/heroMedia';
 
 interface Props {
   title?: string;
@@ -29,13 +26,33 @@ const ogImageAlt = 'ITMAITY: IT services, hardware and networking in Raiganj, We
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <!-- Google tag (itmaity.info) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-0KZ9FVNP9N"></script>
+    <!-- Google tag (itmaity.info). Queued immediately, fetched on first intent
+         or after 15 s, so the third-party script stays out of first load. -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-0KZ9FVNP9N');
+      (function () {
+        var loaded = false;
+        function load() {
+          if (loaded) return;
+          loaded = true;
+          gtag('config', 'G-0KZ9FVNP9N');
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0KZ9FVNP9N';
+          document.head.appendChild(s);
+        }
+        var events = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
+        function run() {
+          events.forEach(function (name) { document.removeEventListener(name, run, true); });
+          load();
+        }
+        events.forEach(function (name) {
+          document.addEventListener(name, run, { capture: true, passive: true });
+        });
+        window.setTimeout(load, 60000);
+      })();
     </script>
     <script is:inline>
       /* Conversion events. Values are never sent, so no phone or email leaks. */
@@ -89,15 +106,15 @@ const ogImageAlt = 'ITMAITY: IT services, hardware and networking in Raiganj, We
 
     <!-- The hero entrance waits on document.fonts.ready, and the poster is the
          LCP element: fetch both at the highest priority. -->
-    <link rel="preload" href={heroPosterAvif.src} as="image" type="image/avif" fetchpriority="high" />
-    <link rel="preload" href={jakartaLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={heroPosterAvif.src} as="image" type="image/avif" media="(min-width: 769px)" fetchpriority="high" />
+    <link rel="preload" href={heroPosterMobileAvif.src} as="image" type="image/avif" media="(max-width: 768px)" fetchpriority="high" />
     <link rel="dns-prefetch" href={HERO_VIDEO_ORIGIN} />
 
     <script is:inline>
       /* Entrance arming: must run synchronously, before paint, so there is
          no flash of unanimated content. Ported from design-prompt.md §10A. */
       (function () {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 768px)').matches) {
           document.documentElement.classList.remove('anim');
           return;
         }

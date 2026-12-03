@@ -1,10 +1,39 @@
 ---
-import StatsBand from './islands/StatsBand';
+import { heroStats, liveMetrics } from '../data/content.ts';
+
+const stats = [...heroStats, ...liveMetrics].map((stat) => {
+  const match = stat.value.match(/^([\d.]+)(.*)$/);
+  return { label: stat.label, value: match ? match[1] : stat.value, suffix: match ? match[2] : '' };
+});
+
+function dividers(i: number) {
+  return [
+    i % 2 === 1 ? 'border-l' : 'border-l-0',
+    i >= 2 ? 'border-t' : 'border-t-0',
+    i % 3 !== 0 ? 'md:border-l' : 'md:border-l-0',
+    i >= 3 ? 'md:border-t' : 'md:border-t-0',
+    i > 0 ? 'xl:border-l' : 'xl:border-l-0',
+    'xl:border-t-0',
+  ].join(' ');
+}
 ---
 
 <section aria-label="ITMAITY in numbers" class="relative border-y border-line bg-bg-raised">
   <div class="mx-auto max-w-[1440px]">
-    <StatsBand client:idle />
+    <div class="stats-band grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
+      {stats.map((stat, i) => (
+        <div
+          class={`reveal-item border-line px-6 py-10 md:px-8 md:py-12 ${dividers(i)}`}
+          style={`--reveal-delay: ${i * 70}ms`}
+        >
+          <p class="flex items-baseline text-[clamp(2.4rem,4.6vw,3.9rem)] leading-none font-medium tracking-[-0.045em] text-ink tabular-nums">
+            <span>{stat.value}</span>
+            <span class="text-ink-dim">{stat.suffix}</span>
+          </p>
+          <p class="mt-4 font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">{stat.label}</p>
+        </div>
+      ))}
+    </div>
   </div>
 </section>
 

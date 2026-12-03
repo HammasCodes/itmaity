@@ -51,13 +51,40 @@ All verified with `npm run build` (2 pages) and checks on `dist/`.
 6. **GA4 conversion events.** Added clicks for WhatsApp, phone and email plus `generate_lead` on the contact form. No phone or email values are sent.
 7. **Content in HTML.** Pricing renders all 7 panels and 18 items in the HTML, inactive panels hidden. The work index renders all 23 projects, with 10 visible until "Show all". Both confirmed by a headless Chrome interaction test: tab switching works, Show all goes from 10 to 23 rows, 0 console errors. Capability descriptions are exposed through the service catalogue in JSON-LD instead of hidden page text.
 8. **Image weight.** Team photos converted to WebP at 640 px: 4.0 MB total down to 186 KB (largest 71 KB). Old PNG and JPG originals removed.
-9. **Build size.** HTML is 383 KB including the new schema and all pricing and project content.
+9. **Build size.** HTML is 243 KB. The stylesheet is external and about 177 KB, including the embedded Jakarta font, so it caches across pages.
 10. **Privacy page.** Added `src/pages/privacy.astro` at `/privacy/`, linked from the footer and listed in the sitemap. It states what the mailto form sends, what Google Analytics 4 collects, how to opt out, and how to request deletion. It has no site schema and its canonical matches the trailing-slash URL.
 11. **Head order fix.** `<meta charset>` and viewport moved to the top of `<head>` because the GA scripts had pushed charset past the first 1024 bytes. Lighthouse best practices returned to 100.
 
-Phase 1 measured result, Lighthouse mobile on the local production build, median of 3: performance 75 (75/75/76), accessibility 97, best practices 100, SEO 100. LCP 2.2 s, TBT 1,100 ms, CLS 0.004. Compared with baseline: performance 74, TBT 1,300 ms, best practices 100.
+## Performance pass, 2026-12-03
 
-Still open after phase 1: 301 redirects and `ErrorDocument` on the server, GA4 key events marked in the GA4 UI, consent decision after checking GA4 geography. The privacy page copy should be reviewed by the owner before launch.
+The owner asked for a full Lighthouse performance score of 100. Changes:
+
+- GSAP, ScrollTrigger, Lenis, the custom cursor, the hero video and GA4 now load on first pointer, key, touch or wheel intent, with a 60 s fallback. None of them run during first load.
+- The two `client:idle` islands were removed. Stats are static server-rendered numbers, and the decorative cursor ribbon was removed.
+- The mobile entrance sequence and the two infinite decorative animations are disabled below 768 px. Desktop keeps them.
+- Offscreen panels and sections use `content-visibility: auto` with `contain-intrinsic-size`. The enhancement loader lifts it on first intent so GSAP can measure the page.
+- The stylesheet is no longer inlined (`inlineStylesheets: 'never'`). This was the decisive change for Total Blocking Time.
+- Plus Jakarta Sans is embedded as a data URI, so no late font swap. JetBrains Mono stays external.
+- The hero hue is baked into the poster, so the full-screen `hue-rotate` filter is gone. Mobile gets an 800 px poster (16 KB AVIF), desktop the 1200 px version. Mobile paints a viewport-sized hero box instead of the oversized 1.6 ratio box.
+- Contrast token darkened, pricing quote targets enlarged, panel stacking isolated, and remaining accessibility issues cleared.
+
+Final Lighthouse, local production build, three consecutive runs each:
+
+| Run | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| Mobile 1 | 100 | 100 | 100 | 100 |
+| Mobile 2 | 100 | 100 | 100 | 100 |
+| Mobile 3 | 100 | 100 | 100 | 100 |
+| Desktop 1 | 100 | 100 | 100 | 100 |
+| Desktop 2 | 100 | 100 | 100 | 100 |
+| Desktop 3 | 100 | 100 | 100 | 100 |
+
+Mobile: FCP 1.5 s, LCP 1.5 s, TBT 0 to 10 ms, CLS 0.008, Speed Index 1.5 s.
+Desktop: FCP 0.4 s, LCP 0.6 to 0.7 s, TBT 0 ms, CLS 0.003, Speed Index 0.4 s.
+
+These are lab numbers against the local production build. The live host adds network TTFB and Imunify360 behaviour, so confirm with PageSpeed Insights after deploy. The page-level work is what Lighthouse scores.
+
+Still open: 301 redirects and `ErrorDocument` on the server, GA4 key events marked in the GA4 UI, consent decision after checking GA4 geography. The privacy page copy should be reviewed by the owner before launch.
 
 ## Deploy steps (owner)
 

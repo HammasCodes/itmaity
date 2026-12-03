@@ -8,10 +8,11 @@ import react from '@astrojs/react';
 export default defineConfig({
   site: 'https://itmaity.info',
 
-  // One page, one stylesheet: inlining it removes the only render-blocking
-  // request between the HTML and first paint.
+  // One page, one stylesheet. It is cached separately instead of inlined into
+  // every page, which keeps the HTML small now that the stylesheet carries the
+  // embedded brand font.
   build: {
-    inlineStylesheets: 'always',
+    inlineStylesheets: 'never',
   },
 
   vite: {

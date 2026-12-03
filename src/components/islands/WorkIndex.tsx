@@ -312,7 +312,7 @@ export default function WorkIndex({ shots }: { shots: WorkShots }) {
               )}
               <span className="relative">
                 {f.label}
-                <span className="ml-1.5 font-mono opacity-60">
+                <span className="ml-1.5 font-mono opacity-80">
                   {f.id === 'all' ? projects.length : projects.filter((p) => p.group === f.id).length}
                 </span>
               </span>

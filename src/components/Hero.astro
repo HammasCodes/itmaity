@@ -1,7 +1,6 @@
 ---
 import ArrowIcon from '../icons/ArrowIcon.astro';
-import RibbonTrail from './islands/RibbonTrail';
-import { HERO_VIDEO_SRC, heroPoster, heroPosterAvif } from './heroMedia';
+import { HERO_VIDEO_SRC, heroPoster, heroPosterAvif, heroPosterMobile, heroPosterMobileAvif } from './heroMedia';
 import { brand, nav, hero } from '../data/content.ts';
 import logo from '../assets/logo.webp';
 ---
@@ -20,6 +19,8 @@ import logo from '../assets/logo.webp';
          replace it. Removed just before the first cross-fade so the blend is
          still over black, exactly as before. -->
     <picture id="bgPoster">
+      <source media="(max-width: 768px)" srcset={heroPosterMobileAvif.src} type="image/avif" />
+      <source media="(max-width: 768px)" srcset={heroPosterMobile.src} type="image/webp" />
       <source srcset={heroPosterAvif.src} type="image/avif" />
       <img
         class="bg-poster"
@@ -102,7 +103,6 @@ import logo from '../assets/logo.webp';
   </nav>
 
   <div class="hero-inner">
-    <RibbonTrail client:idle color="#1456c8" trail={24} />
     <h1>
       {hero.lines.map((line) => (
         <span class="ln"><span class="ln-i">{line}</span></span>
@@ -174,8 +174,10 @@ import logo from '../assets/logo.webp';
 </script>
 
 <script>
-  // Background video cross-fade loop, ported from design-prompt.md §10C.
-  import { afterPosterPaint } from '../scripts/after-paint.ts';
+  /* Background video cross-fade loop, ported from design-prompt.md §10C.
+     The clip is the only thing that changes, and the poster already shows its
+     first frame, so it waits for intent instead of competing with first load. */
+  import { onFirstIntent } from '../scripts/deferred.ts';
 
   (function () {
     const A = document.getElementById('bgVideoA') as HTMLVideoElement | null;
@@ -221,13 +223,9 @@ import logo from '../assets/logo.webp';
       );
     };
 
-    // Only once the page has loaded *and* the poster (the clip's first frame)
-    // is on screen, so the video never competes with the first paint.
-    const loaded = new Promise<void>((resolve) => {
-      if (document.readyState === 'complete') resolve();
-      else window.addEventListener('load', () => resolve(), { once: true });
-    });
-    Promise.all([loaded, afterPosterPaint()]).then(start);
+    // First intent (or the long fallback) starts the clip. Until then the
+    // poster, which is the clip's first frame, is the visible hero.
+    onFirstIntent(start, 60000);
 
     function tick() {
       if (swapping || !cur.duration) return;

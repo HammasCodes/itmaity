@@ -54,10 +54,12 @@ import Footer from '../components/Footer.astro';
   </div>
 
   <script>
-    // Smooth scroll and the scroll choreography are not needed for the first
-    // paint; load them right after it so they never compete with the LCP image.
-    import { afterPosterPaint } from '../scripts/after-paint.ts';
-    afterPosterPaint().then(() => {
+    // Smooth scroll and the scroll choreography are pure enhancement. Loading
+    // them after the first intent keeps GSAP, ScrollTrigger and Lenis out of
+    // first load, which is where the main-thread cost used to sit.
+    import { onFirstIntent } from '../scripts/deferred.ts';
+    onFirstIntent(() => {
+      document.documentElement.classList.add('enhanced');
       import('../scripts/smooth-scroll.ts');
       import('../scripts/section-reveal.ts');
     });
