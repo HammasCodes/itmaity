@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { brand } from '../data/content.ts';
+
+const updated = '3 December 2026';
+---
+
+<Layout
+  title="Privacy policy | ITMAITY"
+  description="How ITMAITY handles information sent through this website and data collected by Google Analytics 4."
+  includeSchema={false}
+>
+  <main class="bg-bg px-6 py-16 md:px-10 md:py-24">
+    <div class="mx-auto max-w-3xl">
+      <a href="/" class="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">ITMAITY</a>
+      <h1 class="mt-6 text-[clamp(2.2rem,5vw,3.8rem)] leading-[1.02] font-medium tracking-[-0.04em] text-ink">
+        Privacy policy
+      </h1>
+      <p class="mt-4 font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">Last updated: {updated}</p>
+
+      <div class="mt-12 space-y-10 text-[1.02rem] leading-relaxed text-ink-muted">
+        <section>
+          <h2 class="text-xl font-medium tracking-[-0.02em] text-ink">Who we are</h2>
+          <p class="mt-3">
+            ITMAITY operates this website at https://itmaity.info. Our address is {brand.legalAddress}.
+            You can reach us at <a href={`mailto:${brand.emails[0]}`} class="text-accent underline decoration-line-strong underline-offset-4">{brand.emails[0]}</a>{' '}or{' '}<a href={`mailto:${brand.emails[1]}`} class="text-accent underline decoration-line-strong underline-offset-4">{brand.emails[1]}</a>.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-medium tracking-[-0.02em] text-ink">Information you send us</h2>
+          <p class="mt-3">
+            The contact form on this site does not send data to a server. It opens your own email
+            application with the message prefilled. We receive your name, email address and message
+            only if you choose to send that email. We use it to answer your enquiry and to prepare a
+            quote. We do not add you to a mailing list.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-medium tracking-[-0.02em] text-ink">Analytics</h2>
+          <p class="mt-3">
+            We use Google Analytics 4 (measurement ID G-0KZ9FVNP9N) to understand how visitors use
+            the site. Google Analytics collects information such as the pages you view, the time you
+            spend, your approximate location derived from your IP address, your device and browser,
+            and interactions such as clicks on WhatsApp, phone and email links. Google may set
+            cookies for this purpose. We use the reports to improve the site and do not use them to
+            identify individual visitors.
+          </p>
+          <p class="mt-3">
+            You can block analytics cookies in your browser, use a content blocker, or install the
+            Google Analytics opt-out browser add-on. The site continues to work without analytics.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-medium tracking-[-0.02em] text-ink">Sharing</h2>
+          <p class="mt-3">
+            Analytics data is processed by Google. We do not sell personal information. We may
+            disclose information if the law requires it.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-medium tracking-[-0.02em] text-ink">Keeping and deleting data</h2>
+          <p class="mt-3">
+            Emails you send us are kept only as long as needed to handle your enquiry and any work
+            that follows. Analytics data is retained according to our Google Analytics settings.
+            You can ask us to delete information you have sent by emailing one of the addresses above.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-medium tracking-[-0.02em] text-ink">Changes</h2>
+          <p class="mt-3">
+            If this policy changes, the new version will be published on this page with a new date.
+          </p>
+        </section>
+      </div>
+
+      <p class="mt-14 border-t border-line pt-6 text-sm text-ink-dim">
+        <a href="/" class="text-ink transition-colors hover:text-accent">Back to home</a>
+      </p>
+    </div>
+  </main>
+</Layout>

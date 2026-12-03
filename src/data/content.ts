@@ -325,11 +325,11 @@ export const aboutStats = [
   { value: 'Pan-India', label: 'Trusted service presence' },
 ];
 
-import manishMaity from '../assets/team/manish-maity.jpg';
-import anayJana from '../assets/team/anay-jana.jpg';
-import tupenShil from '../assets/team/tupen-shil.png';
-import jeetRoy from '../assets/team/jeet-roy.jpg';
-import ranuBera from '../assets/team/ranu-bera.png';
+import manishMaity from '../assets/team/manish-maity.webp';
+import anayJana from '../assets/team/anay-jana.webp';
+import tupenShil from '../assets/team/tupen-shil.webp';
+import jeetRoy from '../assets/team/jeet-roy.webp';
+import ranuBera from '../assets/team/ranu-bera.webp';
 
 export const team = [
   { name: 'Manish Maity', role: 'Operation Head', photo: manishMaity },

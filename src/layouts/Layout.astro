@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Cursor from '@/components/Cursor.astro';
+import SeoJsonLd from '@/components/SeoJsonLd.astro';
 import { heroPosterAvif, HERO_VIDEO_ORIGIN } from '@/components/heroMedia';
 // Same file the @fontsource CSS references, so Vite emits it once and the
 // preload is reused by the @font-face request rather than fetched twice.
@@ -9,19 +10,25 @@ import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jaka
 interface Props {
   title?: string;
   description?: string;
+  includeSchema?: boolean;
 }
 
 const {
-  title = 'ITMAITY | Software, Digital and Systems, Engineered to Grow',
-  description = 'ITMAITY builds high-performance websites, mobile apps, enterprise software and AI systems for growing businesses, backed by Pan-India IT infrastructure and round the clock support.',
+  title = 'IT Services, Hardware and Networking in Raiganj | ITMAITY',
+  description = 'ITMAITY provides web development, computer hardware, networking and CCTV installation in Raiganj, West Bengal, with field support across India.',
+  includeSchema = true,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og-image.png', Astro.site);
+const ogImageAlt = 'ITMAITY: IT services, hardware and networking in Raiganj, West Bengal';
 ---
 
 <!doctype html>
 <html lang="en" class="anim">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!-- Google tag (itmaity.info) -->
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-0KZ9FVNP9N"></script>
     <script is:inline>
@@ -30,19 +37,52 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       gtag('js', new Date());
       gtag('config', 'G-0KZ9FVNP9N');
     </script>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>
+      /* Conversion events. Values are never sent, so no phone or email leaks. */
+      (function () {
+        function send(name, params) {
+          if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+        }
+        document.addEventListener('click', function (event) {
+          var target = event.target;
+          var link = target && target.closest ? target.closest('a[href]') : null;
+          if (!link) return;
+          var href = link.getAttribute('href') || '';
+          if (href.indexOf('wa.me') !== -1) send('whatsapp_click', { link_url: href });
+          else if (href.indexOf('tel:') === 0) send('phone_click', {});
+          else if (href.indexOf('mailto:') === 0) send('email_click', {});
+        }, true);
+        document.addEventListener('submit', function (event) {
+          var form = event.target;
+          if (!form || form.id !== 'contact-form') return;
+          send('generate_lead', { form_id: 'contact-form', method: 'mailto' });
+        }, true);
+      })();
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
 
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ITMAITY" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    {includeSchema && <SeoJsonLd />}
 
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon-m.png" type="image/png" />

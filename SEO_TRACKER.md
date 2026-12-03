@@ -1,0 +1,138 @@
+# ITMAITY SEO tracker
+
+Site: https://itmaity.info
+Started: 2026-12-03
+Owner: ITMAITY. All changes verified locally and by build output before deploy.
+
+## Decisions taken 2026-12-03
+
+- **Domain role**: .info keeps the full service menu but targets local and field-work demand (Raiganj, Uttar Dinajpur, North Bengal, hardware, networking, CCTV). itmaity.com stays the national commercial site. This is the agreed split to avoid doorway and cannibalisation risk. The owner asked for "everything just like itmaity.com"; the professional split above was chosen because identical national keywords are the highest-risk option.
+- **Stats**: owner confirmed 120+ projects, 50+ clients, 8+ years, 24/7, 98.8% performance, 99.99% uptime are accurate. Business Profile opening date 1 Jan 2025 is the profile date, not the company founding date.
+- **Contact details**: keep both phones (+91 9907 227112, +91 8759 027112) and both emails (support@itmaity.com, infoitmaity@gmail.com).
+- **CCTV**: keep. The no-CCTV rule applies to itmaity.com only.
+- **Social profiles**: all five confirmed (Facebook, Instagram, LinkedIn, YouTube, X). Used as `sameAs`.
+- **Privacy**: add a privacy page. Check GA4 geography for EU/UK traffic before deciding on a consent banner.
+- **Version control**: commit current live state, then keep GitHub updated. Confirmed.
+
+## Phase 0 baseline, measured 2026-12-03
+
+Measured with curl, a raw HTML parse and Lighthouse 13 against the local production build. Lighthouse on the live host was blocked by the server WAF after request bursts from this IP, so live lab scores are not recorded.
+
+- Live HTML 344,222 bytes. 1 H1, 10 H2, 22 H3. 23 images, all with alt.
+- 0 JSON-LD. No `og:image` or `twitter:image`. `twitter:card` was already `summary_large_image`.
+- Title 59 chars, description 180 chars, canonical self.
+- `http://`, `http://www.` and `https://www.` all returned 200, no redirect.
+- robots.txt allows all, sitemap has 1 URL, `llms.txt` 404, 404 page was the host default.
+- Server HTML had only 3 of 18 pricing items and 10 of 23 projects. Capability descriptions rendered only for the active accordion item.
+- Lighthouse mobile, median of 3: performance 74 (70/74/74), accessibility 97, best practices 100, SEO 100. LCP 2.2 s, TBT 1,300 ms, CLS 0.004.
+- Lighthouse desktop, median of 3: performance 91 (94/79/91), accessibility 97, best practices 100, SEO 100. LCP 1.6 s, TBT 120 ms.
+- Transfer about 15 MB, dominated by the hero video (about 7 MB fetched twice). Two team photos shipped as 2.18 MB and 1.84 MB PNGs.
+- Accessibility: 9 low-contrast label nodes and one tear-ticket label/name mismatch.
+- GA4 had no conversion events.
+- Not verified: Search Console indexing, backlinks, AI crawler access. The crawler user-agent test was inconclusive because the host reset connections from this IP after bursts, including browser user agents.
+
+## Security incident, 2026-12-03
+
+- GitHub `main` had been force-rewritten to commit `1174102`, whose `astro.config.mjs` contained an obfuscated Node payload appended after the config. It overrode `require`, `module`, `__dirname` and `__filename` and evaluated a second obfuscated routine.
+- The payload was not in the local working tree, local history or the live site. The live canonical stayed `https://itmaity.info/`.
+- Remote repo was deleted and recreated empty. Clean history pushed: `7847265`.
+- Verified: `origin/main` is `7847265`, `git grep "1-jp-72" origin/main` returns nothing, no ref contains `1174102`, and `astro.config.mjs` ends at `integrations: [react()], });`.
+- Owner still needs to confirm: GitHub session sign-out, password and 2FA check, PAT and SSH key review, repo collaborator, webhook, deploy key and Actions secret review, full malware scan, and rotation of npm, cPanel/SSH and Google credentials used since 16 Oct 2026.
+
+## Phase 1 changes, 2026-12-03
+
+All verified with `npm run build` (2 pages) and checks on `dist/`.
+
+1. **Structured data.** Added `src/components/SeoJsonLd.astro` and included it from `Layout.astro`. Graph contains `Organization` plus `ProfessionalService` and `WebSite`. Confirmed facts only: name, address, both phones and emails, area served, five social profiles, service catalogue. No reviews, ratings, awards or founding date. No FAQPage, because Google removed FAQ rich results in May 2026.
+2. **Social and Open Graph image.** Added `public/og-image.png` at 1200x630 and `public/logo.png` at 512x512. Added `og:image`, dimensions, alt, `og:site_name`, `og:locale`, `twitter:image` and `twitter:image:alt`.
+3. **Robots meta.** Added `index, follow, max-image-preview:large`. No `noindex` anywhere.
+4. **Custom 404.** Added `src/pages/404.astro`. Build outputs `dist/404.html`. Server `ErrorDocument` still required.
+5. **Title and description.** Now "IT Services, Hardware and Networking in Raiganj | ITMAITY" (57 chars) and a 143-char description leading with services and Raiganj.
+6. **GA4 conversion events.** Added clicks for WhatsApp, phone and email plus `generate_lead` on the contact form. No phone or email values are sent.
+7. **Content in HTML.** Pricing renders all 7 panels and 18 items in the HTML, inactive panels hidden. The work index renders all 23 projects, with 10 visible until "Show all". Both confirmed by a headless Chrome interaction test: tab switching works, Show all goes from 10 to 23 rows, 0 console errors. Capability descriptions are exposed through the service catalogue in JSON-LD instead of hidden page text.
+8. **Image weight.** Team photos converted to WebP at 640 px: 4.0 MB total down to 186 KB (largest 71 KB). Old PNG and JPG originals removed.
+9. **Build size.** HTML is 383 KB including the new schema and all pricing and project content.
+10. **Privacy page.** Added `src/pages/privacy.astro` at `/privacy/`, linked from the footer and listed in the sitemap. It states what the mailto form sends, what Google Analytics 4 collects, how to opt out, and how to request deletion. It has no site schema and its canonical matches the trailing-slash URL.
+11. **Head order fix.** `<meta charset>` and viewport moved to the top of `<head>` because the GA scripts had pushed charset past the first 1024 bytes. Lighthouse best practices returned to 100.
+
+Phase 1 measured result, Lighthouse mobile on the local production build, median of 3: performance 75 (75/75/76), accessibility 97, best practices 100, SEO 100. LCP 2.2 s, TBT 1,100 ms, CLS 0.004. Compared with baseline: performance 74, TBT 1,300 ms, best practices 100.
+
+Still open after phase 1: 301 redirects and `ErrorDocument` on the server, GA4 key events marked in the GA4 UI, consent decision after checking GA4 geography. The privacy page copy should be reviewed by the owner before launch.
+
+## Deploy steps (owner)
+
+1. **[Local PowerShell]** rebuild and zip.
+   ```powershell
+   cd C:\Users\91639\OneDrive\Documents\ITMAITY
+   npm run build
+   ```
+   Check `dist` contains `404.html`, `privacy/index.html`, `og-image.png`, `logo.png`, `robots.txt`, `sitemap.xml` and the Google verification file. Then:
+   ```powershell
+   Compress-Archive -Path dist\* -DestinationPath itmaity-deploy.zip -Force
+   ```
+2. **[cPanel File Manager]** upload `itmaity-deploy.zip` into `itmaity.info`.
+3. **[cPanel Terminal]**, one line at a time.
+   ```bash
+   cd ~/itmaity.info
+   ```
+   ```bash
+   cp index.html index.html.bak
+   ```
+   ```bash
+   unzip -o itmaity-deploy.zip
+   ```
+   ```bash
+   chmod -R 755 .
+   ```
+   ```bash
+   rm itmaity-deploy.zip
+   ```
+4. **Redirects and 404 handler.** Back up first.
+   ```bash
+   cp .htaccess .htaccess.pre-seo.bak
+   ```
+   Append this block only, after the existing rules. One paste.
+   ```apache
+   # ---- ITMAITY SEO rules ----
+   <IfModule mod_rewrite.c>
+     RewriteEngine On
+     RewriteCond %{REQUEST_URI} !^/\.well-known/
+     RewriteCond %{HTTPS} !=on [OR]
+     RewriteCond %{HTTP_HOST} ^www\.itmaity\.info$ [NC]
+     RewriteRule ^ https://itmaity.info%{REQUEST_URI} [R=301,L]
+   </IfModule>
+   ErrorDocument 404 /404.html
+   # ---- end ITMAITY SEO rules ----
+   ```
+5. **Verify from [Local PowerShell]**.
+   ```powershell
+   curl.exe -sI http://itmaity.info/
+   ```
+   Expect 301 and `Location: https://itmaity.info/`.
+   ```powershell
+   curl.exe -sI https://www.itmaity.info/
+   ```
+   Expect 301 to `https://itmaity.info/`.
+   ```powershell
+   curl.exe -sI https://itmaity.info/not-a-real-page
+   ```
+   Expect 404 with `text/html`. Open it in a browser and confirm the ITMAITY 404 page.
+   ```powershell
+   curl.exe -s https://itmaity.info/ | findstr /C:"og:image" /C:"application/ld+json" /C:"Hardware and Networking in Raiganj"
+   ```
+   Expect all three.
+   ```powershell
+   curl.exe -sI https://itmaity.info/privacy/
+   ```
+   Expect 200 and `text/html`. The sitemap should now list two URLs.
+6. **Search Console.** Request indexing for `https://itmaity.info/`. Recheck the sitemap status. Submit nothing else.
+7. **GA4.** In Admin, Events, mark `generate_lead`, `whatsapp_click`, `phone_click` and `email_click` as key events. Test each from the live page and check Realtime and the Events report.
+
+## Next: phase 2
+
+- Keyword and competitor research for the local and field-work role, with a separate openseo project for .info and India location code 2356.
+- Service pages for local and field intent, each with its own title, canonical and sitemap entry. Verify how `@astrojs/sitemap` works before adding it.
+- Case studies from confirmed portfolio work.
+- Privacy page.
+- Rewrite the hero H1 around the local and field role.
+- Decide whether the Network section's national keyword headings stay, since they point at .com and .in.

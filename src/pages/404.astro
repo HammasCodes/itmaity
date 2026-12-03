@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Page not found | ITMAITY"
+  description="That page does not exist. Return to ITMAITY for IT services, computer hardware, networking and CCTV in Raiganj, West Bengal."
+  includeSchema={false}
+>
+  <main class="relative flex min-h-screen items-center bg-bg px-6 py-24 md:px-10">
+    <div class="mx-auto w-full max-w-2xl">
+      <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">404</p>
+      <h1 class="mt-6 text-[clamp(2.4rem,5.6vw,4.8rem)] leading-[1.0] font-medium tracking-[-0.045em] text-balance text-ink">
+        This page does not exist.
+      </h1>
+      <p class="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-ink-muted">
+        The link may be old or mistyped. The home page has our services, pricing, live client
+        platforms and contact details.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 rounded-full bg-white-btn px-6 py-3 text-sm font-medium text-btn-ink transition-opacity hover:opacity-90"
+        >
+          Back to home
+        </a>
+        <a
+          href="/#contact"
+          class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+        >
+          Contact ITMAITY
+        </a>
+      </div>
+      <p class="mt-14 font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">
+        ITMAITY · Raiganj, West Bengal
+      </p>
+    </div>
+  </main>
+</Layout>

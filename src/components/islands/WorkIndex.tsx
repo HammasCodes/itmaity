@@ -30,11 +30,13 @@ function WorkRow({
   project,
   order,
   shot,
+  hidden,
   onHover,
 }: {
   project: Project;
   order: number;
   shot?: WorkShots[string];
+  hidden?: boolean;
   onHover: (p: Project | null) => void;
 }) {
   const rowRef = useRef<HTMLLIElement>(null);
@@ -119,6 +121,7 @@ function WorkRow({
     <motion.li
       ref={rowRef}
       layout="position"
+      hidden={hidden}
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12, transition: { duration: 0.2 } }}
@@ -280,7 +283,6 @@ export default function WorkIndex({ shots }: { shots: WorkShots }) {
     () => projects.filter((p) => filter === 'all' || p.group === filter),
     [filter],
   );
-  const shown = expanded ? visible : visible.slice(0, INITIAL);
 
   return (
     <div>
@@ -321,12 +323,13 @@ export default function WorkIndex({ shots }: { shots: WorkShots }) {
 
       <ul className="mt-12 border-t border-line" onPointerLeave={() => setHovered(null)}>
         <AnimatePresence mode="popLayout" initial={false}>
-          {shown.map((project, i) => (
+          {visible.map((project, i) => (
             <WorkRow
               key={`${filter}-${project.name}`}
               project={project}
               order={i}
               shot={shots[project.slug]}
+              hidden={!expanded && i >= INITIAL}
               onHover={setHovered}
             />
           ))}
