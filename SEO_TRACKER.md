@@ -272,9 +272,18 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 - Fonts: six Noto variable script packages are installed. `src/i18n/fonts.ts` emits one standalone CSS asset per script, and a page links only its own locale stylesheet. English links none and keeps Plus Jakarta. The six script CSS and woff2 assets are present in `_astro` for the locale phase, but no English page references them. A temporary Bengali test page confirmed `lang="bn"`, bidirectional hreflang, `x-default` to English, the switcher, and only the Bengali font CSS loading. The test pages and record were removed.
 - No localized page is built or indexed. Bengali, Hindi, Tamil, Telugu, Marathi, Gujarati and Kannada remain draft until a native reviewer is confirmed. The six scheduled languages without ISO 639-1 codes are still out of this phase.
 
+## 2026-12-05 - Pre-deploy cleanup and owner handoff
+
+- Removed the last unused pricing data (`PricingItem`, `PricingTab`, `pricingTabs`, `pricingNote`) from `src/data/content.ts`. The pricing components were deleted in the previous cleanup, so nothing referenced the data.
+- Added `CONTENT_APPROVALS.md`: a per-location and per-case-study approval tracker. No new quote, result or photo was published. Every client approval is still pending unless the owner fills the row.
+- Added `TRANSLATION_REVIEW.md`: the locale table, status rules, native review checklist, glossary and the sitemap gate for the first reviewed locale. No translation was generated and no locale was marked reviewed. The language switcher remains hidden.
+- Added `KEYWORD_RESEARCH.md`: a 75-query OpenSEO run sheet within the 200-credit cap. The `.info` volume and difficulty columns remain blank because no OpenSEO CLI or credential exists in this repository.
+- Added `DOMAIN_DECISIONS.md`: `.com` is national, `.info` is local and field, and the recommended `.in` action is a path-preserving 301 to `.com` including `www`. Live check: `https://itmaity.in/` returns 200 and `https://www.itmaity.in/` returns 200, both with a national commercial title. No DNS or `.htaccess` change was made.
+- Added `COM_PHASE_HANDOFF.md`: the `.com` project is at `C:\Users\91639\OneDrive\Documents\ITMAITY-WORDPRESS`, outside this workspace. It was inspected read-only. No WordPress file was edited. The phase stays gated on the `.info` 62-page deploy.
+
 ## Next
 
-- Deploy the 62-page build and verify the new URLs and 62-URL sitemap on cPanel. The 37-page build was not confirmed live either.
+- Deploy the 62-page build and verify the new URLs and 62-URL sitemap on cPanel. The live host currently has only `/`, `/contact/`, `/privacy/` and `/404.html`.
 - Submit the 62-URL sitemap to GSC and Bing; request indexing for the hubs, the three strongest case studies and the six guides.
 - Confirm native reviewers for Bengali and Hindi first. Add translation records only after review. Keep every other locale draft.
 - Collect owner proof for Siliguri, Malda and Balurghat (job details and photos with permission) before strengthening those pages.
