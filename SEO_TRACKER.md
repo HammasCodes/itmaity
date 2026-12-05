@@ -225,6 +225,15 @@ Data and templates added: `src/data/services.ts`, `products.ts`, `locations.ts`,
 - `public/sitemap.xml` is still manual and now has 62 URLs. `robots.txt` still points to `sitemap.xml`. `@astrojs/sitemap` was not added, so there is no `sitemap-index.xml`.
 - All built internal links resolve. No broken links and no JSON-LD parse errors.
 
+### Live state checked 2026-12-05 before deploy
+
+- `https://itmaity.info/`, `/contact/`, `/privacy/` and `/404.html` return 200.
+- `/about/`, all four field pages, `/field-projects/`, `/case-studies/`, `/case-studies/the-health-care/`, `/sectors/healthcare/`, `/services/`, `/products/`, `/blog/` and `/locations/siliguri/` return 404.
+- The live sitemap has 2 URLs (`/` and `/privacy/`, lastmod 2026-12-03), not 9 or 37.
+- The live home still carries the older title `IT Services, Hardware and Networking in Raiganj | ITMAITY` and the older schema without the field services.
+- This deploy moves the live site from 3 indexable pages to 62. Verify the field pages and `/about/` after upload, not only the Phase 2 URLs.
+- `http://itmaity.info/` and `https://www.itmaity.info/` both 301 to `https://itmaity.info/`. The `.htaccess` redirect block is working live.
+
 ### Lighthouse, local production preview
 
 Seven new templates, mobile, Lighthouse 13.7.0:
