@@ -285,7 +285,8 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 
 - Deploy the 62-page build and verify the new URLs and 62-URL sitemap on cPanel. The live host currently has only `/`, `/contact/`, `/privacy/` and `/404.html`.
 - Submit the 62-URL sitemap to GSC and Bing; request indexing for the hubs, the three strongest case studies and the six guides.
-- Confirm native reviewers for Bengali and Hindi first. Add translation records only after review. Keep every other locale draft.
+- Confirm one native reviewer for each of the seven locales: Bengali, Hindi, Tamil, Telugu, Marathi, Gujarati and Kannada. Add translation records only after review. Every locale stays draft until its reviewer signs the table in `TRANSLATION_REVIEW.md`.
+- Launch order when reviews arrive: Bengali and Hindi cover all 62 pages first. Tamil, Telugu, Marathi, Gujarati and Kannada start with the core pages (home, services, field services, products, case-study hub, about, contact), then case studies, sectors, locations, blog and privacy.
 - Collect owner proof for Siliguri, Malda and Balurghat (job details and photos with permission) before strengthening those pages.
 - Collect client-approved results, quotes and photos before adding any outcome to a case study.
 - Continue the `.com` national work and keep `.info` software/product pages location-qualified.

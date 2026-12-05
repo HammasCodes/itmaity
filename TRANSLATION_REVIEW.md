@@ -17,6 +17,54 @@ Current state: English is complete at 62 indexable pages. No localized page is b
 
 All eight codes have ISO 639-1 language codes, so the hreflang values are valid. The six scheduled languages without ISO 639-1 codes, Bodo, Dogri, Konkani, Maithili, Manipuri and Santali, are out of this phase.
 
+All seven non-English locales are already in the code registry, the font map, the hreflang logic and the sign-off table. None is reviewed, so none is built, linked, sitemapped or given hreflang.
+
+## Launch order and page tiers
+
+Bengali and Hindi are the first two locales because they cover the largest local audience. When their reviews arrive, translate all 62 pages.
+
+Tamil, Telugu, Marathi, Gujarati and Kannada start with the core pages, then expand:
+
+### Tier 1: core pages
+
+- `/`
+- `/services/`
+- The eight `/services/<slug>/` pages
+- The four field pages: `/cctv-installation-raiganj/`, `/network-installation-raiganj/`, `/computer-hardware-raiganj/`, `/it-support-amc-raiganj/`
+- `/field-projects/`
+- `/products/`
+- The five `/products/<slug>/` pages
+- `/case-studies/`
+- `/about/`
+- `/contact/`
+
+### Tier 2: proof pages
+
+- The 23 `/case-studies/<slug>/` pages
+- The four `/sectors/<slug>/` pages
+
+### Tier 3: local and editorial pages
+
+- `/locations/siliguri/`, `/locations/malda/`, `/locations/balurghat/`
+- `/blog/` and the six `/blog/<slug>/` guides
+- `/privacy/`
+
+A locale can launch after Tier 1 is reviewed if the owner wants an earlier release. Do not build a partial locale that links to English pages without saying so. Do not put a draft locale in hreflang or the sitemap.
+
+## Translation progress
+
+| Locale | Tier 1 reviewed | Tier 2 reviewed | Tier 3 reviewed | Status |
+|---|---|---|---|---|
+| bn | 0 / 24 | 0 / 27 | 0 / 11 | Draft |
+| hi | 0 / 24 | 0 / 27 | 0 / 11 | Draft |
+| ta | 0 / 24 | 0 / 27 | 0 / 11 | Draft |
+| te | 0 / 24 | 0 / 27 | 0 / 11 | Draft |
+| mr | 0 / 24 | 0 / 27 | 0 / 11 | Draft |
+| gu | 0 / 24 | 0 / 27 | 0 / 11 | Draft |
+| kn | 0 / 24 | 0 / 27 | 0 / 11 | Draft |
+
+The counts are the English source pages. A translated page counts only after the reviewer signs it in the table below.
+
 ## Status rules
 
 - `draft`: not built, not linked, not in the sitemap, no hreflang.
@@ -99,14 +147,14 @@ Do not add localized URLs to the manual sitemap before the pages pass review.
 
 ## Reviewer sign-off
 
-| Locale | Reviewer | Native language confirmed | Pages reviewed | Date | Notes |
-|---|---|---|---|---|---|
-| bn | | | | | |
-| hi | | | | | |
-| ta | | | | | |
-| te | | | | | |
-| mr | | | | | |
-| gu | | | | | |
-| kn | | | | | |
+| Locale | Reviewer profile | Named reviewer | Native language confirmed | Pages reviewed | Date | Notes |
+|---|---|---|---|---|---|---|
+| bn | Native Bengali speaker, reads Bengali script, familiar with West Bengal IT and business terms | To be supplied by owner | | | | |
+| hi | Native Hindi speaker, reads Devanagari, familiar with North India IT and business terms | To be supplied by owner | | | | |
+| ta | Native Tamil speaker, reads Tamil script, familiar with Tamil Nadu IT and business terms | To be supplied by owner | | | | |
+| te | Native Telugu speaker, reads Telugu script, familiar with Telugu-speaking IT and business terms | To be supplied by owner | | | | |
+| mr | Native Marathi speaker, reads Devanagari, familiar with Maharashtra IT and business terms | To be supplied by owner | | | | |
+| gu | Native Gujarati speaker, reads Gujarati script, familiar with Gujarat IT and business terms | To be supplied by owner | | | | |
+| kn | Native Kannada speaker, reads Kannada script, familiar with Karnataka IT and business terms | To be supplied by owner | | | | |
 
-Until this table has a name and a date, the locale stays `draft` and out of the index.
+Until a row has a real named reviewer, the pages reviewed and a date, that locale stays `draft` and out of the index. Do not put a placeholder name or a machine translation in the named reviewer column.
