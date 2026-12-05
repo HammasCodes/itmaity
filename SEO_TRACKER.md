@@ -281,10 +281,19 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 - Added `DOMAIN_DECISIONS.md`: `.com` is national, `.info` is local and field, and the recommended `.in` action is a path-preserving 301 to `.com` including `www`. Live check: `https://itmaity.in/` returns 200 and `https://www.itmaity.in/` returns 200, both with a national commercial title. No DNS or `.htaccess` change was made.
 - Added `COM_PHASE_HANDOFF.md`: the `.com` project is at `C:\Users\91639\OneDrive\Documents\ITMAITY-WORDPRESS`, outside this workspace. It was inspected read-only. No WordPress file was edited. The phase stays gated on the `.info` 62-page deploy.
 
+## 2026-12-05 - 62-page deploy verified live
+
+- `https://itmaity.info/sitemap.xml` now has 62 URLs, including the services, products, locations and blog families.
+- Home returns 200 with the new title `CCTV, Networking and IT Hardware in Raiganj | ITMAITY`, the new schema and the Services, Products, Blog and Case studies links.
+- `/about/`, the four field pages, `/field-projects/`, `/case-studies/`, `/case-studies/the-health-care/`, `/sectors/healthcare/`, `/services/`, `/services/web-development/`, `/products/`, `/products/billing-software/`, `/locations/siliguri/`, `/blog/` and `/blog/cctv-installation-cost-raiganj/` all return 200.
+- `/contact/` returned 200 with `Content-Length: 24789`, exactly the local and zip file size. `/case-studies/dailyfreshnow/` returned 200 through an independent fetch.
+- `http://itmaity.info/` and `https://www.itmaity.info/` both 301 to `https://itmaity.info/`. A missing URL returns the custom 404 with `text/html`.
+- A 62-URL curl sweep triggered the host WAF after the first batch: `/contact/` and `dailyfreshnow` briefly returned 307, 406 or connection resets. The files themselves are correct. Do not run a full sitemap sweep against the live host. Check in a browser or in small batches.
+
 ## Next
 
-- Deploy the 62-page build and verify the new URLs and 62-URL sitemap on cPanel. The live host currently has only `/`, `/contact/`, `/privacy/` and `/404.html`.
-- Submit the 62-URL sitemap to GSC and Bing; request indexing for the hubs, the three strongest case studies and the six guides.
+- Submit the live 62-URL sitemap to GSC and Bing; request indexing for the hubs, the three strongest case studies and the six guides.
+- Open `/contact/` and `/case-studies/dailyfreshnow/` in a normal browser after the WAF cooldown to close the two transient checks.
 - Confirm one native reviewer for each of the seven locales: Bengali, Hindi, Tamil, Telugu, Marathi, Gujarati and Kannada. Add translation records only after review. Every locale stays draft until its reviewer signs the table in `TRANSLATION_REVIEW.md`.
 - Launch order when reviews arrive: Bengali and Hindi cover all 62 pages first. Tamil, Telugu, Marathi, Gujarati and Kannada start with the core pages (home, services, field services, products, case-study hub, about, contact), then case studies, sectors, locations, blog and privacy.
 - Collect owner proof for Siliguri, Malda and Balurghat (job details and photos with permission) before strengthening those pages.
