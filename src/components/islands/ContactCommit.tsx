@@ -78,6 +78,7 @@ export default function ContactCommit() {
         width={300}
         height={54}
         radius={27}
+        icon={null}
       />
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">

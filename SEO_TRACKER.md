@@ -249,7 +249,9 @@ Regression check after the nav, footer and internal-link changes:
 | Case-study hub | 100 | 100 | 100 | 100 | 1.1 s | 10 ms | 0.013 |
 | CCTV field page | 100 | 100 | 100 | 100 | 1.1 s | 0 ms | 0 |
 
-Home remains 99 on the final local run, not 100. The extra nav and footer links did not push the case-study hub or the field template below 100.
+Home measured 99 on the first post-link run and 100 on a later run after the type-check cleanup (LCP 1.5 s, TBT 0). It has varied between 99 and 100 across local runs, so 99 remains the conservative figure. The extra nav and footer links did not push the case-study hub or the field template below 100.
+
+`npx astro check` now passes with 0 errors, 0 warnings and 5 hints. The cleanup removed the unused `Pricing.astro`, `PricingTicket.tsx` and `PricingTabs.tsx` components, fixed the `SlideCommit` icon prop on the home contact form, removed two unused imports, and excluded the local-only folders from `tsconfig.json` so the check no longer scans `subwork/`.
 
 ### Multilingual foundation
 

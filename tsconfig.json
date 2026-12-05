@@ -5,7 +5,11 @@
                     "**/*"
                 ],
     "exclude":  [
-                    "dist"
+                    "dist",
+                    "subwork",
+                    "NINA_OLIVERS",
+                    "graphify-out",
+                    ".commandcode"
                 ],
     "compilerOptions":  {
                             "jsx":  "react-jsx",
