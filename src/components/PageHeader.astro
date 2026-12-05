@@ -1,0 +1,43 @@
+---
+import logo from '../assets/logo.webp';
+import { brand } from '../data/content.ts';
+
+const links = [
+  { label: 'Field services', href: '/#field-services' },
+  { label: 'CCTV', href: '/cctv-installation-raiganj/' },
+  { label: 'Networking', href: '/network-installation-raiganj/' },
+  { label: 'Hardware', href: '/computer-hardware-raiganj/' },
+  { label: 'Field work', href: '/field-projects/' },
+];
+---
+
+<header class="border-b border-line bg-bg">
+  <div class="mx-auto flex max-w-[1280px] items-center gap-6 px-6 py-4 md:px-10">
+    <a href="/" class="shrink-0" aria-label="ITMAITY home">
+      <img src={logo.src} width={logo.width} height={logo.height} alt="" aria-hidden="true" class="h-8 w-auto" />
+    </a>
+
+    <nav class="ml-auto hidden items-center gap-6 lg:flex" aria-label="Primary">
+      {links.map((link) => (
+        <a href={link.href} class="text-xs font-medium text-ink-muted transition-colors hover:text-ink">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="ml-auto flex items-center gap-3 lg:ml-0">
+      <a
+        href={`tel:${brand.phones[1].replace(/-/g, '')}`}
+        class="hidden text-xs font-medium text-ink-muted transition-colors hover:text-ink sm:block"
+      >
+        {brand.phones[1]}
+      </a>
+      <a
+        href="/contact/"
+        class="rounded-full bg-white-btn px-4 py-2 text-xs font-medium text-btn-ink transition-opacity hover:opacity-90"
+      >
+        Request a quote
+      </a>
+    </div>
+  </div>
+</header>

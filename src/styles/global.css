@@ -634,7 +634,7 @@ html:not(.js-reveal) .draw-line {
     position: absolute; left: 0; right: 0; top: 50%; width: auto; max-width: none;
     padding: 0 20px; transform: translateY(-47%);
   }
-  .hero-inner h1 { font-size: min(52px, calc((100vw - 44px) / 8.6)); line-height: 1.05; letter-spacing: -.02em; }
+  .hero-inner h1 { font-size: min(52px, calc((100vw - 44px) / 11.2)); line-height: 1.05; letter-spacing: -.02em; }
   .hero-sub {
     margin-top: 16px; font-size: clamp(15.5px, 4vw, 16.5px); line-height: 1.6;
     letter-spacing: 0; max-width: 100%; margin-left: auto; margin-right: auto;

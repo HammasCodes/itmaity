@@ -1,0 +1,19 @@
+---
+import FieldPage from '../components/FieldPage.astro';
+import { fieldPages, type FieldPage as FieldPageData } from '../data/fieldPages.ts';
+
+export function getStaticPaths() {
+  return fieldPages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: FieldPageData;
+}
+
+const { page } = Astro.props;
+---
+
+<FieldPage page={page} />

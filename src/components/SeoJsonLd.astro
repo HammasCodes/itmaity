@@ -1,5 +1,5 @@
 ---
-import { brand, capabilities } from '../data/content.ts';
+import { brand, capabilities, fieldServices } from '../data/content.ts';
 
 const site = new URL('/', Astro.site ?? 'https://itmaity.info');
 const organizationId = new URL('/#organization', site).toString();
@@ -16,7 +16,7 @@ const schema = {
       logo: new URL('/logo.png', site).toString(),
       image: new URL('/og-image.png', site).toString(),
       description:
-        'ITMAITY provides web development, mobile apps, business software, computer hardware, networking and CCTV installation from Raiganj, West Bengal, with support across India.',
+        'ITMAITY installs and supports CCTV, LAN, Wi-Fi, computer hardware and on-site IT systems from Raiganj, West Bengal, with field deployments across India.',
       slogan: brand.tagline,
       address: {
         '@type': 'PostalAddress',
@@ -29,14 +29,14 @@ const schema = {
       contactPoint: [
         {
           '@type': 'ContactPoint',
-          telephone: '+91-8759-027112',
+          telephone: '+91-87590-27112',
           email: 'infoitmaity@gmail.com',
           contactType: 'customer service',
           areaServed: 'IN',
         },
         {
           '@type': 'ContactPoint',
-          telephone: '+91-9907-227112',
+          telephone: '+91-99072-27112',
           email: 'support@itmaity.com',
           contactType: 'technical support',
           areaServed: 'IN',
@@ -51,19 +51,26 @@ const schema = {
       sameAs: brand.social.map((item) => item.href),
       knowsAbout: [
         ...capabilities.map((item) => item.title),
-        'CCTV installation',
-        'Structured cabling',
-        'Computer hardware supply',
+        ...fieldServices.map((item) => item.title),
       ],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'IT services',
-        itemListElement: capabilities.map((item) => ({
-          '@type': 'Service',
-          name: item.title,
-          description: item.description,
-          provider: { '@id': organizationId },
-        })),
+        itemListElement: [
+          ...capabilities.map((item) => ({
+            '@type': 'Service',
+            name: item.title,
+            description: item.description,
+            provider: { '@id': organizationId },
+          })),
+          ...fieldServices.map((item) => ({
+            '@type': 'Service',
+            name: item.title,
+            description: item.description,
+            url: new URL(item.href, site).toString(),
+            provider: { '@id': organizationId },
+          })),
+        ],
       },
     },
     {

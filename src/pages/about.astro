@@ -1,0 +1,174 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PageFooter from '../components/PageFooter.astro';
+import { brand, fieldServices, mission, team, vision } from '../data/content.ts';
+
+const site = new URL('/', Astro.site ?? 'https://itmaity.info');
+const pageUrl = new URL('/about/', site).toString();
+const organizationId = new URL('/#organization', site).toString();
+const websiteId = new URL('/#website', site).toString();
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'About ITMAITY',
+      isPartOf: { '@id': websiteId },
+      about: { '@id': organizationId },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site.toString() },
+        { '@type': 'ListItem', position: 2, name: 'About', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title="About ITMAITY | CCTV, Networking and IT Hardware"
+  description="About ITMAITY, a Raiganj company installing CCTV, networks and computer hardware, with field deployments across India."
+>
+  <PageHeader />
+
+  <main class="bg-bg">
+    <div class="mx-auto max-w-[1280px] px-6 pt-10 md:px-10">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">
+          <li><a href="/" class="transition-colors hover:text-ink">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-ink-muted">About</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="pb-16 pt-10 md:pb-24">
+      <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+        <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">About ITMAITY</p>
+        <h1 class="mt-6 max-w-3xl text-[clamp(2.4rem,5vw,4.4rem)] leading-[1.02] font-medium tracking-[-0.045em] text-balance text-ink">
+          A Raiganj team for the systems a business runs on.
+        </h1>
+        <p class="mt-7 max-w-2xl text-[1.08rem] leading-relaxed text-ink-muted">
+          ITMAITY installs and supports CCTV, office networks and computer hardware from Raiganj,
+          West Bengal. The same team also builds software and websites through itmaity.com. Field
+          work is the part this site covers.
+        </p>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+      <section class="grid gap-8 border-t border-line py-12 md:py-16 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] lg:gap-20">
+        <h2 class="text-[clamp(1.6rem,2.8vw,2.3rem)] leading-[1.08] font-medium tracking-[-0.03em] text-ink">What we do</h2>
+        <div class="space-y-4 text-[1.02rem] leading-relaxed text-ink-muted">
+          <p>
+            We survey the site, agree a written scope and install the system. That covers CCTV and
+            recording, LAN and Wi-Fi, structured cabling, computer hardware, and the support that
+            follows.
+          </p>
+          <p>
+            For software, websites, mobile apps, digital marketing and the ITMAITY products, use
+            <a href="https://itmaity.com/" class="text-accent underline decoration-line-strong underline-offset-4">itmaity.com</a>.
+            This site stays focused on field infrastructure so the two do not compete for the same
+            searches.
+          </p>
+          <ul class="mt-2 grid gap-3 border-t border-line pt-4 sm:grid-cols-2">
+            {fieldServices.map((service) => (
+              <li>
+                <a href={service.href} class="font-medium text-ink transition-colors hover:text-accent">{service.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="grid gap-8 border-t border-line py-12 md:py-16 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] lg:gap-20">
+        <h2 class="text-[clamp(1.6rem,2.8vw,2.3rem)] leading-[1.08] font-medium tracking-[-0.03em] text-ink">How we work</h2>
+        <div class="space-y-4 text-[1.02rem] leading-relaxed text-ink-muted">
+          <p>
+            A site visit comes before a quote. We look at the layout, the cabling route, the power and
+            the way the team actually works. The quote lists what is included, and changes are agreed
+            before they are made.
+          </p>
+          <p>
+            After installation we test the system, label what needs a label and walk the local team
+            through the handover. Support continues after that, under a scope agreed in writing.
+          </p>
+        </div>
+      </section>
+
+      <section class="grid gap-8 border-t border-line py-12 md:py-16 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] lg:gap-20">
+        <h2 class="text-[clamp(1.6rem,2.8vw,2.3rem)] leading-[1.08] font-medium tracking-[-0.03em] text-ink">Mission and vision</h2>
+        <div class="space-y-5 text-[1.02rem] leading-relaxed text-ink-muted">
+          <div>
+            <p class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Mission</p>
+            <p class="mt-2">{mission}</p>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Vision</p>
+            <p class="mt-2">{vision}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-t border-line py-12 md:py-16">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">The team</p>
+            <h2 class="mt-4 text-[clamp(1.6rem,2.8vw,2.3rem)] leading-[1.08] font-medium tracking-[-0.03em] text-ink">
+              People you can reach.
+            </h2>
+          </div>
+          <p class="max-w-sm text-sm leading-relaxed text-ink-muted">
+            Field work is planned and supported by the same team, not a call centre.
+          </p>
+        </div>
+        <ul class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-5">
+          {team.map((member) => (
+            <li>
+              <div class="overflow-hidden rounded-2xl border border-line bg-bg-raised">
+                <img
+                  src={member.photo.src}
+                  width={member.photo.width}
+                  height={member.photo.height}
+                  alt={member.name}
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[4/5] w-full object-cover object-top"
+                />
+              </div>
+              <p class="mt-3 text-sm font-medium text-ink">{member.name}</p>
+              <p class="mt-0.5 font-mono text-[10px] tracking-[0.12em] text-ink-dim uppercase">{member.role}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="grid gap-8 border-t border-line py-12 md:py-16 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] lg:gap-20">
+        <h2 class="text-[clamp(1.6rem,2.8vw,2.3rem)] leading-[1.08] font-medium tracking-[-0.03em] text-ink">Where we are</h2>
+        <div class="space-y-4 text-[1.02rem] leading-relaxed text-ink-muted">
+          <p class="text-ink">{brand.legalAddress}</p>
+          <p>
+            We work in Raiganj, across Uttar Dinajpur and North Bengal, and at field sites in other
+            states. Travel outside the local area is agreed in the quote.
+          </p>
+          <p>
+            <a href={`tel:${brand.phones[1].replace(/-/g, '')}`} class="text-ink hover:text-accent">{brand.phones[1]}</a>
+            <span class="mx-2 text-ink-dim">·</span>
+            <a href={`mailto:${brand.emails[1]}`} class="text-ink hover:text-accent">{brand.emails[1]}</a>
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <PageFooter />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Layout>

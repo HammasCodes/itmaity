@@ -7,7 +7,7 @@ export const brand = {
   tagline: 'Software, digital and systems, engineered for growth.',
   legalAddress: 'Opposite of GST Office, Chandar, Raiganj, Uttar Dinajpur, West Bengal - 733134',
   emails: ['support@itmaity.com', 'infoitmaity@gmail.com'],
-  phones: ['+91-9907-227112', '+91-8759-027112'],
+  phones: ['+91-99072-27112', '+91-87590-27112'],
   whatsapp: 'https://wa.me/918759027112?text=Hi%2C%20I%27m%20interested%20in%20your%20services.',
   social: [
     { label: 'Facebook', href: 'https://www.facebook.com/itmaity' },
@@ -19,24 +19,55 @@ export const brand = {
 };
 
 export const nav = [
-  { label: 'Work', href: '#work' },
-  { label: 'Services', href: '#services' },
-  { label: 'Pricing', href: '#pricing' },
+  { label: 'CCTV', href: '/cctv-installation-raiganj/' },
+  { label: 'Networking', href: '/network-installation-raiganj/' },
+  { label: 'Hardware', href: '/computer-hardware-raiganj/' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export const hero = {
-  eyebrow: 'Software · Digital · Systems',
-  lines: ['Digital products,', 'engineered to grow.'],
+  eyebrow: 'CCTV · Networking · Hardware',
+  lines: ['CCTV and IT hardware', 'in Raiganj.'],
   sub: [
-    'We design and build high-performance websites, mobile apps,',
-    'enterprise software and AI systems for growing businesses,',
-    'backed by Pan-India IT infrastructure and round the clock support.',
+    'CCTV, LAN, Wi-Fi and computer hardware for',
+    'businesses in Raiganj and North Bengal, with',
+    'field deployments across India.',
   ],
-  ctaPrimary: { label: 'Start a Project', href: '#contact' },
-  ctaSecondary: { label: 'View Our Work', href: '#work' },
+  ctaPrimary: { label: 'Request a Quote', href: '#contact' },
+  ctaSecondary: { label: 'See Field Work', href: '/field-projects/' },
 };
+
+export const fieldServices = [
+  {
+    index: '01',
+    title: 'CCTV installation and maintenance',
+    description:
+      'Dome, bullet and IP camera systems, recording, mobile viewing and maintenance for shops, offices and homes.',
+    href: '/cctv-installation-raiganj/',
+  },
+  {
+    index: '02',
+    title: 'LAN, Wi-Fi and structured cabling',
+    description:
+      'Office networks, routers, switches, Wi-Fi and structured cabling, installed and documented for reliable daily work.',
+    href: '/network-installation-raiganj/',
+  },
+  {
+    index: '03',
+    title: 'Computer hardware supply',
+    description:
+      'Desktops, laptops, printers, scanners and networking hardware, supplied, configured and supported by our team.',
+    href: '/computer-hardware-raiganj/',
+  },
+  {
+    index: '04',
+    title: 'On-site support and maintenance',
+    description:
+      'Preventive maintenance, on-site support and annual maintenance for the systems we install.',
+    href: '/it-support-amc-raiganj/',
+  },
+];
 
 export const heroStats = [
   { value: '120+', label: 'Projects delivered' },
@@ -294,7 +325,7 @@ export const faqs: FaqItem[] = [
   {
     question: 'How do I request a quote or book your service?',
     answer:
-      'Use any "Get Quote" button in the pricing section, message us on WhatsApp, or send your requirements through the contact form. We reply with a scoped quote, usually within one business day.',
+      'Use the Request a Quote button on this page, message us on WhatsApp, or send your requirements through the contact form. We reply with a scoped quote, usually within one business day.',
   },
   {
     question: 'Do you sell computer hardware too?',

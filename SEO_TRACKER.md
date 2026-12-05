@@ -145,21 +145,37 @@ Still open: 301 redirects and `ErrorDocument` on the server, GA4 key events mark
    ```
    Expect 404 with `text/html`. Open it in a browser and confirm the ITMAITY 404 page.
    ```powershell
-   curl.exe -s https://itmaity.info/ | findstr /C:"og:image" /C:"application/ld+json" /C:"Hardware and Networking in Raiganj"
+   curl.exe -s https://itmaity.info/ | findstr /C:"og:image" /C:"application/ld+json" /C:"CCTV, Networking and IT Hardware in Raiganj"
    ```
    Expect all three.
    ```powershell
    curl.exe -sI https://itmaity.info/privacy/
    ```
-   Expect 200 and `text/html`. The sitemap should now list two URLs.
+   Expect 200 and `text/html`. The sitemap should now list nine URLs.
 6. **Search Console.** Request indexing for `https://itmaity.info/`. Recheck the sitemap status. Submit nothing else.
 7. **GA4.** In Admin, Events, mark `generate_lead`, `whatsapp_click`, `phone_click` and `email_click` as key events. Test each from the live page and check Realtime and the Events report.
 
-## Next: phase 2
+## 2026-12-05: master plan and field pages
 
-- Keyword and competitor research for the local and field-work role, with a separate openseo project for .info and India location code 2356.
-- Service pages for local and field intent, each with its own title, canonical and sitemap entry. Verify how `@astrojs/sitemap` works before adding it.
-- Case studies from confirmed portfolio work.
-- Privacy page.
-- Rewrite the hero H1 around the local and field role.
-- Decide whether the Network section's national keyword headings stay, since they point at .com and .in.
+- Approved master plan: `~/.commandcode/plans/itmaity-master-seo-plan.md`.
+- Portfolio decision: itmaity.com stays the national authority; itmaity.info owns CCTV, LAN/Wi-Fi, computer hardware, on-site support/AMC and field deployments. `.info` does not create software, web, app or marketing pages; it links to `.com`. `.in` decision is still pending (recommended 301 to `.com`).
+- New pages built in `src/pages/`: `/cctv-installation-raiganj/`, `/network-installation-raiganj/`, `/computer-hardware-raiganj/`, `/it-support-amc-raiganj/`, `/field-projects/`, `/about/`, `/contact/`.
+- Home repositioned: title `CCTV, Networking and IT Hardware in Raiganj | ITMAITY`, H1 `CCTV and IT hardware in Raiganj.`, new field-services section, nav links to the service pages, hero CTA to field work.
+- The `.info` pricing section and its `#pricing` nav link were removed. `.info` now asks for a written quote and stays price-free.
+- New shared components: `FieldServices.astro`, `FieldPage.astro`, `PageHeader.astro`, `PageFooter.astro`. Page content lives in `src/data/fieldPages.ts`.
+- Schema: global Organization/ProfessionalService now includes the field services in `knowsAbout` and the offer catalogue. Each page adds `Service`, `BreadcrumbList` and `WebPage` JSON-LD. No Review or AggregateRating.
+- Sitemap now has 9 URLs. All built internal links resolve. Titles, H1s and canonicals are unique.
+- Keyword and competitor files: `SEO_KEYWORD_MAP.csv` (cross-domain, with known `.com` volumes and `.info` volumes pending), `SEO_QUESTIONS.csv`, `SEO_COMPETITORS.md`.
+- Lighthouse before the accessibility fix: home mobile 100/100/100 and 100/100/99, median 100; home desktop 100/100/100; CCTV page 100 performance, 95 accessibility. The CCTV failure was a footer target-size issue, fixed by giving the phone/email links a 24 px target. Recheck after rebuild.
+- Owner data still needed: CCTV brands and recent jobs, photos and permissions, AMC terms, service area, and whether Siliguri has real jobs. No brands, counts, years, response times or prices were invented.
+- Not yet done: deploy the new pages, submit to GSC/Bing, run the OpenSEO `.info` project (cap 200 credits), and start the `.com` case-study/about work in `ITMAITY-WORDPRESS`.
+
+## Next
+
+- Rebuild, deploy, verify all 9 live URLs, custom 404 and 301s.
+- Run Lighthouse on every new page; keep 100.
+- Submit the 9-URL sitemap to GSC and Bing, request indexing.
+- Run the 10-seed OpenSEO `.info` round and fill volumes/KD.
+- Collect owner proof and replace any generic proof placeholders.
+- Start the `.com` P0/P1 work from the master plan in the WordPress workspace.
+- Decide `.in` (301 or noindex) and the one primary NAP.

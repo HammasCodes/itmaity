@@ -3,9 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import StickyNav from '../components/StickyNav.astro';
 import Hero from '../components/Hero.astro';
 import Stats from '../components/Stats.astro';
+import FieldServices from '../components/FieldServices.astro';
 import Capabilities from '../components/Capabilities.astro';
 import OurWork from '../components/OurWork.astro';
-import Pricing from '../components/Pricing.astro';
 import TechStack from '../components/TechStack.astro';
 import Clients from '../components/Clients.astro';
 import Hardware from '../components/Hardware.astro';
@@ -25,30 +25,28 @@ import Footer from '../components/Footer.astro';
   <div class="relative z-10">
     <div data-panel class="panel bg-bg">
       <Stats />
+      <FieldServices />
       <Capabilities />
     </div>
     <div data-panel class="panel bg-bg-raised">
       <OurWork />
     </div>
     <div data-panel class="panel bg-bg">
-      <Pricing />
-    </div>
-    <div data-panel class="panel bg-bg-raised">
       <TechStack />
       <Clients />
     </div>
-    <div data-panel class="panel bg-bg">
+    <div data-panel class="panel bg-bg-raised">
       <Hardware />
     </div>
-    <div data-panel class="panel bg-bg-raised">
+    <div data-panel class="panel bg-bg">
       <About />
     </div>
-    <div data-panel class="panel bg-bg">
+    <div data-panel class="panel bg-bg-raised">
       <Faq />
       <Contact />
       <Network />
     </div>
-    <div data-panel class="panel bg-bg-raised">
+    <div data-panel class="panel bg-bg">
       <Footer />
     </div>
   </div>
