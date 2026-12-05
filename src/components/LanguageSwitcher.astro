@@ -1,0 +1,62 @@
+---
+import { localeByCode, type LocaleCode } from '../i18n/locales.ts';
+
+interface Props {
+  locale: LocaleCode;
+  alternates: { hreflang: string; href: string }[];
+}
+
+const { locale, alternates } = Astro.props;
+const current = localeByCode[locale];
+const others = alternates.filter(
+  (alternate) => alternate.hreflang !== locale && alternate.hreflang !== 'x-default',
+);
+const show = others.length > 0;
+
+function flagFor(code: LocaleCode): string {
+  return localeByCode[code].flag === 'india' ? '🇮🇳' : '🌐';
+}
+---
+
+{show && (
+  <details class="relative">
+    <summary
+      class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-line px-3 py-2 text-xs font-medium text-ink [&::-webkit-details-marker]:hidden"
+      aria-label="Change language"
+    >
+      <span aria-hidden="true">{flagFor(locale)}</span>
+      <span>{current.nativeName}</span>
+      <span aria-hidden="true" class="text-ink-dim">⌄</span>
+    </summary>
+    <div
+      class="absolute right-0 top-full z-50 mt-2 w-56 rounded-2xl border border-line bg-bg p-2 shadow-[0_20px_50px_rgba(11,11,14,0.16)]"
+    >
+      {alternates.map((alternate) => {
+        const meta = localeByCode[alternate.hreflang as LocaleCode];
+        if (!meta) return null;
+        const isCurrent = alternate.hreflang === locale;
+
+        return isCurrent ? (
+          <span
+            aria-current="true"
+            class="flex items-center gap-2 rounded-xl bg-bg-raised px-3 py-2.5 text-sm text-ink"
+          >
+            <span aria-hidden="true">{flagFor(meta.code)}</span>
+            <span class="flex-1">{meta.nativeName}</span>
+            <span aria-hidden="true" class="text-accent">✓</span>
+          </span>
+        ) : (
+          <a
+            href={alternate.href}
+            hreflang={alternate.hreflang}
+            lang={alternate.hreflang}
+            class="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm text-ink-muted transition-colors hover:bg-bg-raised hover:text-ink"
+          >
+            <span aria-hidden="true">{flagFor(meta.code)}</span>
+            <span>{meta.nativeName}</span>
+          </a>
+        );
+      })}
+    </div>
+  </details>
+)}

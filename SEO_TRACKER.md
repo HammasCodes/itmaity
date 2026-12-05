@@ -188,12 +188,86 @@ Still open: 301 redirects and `ErrorDocument` on the server, GA4 key events mark
 - `inlineStylesheets: 'always'` was tested and reverted: it dropped home to 91 and hub to 94. External stylesheet stays.
 - Case-study titles are all 60 characters or fewer; descriptions 140 to 160.
 
+## 2026-12-05 - Phase 2 English pages and i18n foundation
+
+**Supersession note.** The earlier field-page entry said `.info` would not create software, web, app or marketing pages and would link to `.com`. The newer approved multipage plan (`~/.commandcode/plans/itmaity-multipage-case-study-i18n-plan.md`, section 2.3) explicitly allows location-qualified software and product pages so `.info` does not compete with `.com` for national head terms. This phase follows the newer plan. The new pages are local-qualified; `.com` keeps the national commercial primaries.
+
+### English pages built
+
+25 new pages, 62 indexable English pages in total:
+
+- Services: `/services/` plus `/services/software-development/`, `web-development`, `mobile-apps`, `erp-crm`, `ai-automation`, `cloud-devops`, `cybersecurity`, `network-automation`.
+- Products: `/products/` plus `billing-software`, `pathology-lab-software`, `clinic-management-software`, `hospital-management-software`, `ai-appointment-booking-software`.
+- Locations: `/locations/siliguri/`, `/locations/malda/`, `/locations/balurghat/`. No `/locations/raiganj/` because the home page and four field pages already target Raiganj.
+- Blog: `/blog/` plus six guides (CCTV cost, camera count, LAN/Wi-Fi, computer buying, AMC, billing software).
+
+Data and templates added: `src/data/services.ts`, `products.ts`, `locations.ts`, `blog.ts`; `ServicePage.astro`, `ProductPage.astro`, `LocationPage.astro`, `BlogPost.astro`, `ServiceCard.astro`, `ProductCard.astro`, `PostCard.astro`; routes under `src/pages/services/`, `products/`, `locations/`, `blog/`.
+
+### Location proof
+
+- Siliguri and Balurghat: listed field deployment locations in the published networking list and field-projects page. The pages say the site was part of a multi-location rollout and do not publish the client name or photos.
+- Malda: the Dr. Rajdeep Baby Care clinic website, a real Malda project. The page does not claim a CCTV or network deployment in Malda.
+- No city page was created without a documented job or deployment. No photos, counts or local offices were invented.
+
+### Internal links
+
+- Header and footer link to Services, Products, Case studies, Blog and the three locations.
+- Home links to Services and Products from the capability section, to the Blog from the work section, and to the three locations from the footer.
+- Sector pages now link to the local service and product pages.
+- Service, product, location and blog templates link to related case studies, products, services, field pages and guides.
+- Every new page has at least two inbound internal links.
+
+### Metadata, schema and sitemap
+
+- All 25 new pages: unique title 50 to 60 characters, description 140 to 160, one H1, canonical, breadcrumb, OG metadata and valid JSON-LD.
+- Schema: `Service` for service and location pages, `SoftwareApplication` without offers or ratings for products, `BlogPosting` with the Organization as author, `CollectionPage` + `ItemList` for the three hubs, `BreadcrumbList` everywhere.
+- No prices, reviews, ratings, awards, client results or invented dates. Hospital management and AI booking state that no deployment is claimed where none can be shown.
+- `public/sitemap.xml` is still manual and now has 62 URLs. `robots.txt` still points to `sitemap.xml`. `@astrojs/sitemap` was not added, so there is no `sitemap-index.xml`.
+- All built internal links resolve. No broken links and no JSON-LD parse errors.
+
+### Lighthouse, local production preview
+
+Seven new templates, mobile, Lighthouse 13.7.0:
+
+| Template | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| Service detail | 100 | 100 | 100 | 100 | 1.2 s | 70 ms | 0.011 |
+| Product detail | 100 | 100 | 100 | 100 | 1.1 s | 10 ms | 0.01 |
+| Location detail | 100 | 100 | 100 | 100 | 1.1 s | 0 ms | 0.011 |
+| Blog post | 100 | 100 | 100 | 100 | 1.1 s | 0 ms | 0 |
+| Services hub | 100 | 100 | 100 | 100 | 1.1 s | 0 ms | 0 |
+| Products hub | 100 | 100 | 100 | 100 | 1.2 s | 10 ms | 0 |
+| Blog hub | 100 | 100 | 100 | 100 | 1.1 s | 0 ms | 0 |
+
+These are lab numbers against `npm run preview`. The live TTFB limitation is unchanged.
+
+Regression check after the nav, footer and internal-link changes:
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| Home | 99 | 100 | 100 | 100 | 1.5 s | 120 ms | 0.002 |
+| Case-study hub | 100 | 100 | 100 | 100 | 1.1 s | 10 ms | 0.013 |
+| CCTV field page | 100 | 100 | 100 | 100 | 1.1 s | 0 ms | 0 |
+
+Home remains 99 on the final local run, not 100. The extra nav and footer links did not push the case-study hub or the field template below 100.
+
+### Multilingual foundation
+
+- `astro.config.mjs`: i18n with `en, bn, hi, ta, te, mr, gu, kn`; `defaultLocale: en`; `prefixDefaultLocale: false`; `redirectToDefaultLocale: false` so no `/en/` route is added.
+- `src/i18n/locales.ts`: locale registry with native names, flag/globe cue, OG locale and script font.
+- `src/i18n/translations.ts`: per-page translation records with `draft`, `reviewed`, `published`. The registry is empty until native review. Draft records never enter hreflang, links or the sitemap.
+- `Layout.astro`: `<html lang>`, self canonical, hreflang for reviewed locales plus `x-default` to English, `og:locale` and `og:locale:alternate`.
+- `LanguageSwitcher.astro`: native names, Indian flag for Indian languages, globe for English, no JS. It renders only when at least one reviewed alternate exists, so there are no dead language links today.
+- Fonts: six Noto variable script packages are installed. `src/i18n/fonts.ts` emits one standalone CSS asset per script, and a page links only its own locale stylesheet. English links none and keeps Plus Jakarta. The six script CSS and woff2 assets are present in `_astro` for the locale phase, but no English page references them. A temporary Bengali test page confirmed `lang="bn"`, bidirectional hreflang, `x-default` to English, the switcher, and only the Bengali font CSS loading. The test pages and record were removed.
+- No localized page is built or indexed. Bengali, Hindi, Tamil, Telugu, Marathi, Gujarati and Kannada remain draft until a native reviewer is confirmed. The six scheduled languages without ISO 639-1 codes are still out of this phase.
+
 ## Next
 
-- Deploy the 37-page build and verify the new URLs, hub, sector links and sitemap on cPanel.
-- Submit the 37-URL sitemap to GSC and Bing; request indexing for the hub, healthcare sector and three strongest case studies.
-- Add the service hub, software service pages, product pages, city pages and blog (Phase 2).
-- Add Bengali and Hindi, then the remaining five selected languages, with native review before indexing.
+- Deploy the 62-page build and verify the new URLs and 62-URL sitemap on cPanel. The 37-page build was not confirmed live either.
+- Submit the 62-URL sitemap to GSC and Bing; request indexing for the hubs, the three strongest case studies and the six guides.
+- Confirm native reviewers for Bengali and Hindi first. Add translation records only after review. Keep every other locale draft.
+- Collect owner proof for Siliguri, Malda and Balurghat (job details and photos with permission) before strengthening those pages.
 - Collect client-approved results, quotes and photos before adding any outcome to a case study.
 - Continue the `.com` national work and keep `.info` software/product pages location-qualified.
+- Decide whether to add a locations hub. Not added in this phase because only three cities have documented proof.
 

@@ -1,0 +1,195 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PageFooter from '../../components/PageFooter.astro';
+import PageMotion from '../../components/PageMotion.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CaseStudyCard from '../../components/CaseStudyCard.astro';
+import { products, productsHub } from '../../data/products.ts';
+import { caseStudyBySlug } from '../../data/caseStudies.ts';
+
+const site = new URL('/', Astro.site ?? 'https://itmaity.info');
+const pageUrl = new URL('/products/', site).toString();
+const websiteId = new URL('/#website', site).toString();
+
+const relatedStudies = ['hracfi-billing', 'trucare-diagnostic', 'the-health-care'].flatMap((slug) => {
+  const study = caseStudyBySlug[slug];
+  return study ? [study] : [];
+});
+
+const setupSteps = [
+  {
+    title: 'Setup and data import',
+    body:
+      'We confirm the users, the modules and the data. Items, tests or patient lists are imported where the format allows, and the access rules are set before training.',
+  },
+  {
+    title: 'Training for each role',
+    body:
+      'The counter, the lab desk, the clinic front desk and the owner see the screens they actually use. Training happens with the working data, not a generic demo.',
+  },
+  {
+    title: 'Local support after go-live',
+    body:
+      'The team that installed the system is the team you call. Hardware, network and software support can sit under one support scope.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'ITMAITY products',
+      description: productsHub.description,
+      isPartOf: { '@id': websiteId },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${pageUrl}#list`,
+      numberOfItems: products.length,
+      itemListElement: products.map((product, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: product.name,
+        url: new URL(`/products/${product.slug}/`, site).toString(),
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site.toString() },
+        { '@type': 'ListItem', position: 2, name: 'Products', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<Layout title={productsHub.title} description={productsHub.description}>
+  <PageHeader />
+
+  <main class="bg-bg">
+    <div class="mx-auto max-w-[1280px] px-6 pt-10 md:px-10">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">
+          <li><a href="/" class="transition-colors hover:text-ink">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-ink-muted">Products</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="pb-14 pt-10 md:pb-20">
+      <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+        <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">{productsHub.eyebrow}</p>
+        <h1 class="mt-6 max-w-4xl text-[clamp(2.5rem,6vw,5rem)] leading-[0.98] font-medium tracking-[-0.05em] text-balance text-ink">
+          {productsHub.h1}
+        </h1>
+        <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,0.35fr)] lg:items-end">
+          <p class="max-w-2xl text-[1.08rem] leading-relaxed text-ink-muted">{productsHub.intro}</p>
+          <div class="flex gap-8 lg:justify-end">
+            <div>
+              <p class="text-4xl leading-none font-medium tracking-[-0.04em] text-ink">{products.length}</p>
+              <p class="mt-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Products</p>
+            </div>
+            <div>
+              <p class="text-4xl leading-none font-medium tracking-[-0.04em] text-ink">1</p>
+              <p class="mt-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Local team</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-[1280px] px-6 pb-20 md:px-10 md:pb-28">
+      <div class="mb-6 flex items-end justify-between gap-4 border-t border-line pt-6">
+        <h2 class="font-mono text-[11px] tracking-[0.18em] text-ink-dim uppercase">The products</h2>
+        <a href="/contact/" class="font-mono text-[10px] tracking-[0.14em] text-accent uppercase hover:text-ink">Book a demo</a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {products.map((product) => <ProductCard product={product} />)}
+      </div>
+      <p class="mt-6 max-w-3xl text-sm leading-relaxed text-ink-dim">
+        The full feature detail, screenshots and live demos are on itmaity.com. This site adds the local route: setup, training and support from Raiganj. No prices are published here.
+      </p>
+    </div>
+
+    <div class="border-y border-line bg-bg-raised">
+      <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-20">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,0.45fr)_minmax(0,0.55fr)] lg:gap-20">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Local setup</p>
+            <h2 class="mt-4 max-w-xl text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.05] font-medium tracking-[-0.04em] text-ink">
+              Software is not finished at the login.
+            </h2>
+            <p class="mt-5 max-w-md text-[1.02rem] leading-relaxed text-ink-muted">
+              The product has to fit the counter, the lab desk or the clinic front desk. The local team handles the setup, the data and the training.
+            </p>
+          </div>
+          <ol class="border-t border-line">
+            {setupSteps.map((step, index) => (
+              <li class="grid gap-3 border-b border-line py-5 sm:grid-cols-[auto_1fr] sm:gap-6">
+                <span class="font-mono text-[11px] text-accent">{String(index + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 class="text-[1.05rem] font-medium tracking-[-0.02em] text-ink">{step.title}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-ink-muted">{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Related work</p>
+          <h2 class="mt-4 text-[clamp(1.8rem,3.4vw,2.7rem)] leading-[1.04] font-medium tracking-[-0.04em] text-ink">
+            Projects around the products.
+          </h2>
+        </div>
+        <a href="/case-studies/" class="text-sm font-medium text-ink transition-colors hover:text-accent">
+          All case studies →
+        </a>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {relatedStudies.map((study) => <CaseStudyCard study={study} compact />)}
+      </div>
+    </div>
+
+    <div class="border-t border-line bg-bg-raised">
+      <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-20">
+        <div class="grid gap-8 rounded-3xl border border-line bg-bg p-8 md:p-12 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,0.35fr)] lg:items-center">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Next step</p>
+            <h2 class="mt-4 max-w-2xl text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[1.04] font-medium tracking-[-0.04em] text-balance text-ink">
+              See the product with your own data.
+            </h2>
+            <p class="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-ink-muted">
+              Tell us the shop, lab or clinic workflow. We will show the relevant product and confirm the setup scope in writing.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 lg:justify-end">
+            <a href="/contact/" class="inline-flex items-center gap-2 rounded-full bg-white-btn px-6 py-3 text-sm font-medium text-btn-ink transition-opacity hover:opacity-90">
+              Book a demo
+            </a>
+            <a href="https://itmaity.com/our-products/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent">
+              All products on itmaity.com
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <PageFooter />
+  <PageMotion />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Layout>

@@ -1,0 +1,169 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PageFooter from '../../components/PageFooter.astro';
+import PageMotion from '../../components/PageMotion.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { softwareServices, servicesHub } from '../../data/services.ts';
+import { fieldServices } from '../../data/content.ts';
+
+const site = new URL('/', Astro.site ?? 'https://itmaity.info');
+const pageUrl = new URL('/services/', site).toString();
+const websiteId = new URL('/#website', site).toString();
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'ITMAITY services',
+      description: servicesHub.description,
+      isPartOf: { '@id': websiteId },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${pageUrl}#list`,
+      numberOfItems: softwareServices.length + fieldServices.length,
+      itemListElement: [
+        ...softwareServices.map((service, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: service.name,
+          url: new URL(`/services/${service.slug}/`, site).toString(),
+        })),
+        ...fieldServices.map((service, index) => ({
+          '@type': 'ListItem',
+          position: softwareServices.length + index + 1,
+          name: service.title,
+          url: new URL(service.href, site).toString(),
+        })),
+      ],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site.toString() },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<Layout title={servicesHub.title} description={servicesHub.description}>
+  <PageHeader />
+
+  <main class="bg-bg">
+    <div class="mx-auto max-w-[1280px] px-6 pt-10 md:px-10">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">
+          <li><a href="/" class="transition-colors hover:text-ink">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-ink-muted">Services</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="pb-14 pt-10 md:pb-20">
+      <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+        <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">{servicesHub.eyebrow}</p>
+        <h1 class="mt-6 max-w-4xl text-[clamp(2.5rem,6vw,5rem)] leading-[0.98] font-medium tracking-[-0.05em] text-balance text-ink">
+          {servicesHub.h1}
+        </h1>
+        <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,0.35fr)] lg:items-end">
+          <p class="max-w-2xl text-[1.08rem] leading-relaxed text-ink-muted">{servicesHub.intro}</p>
+          <div class="flex gap-8 lg:justify-end">
+            <div>
+              <p class="text-4xl leading-none font-medium tracking-[-0.04em] text-ink">{softwareServices.length}</p>
+              <p class="mt-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Software services</p>
+            </div>
+            <div>
+              <p class="text-4xl leading-none font-medium tracking-[-0.04em] text-ink">{fieldServices.length}</p>
+              <p class="mt-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Field services</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-[1280px] px-6 pb-20 md:px-10 md:pb-28">
+      <div class="mb-6 flex items-end justify-between gap-4 border-t border-line pt-6">
+        <h2 class="font-mono text-[11px] tracking-[0.18em] text-ink-dim uppercase">Software and digital</h2>
+        <a href="/contact/" class="font-mono text-[10px] tracking-[0.14em] text-accent uppercase hover:text-ink">Request a quote</a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {softwareServices.map((service) => <ServiceCard service={service} />)}
+      </div>
+    </div>
+
+    <div class="border-y border-line bg-bg-raised">
+      <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-20">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,0.55fr)_minmax(0,0.45fr)] lg:gap-20">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Field services</p>
+            <h2 class="mt-4 max-w-xl text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.05] font-medium tracking-[-0.04em] text-ink">
+              The physical side of the same work.
+            </h2>
+            <p class="mt-5 max-w-md text-[1.02rem] leading-relaxed text-ink-muted">
+              CCTV, LAN, Wi-Fi, computer hardware and on-site support, installed and maintained from Raiganj.
+            </p>
+            <a href="/field-projects/" class="mt-6 inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent">
+              See field deployments
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <ul class="border-t border-line">
+            {fieldServices.map((service) => (
+              <li class="border-b border-line">
+                <a href={service.href} class="group flex items-start justify-between gap-6 py-4">
+                  <span>
+                    <span class="block text-[1.02rem] font-medium text-ink transition-colors group-hover:text-accent">{service.title}</span>
+                    <span class="mt-1 block text-sm leading-relaxed text-ink-muted">{service.description}</span>
+                  </span>
+                  <span class="mt-1 shrink-0 text-ink-dim transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-20">
+      <div class="grid gap-8 md:grid-cols-2">
+        <a href="/products/" class="group rounded-3xl border border-line bg-bg-raised p-8 transition-colors hover:border-accent md:p-10">
+          <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Products</p>
+          <h2 class="mt-4 text-[clamp(1.7rem,3vw,2.3rem)] leading-[1.06] font-medium tracking-[-0.03em] text-ink">
+            Billing, clinic and lab software.
+          </h2>
+          <p class="mt-3 max-w-md text-sm leading-relaxed text-ink-muted">
+            Five products with local setup and support, described with the projects that show them.
+          </p>
+          <span class="mt-6 inline-block font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase transition-colors group-hover:text-accent">
+            Explore products →
+          </span>
+        </a>
+        <a href="/case-studies/" class="group rounded-3xl border border-line bg-bg-raised p-8 transition-colors hover:border-accent md:p-10">
+          <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Case studies</p>
+          <h2 class="mt-4 text-[clamp(1.7rem,3vw,2.3rem)] leading-[1.06] font-medium tracking-[-0.03em] text-ink">
+            See the work before you ask.
+          </h2>
+          <p class="mt-3 max-w-md text-sm leading-relaxed text-ink-muted">
+            Live client projects, the scope and the public facts, without invented results.
+          </p>
+          <span class="mt-6 inline-block font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase transition-colors group-hover:text-accent">
+            Read the case studies →
+          </span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <PageFooter />
+  <PageMotion />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Layout>

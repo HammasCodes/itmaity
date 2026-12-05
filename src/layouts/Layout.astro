@@ -3,12 +3,16 @@ import '../styles/global.css';
 import Cursor from '@/components/Cursor.astro';
 import SeoJsonLd from '@/components/SeoJsonLd.astro';
 import { heroPosterAvif, heroPosterMobileAvif, HERO_VIDEO_ORIGIN } from '@/components/heroMedia';
+import { getCurrentLocale, localeByCode, type LocaleCode } from '@/i18n/locales.ts';
+import { localeFontUrls } from '@/i18n/fonts.ts';
+import { getLanguageAlternates } from '@/i18n/translations.ts';
 
 interface Props {
   title?: string;
   description?: string;
   includeSchema?: boolean;
   preloadHero?: boolean;
+  lang?: LocaleCode;
 }
 
 const {
@@ -16,15 +20,37 @@ const {
   description = 'ITMAITY installs and supports CCTV, LAN, Wi-Fi and computer hardware in Raiganj, West Bengal, with field deployments across India.',
   includeSchema = true,
   preloadHero = false,
+  lang,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og-image.png', Astro.site);
+const currentLocale = lang ?? getCurrentLocale(Astro.url.pathname);
+const localeFontUrl = localeFontUrls[currentLocale];
+const siteRoot = Astro.site ?? new URL('https://itmaity.info');
+const canonicalURL = new URL(Astro.url.pathname, siteRoot);
+const ogImage = new URL('/og-image.png', siteRoot);
 const ogImageAlt = 'ITMAITY: CCTV, networking and IT hardware in Raiganj, West Bengal';
+
+// Only reviewed or published translations enter hreflang. With no reviewed
+// translation, English self-references and x-default still point at the page.
+const alternates = getLanguageAlternates(Astro.url.pathname).map((alternate) => ({
+  hreflang: alternate.hreflang,
+  href: new URL(alternate.href, siteRoot).toString(),
+}));
+const englishAlternate = alternates.find((alternate) => alternate.hreflang === 'en');
+const hreflangLinks = alternates.length > 0
+  ? [...alternates, { hreflang: 'x-default', href: englishAlternate?.href ?? canonicalURL.toString() }]
+  : [
+      { hreflang: 'en', href: canonicalURL.toString() },
+      { hreflang: 'x-default', href: canonicalURL.toString() },
+    ];
+const alternateOgLocales = alternates
+  .filter((alternate) => alternate.hreflang !== currentLocale)
+  .map((alternate) => localeByCode[alternate.hreflang as LocaleCode]?.ogLocale)
+  .filter((value): value is string => Boolean(value));
 ---
 
 <!doctype html>
-<html lang="en" class="anim">
+<html lang={currentLocale} class="anim">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -81,12 +107,18 @@ const ogImageAlt = 'ITMAITY: CCTV, networking and IT hardware in Raiganj, West B
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    {hreflangLinks.map((alternate) => (
+      <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+    ))}
 
     <meta name="robots" content="index, follow, max-image-preview:large" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ITMAITY" />
-    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale" content={localeByCode[currentLocale].ogLocale} />
+    {alternateOgLocales.map((locale) => (
+      <meta property="og:locale:alternate" content={locale} />
+    ))}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
@@ -105,6 +137,7 @@ const ogImageAlt = 'ITMAITY: CCTV, networking and IT hardware in Raiganj, West B
 
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon-m.png" type="image/png" />
+    {localeFontUrl && <link rel="stylesheet" href={localeFontUrl} />}
 
     <!-- The home hero poster is the LCP element: fetch it at the highest priority. -->
     {preloadHero && (

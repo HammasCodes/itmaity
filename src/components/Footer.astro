@@ -4,14 +4,14 @@ import { brand } from '../data/content.ts';
 import logo from '../assets/logo.webp';
 
 const usefulLinks = [
-  { label: 'Our Work', href: '#work' },
-  { label: 'Field work', href: '#field-services' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Products', href: '/products/' },
+  { label: 'Case studies', href: '/case-studies/' },
+  { label: 'Blog', href: '/blog/' },
   { label: 'CCTV installation', href: '/cctv-installation-raiganj/' },
   { label: 'Network installation', href: '/network-installation-raiganj/' },
   { label: 'Computer hardware', href: '/computer-hardware-raiganj/' },
-  { label: 'Services', href: '#services' },
   { label: 'About Us', href: '#about' },
-  { label: 'FAQs', href: '#faq' },
 ];
 
 const year = new Date().getFullYear();
@@ -46,6 +46,12 @@ const year = new Date().getFullYear();
             <li><a href={l.href} class="text-sm text-ink-muted transition-colors hover:text-ink">{l.label}</a></li>
           ))}
         </ul>
+        <p class="mt-6 font-mono text-[11px] uppercase tracking-wide text-ink-dim">Service areas</p>
+        <p class="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <a href="/locations/siliguri/" class="text-ink-muted transition-colors hover:text-ink">Siliguri</a>
+          <a href="/locations/malda/" class="text-ink-muted transition-colors hover:text-ink">Malda</a>
+          <a href="/locations/balurghat/" class="text-ink-muted transition-colors hover:text-ink">Balurghat</a>
+        </p>
       </div>
 
       <div>

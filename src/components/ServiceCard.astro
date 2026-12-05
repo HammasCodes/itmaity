@@ -1,0 +1,21 @@
+---
+import type { SoftwareService } from '../data/services.ts';
+
+interface Props {
+  service: SoftwareService;
+}
+
+const { service } = Astro.props;
+---
+
+<a
+  href={`/services/${service.slug}/`}
+  class="group flex h-full flex-col rounded-2xl border border-line bg-bg p-6 transition-colors duration-300 hover:border-accent"
+>
+  <span class="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">{service.index}</span>
+  <h3 class="mt-4 text-[1.25rem] leading-tight font-medium tracking-[-0.025em] text-ink">{service.name}</h3>
+  <p class="mt-3 text-sm leading-relaxed text-ink-muted">{service.summary}</p>
+  <span class="mt-auto pt-6 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase transition-colors group-hover:text-accent">
+    Explore service →
+  </span>
+</a>

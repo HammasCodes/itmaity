@@ -1,0 +1,19 @@
+---
+import LocationPage from '../../components/LocationPage.astro';
+import { locations, type LocationPage as LocationPageData } from '../../data/locations.ts';
+
+export function getStaticPaths() {
+  return locations.map((location) => ({
+    params: { slug: location.slug },
+    props: { location },
+  }));
+}
+
+interface Props {
+  location: LocationPageData;
+}
+
+const { location } = Astro.props;
+---
+
+<LocationPage location={location} />

@@ -1,0 +1,32 @@
+---
+import type { Product } from '../data/products.ts';
+
+interface Props {
+  product: Product;
+  compact?: boolean;
+}
+
+const { product, compact = false } = Astro.props;
+---
+
+<a
+  href={`/products/${product.slug}/`}
+  class="group flex h-full flex-col rounded-2xl border border-line bg-bg p-6 transition-colors duration-300 hover:border-accent"
+>
+  <span class="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">{product.index}</span>
+  <h3 class="mt-4 text-[1.25rem] leading-tight font-medium tracking-[-0.025em] text-ink">{product.name}</h3>
+  <p class="mt-3 text-sm leading-relaxed text-ink-muted">{product.summary}</p>
+  {!compact && (
+    <ul class="mt-5 space-y-2 border-t border-line pt-4">
+      {product.features.slice(0, 3).map((feature) => (
+        <li class="flex gap-2.5 text-xs leading-relaxed text-ink-muted">
+          <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+          {feature}
+        </li>
+      ))}
+    </ul>
+  )}
+  <span class="mt-auto pt-6 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase transition-colors group-hover:text-accent">
+    Product detail →
+  </span>
+</a>

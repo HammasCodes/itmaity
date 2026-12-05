@@ -19,10 +19,10 @@ export const brand = {
 };
 
 export const nav = [
+  { label: 'Services', href: '/services/' },
+  { label: 'Products', href: '/products/' },
   { label: 'Case studies', href: '/case-studies/' },
-  { label: 'CCTV', href: '/cctv-installation-raiganj/' },
-  { label: 'Networking', href: '/network-installation-raiganj/' },
-  { label: 'Hardware', href: '/computer-hardware-raiganj/' },
+  { label: 'Blog', href: '/blog/' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];

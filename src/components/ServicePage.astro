@@ -1,0 +1,326 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from './PageHeader.astro';
+import PageFooter from './PageFooter.astro';
+import PageMotion from './PageMotion.astro';
+import SectionHeading from './SectionHeading.astro';
+import CaseStudyCard from './CaseStudyCard.astro';
+import { brand } from '../data/content.ts';
+import { caseStudyBySlug } from '../data/caseStudies.ts';
+import { productBySlug } from '../data/products.ts';
+import { postBySlug } from '../data/blog.ts';
+import type { SoftwareService } from '../data/services.ts';
+
+interface Props {
+  service: SoftwareService;
+}
+
+const { service } = Astro.props;
+const site = new URL('/', Astro.site ?? 'https://itmaity.info');
+const pageUrl = new URL(`/services/${service.slug}/`, site).toString();
+const hubUrl = new URL('/services/', site).toString();
+const organizationId = new URL('/#organization', site).toString();
+const websiteId = new URL('/#website', site).toString();
+
+const relatedStudies = service.caseStudies.flatMap((slug) => {
+  const study = caseStudyBySlug[slug];
+  return study ? [study] : [];
+});
+
+const relatedProducts = service.products.flatMap((slug) => {
+  const product = productBySlug[slug];
+  return product ? [product] : [];
+});
+
+const relatedPosts = service.posts.flatMap((slug) => {
+  const post = postBySlug[slug];
+  return post ? [post] : [];
+});
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: service.h1,
+      serviceType: service.eyebrow,
+      description: service.description,
+      url: pageUrl,
+      provider: { '@id': organizationId },
+      areaServed: [
+        { '@type': 'City', name: 'Raiganj' },
+        { '@type': 'AdministrativeArea', name: 'Uttar Dinajpur' },
+        { '@type': 'AdministrativeArea', name: 'West Bengal' },
+        { '@type': 'Country', name: 'India' },
+      ],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site.toString() },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: hubUrl },
+        { '@type': 'ListItem', position: 3, name: service.name, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: service.title,
+      description: service.description,
+      isPartOf: { '@id': websiteId },
+      about: { '@id': `${pageUrl}#service` },
+      inLanguage: 'en-IN',
+    },
+  ],
+};
+---
+
+<Layout title={service.title} description={service.description}>
+  <PageHeader />
+
+  <main class="bg-bg">
+    <div class="mx-auto max-w-[1280px] px-6 pt-10 md:px-10">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">
+          <li><a href="/" class="transition-colors hover:text-ink">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/services/" class="transition-colors hover:text-ink">Services</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-ink-muted">{service.name}</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="pb-16 pt-10 md:pb-24">
+      <div class="mx-auto grid max-w-[1280px] gap-12 px-6 md:px-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-20">
+        <div>
+          <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">{service.eyebrow}</p>
+          <h1 class="mt-6 max-w-3xl text-[clamp(2.3rem,5vw,4.2rem)] leading-[1.02] font-medium tracking-[-0.045em] text-balance text-ink">
+            {service.h1}
+          </h1>
+          <p class="mt-7 max-w-2xl text-[1.08rem] leading-relaxed text-ink-muted">{service.intro}</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href={brand.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-white-btn px-6 py-3 text-sm font-medium text-btn-ink transition-opacity hover:opacity-90"
+            >
+              Chat on WhatsApp
+            </a>
+            <a
+              href="/contact/"
+              class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              Request a quote
+            </a>
+          </div>
+        </div>
+
+        <aside class="h-fit rounded-2xl border border-line bg-bg-raised p-6 md:p-8">
+          <p class="font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">At a glance</p>
+          <dl class="mt-5 space-y-4 text-sm">
+            <div class="border-t border-line pt-4">
+              <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Base</dt>
+              <dd class="mt-1.5 text-ink-muted">Raiganj, Uttar Dinajpur</dd>
+            </div>
+            <div class="border-t border-line pt-4">
+              <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Serving</dt>
+              <dd class="mt-1.5 text-ink-muted">North Bengal, with field and remote work across India</dd>
+            </div>
+            <div class="border-t border-line pt-4">
+              <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Start</dt>
+              <dd class="mt-1.5 text-ink-muted">A written scope before development or installation</dd>
+            </div>
+          </dl>
+          {service.comLink && (
+            <a
+              href={service.comLink.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-6 inline-flex min-h-6 items-center gap-2 text-sm text-accent underline decoration-line-strong underline-offset-4"
+            >
+              {service.comLink.label}
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </aside>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+      <section class="border-t border-line py-12 md:py-16">
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:gap-20">
+          <SectionHeading eyebrow="Scope" title="What is included." size="lg" />
+          <ul class="grid gap-3 sm:grid-cols-2">
+            {service.includes.map((item) => (
+              <li class="flex gap-3 rounded-xl border border-line bg-bg-raised p-4 text-sm leading-relaxed text-ink-muted">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="border-t border-line py-12 md:py-16">
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:gap-20">
+          <SectionHeading eyebrow="Process" title="How the work runs." size="lg" />
+          <ol class="border-t border-line">
+            {service.process.map((step, index) => (
+              <li class="grid gap-3 border-b border-line py-5 sm:grid-cols-[auto_1fr] sm:gap-6">
+                <span class="font-mono text-[11px] text-accent">{String(index + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 class="text-[1.05rem] font-medium tracking-[-0.02em] text-ink">{step.title}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-ink-muted">{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    {relatedStudies.length > 0 && (
+      <div class="border-y border-line bg-bg-raised">
+        <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Related work</p>
+              <h2 class="mt-4 text-[clamp(1.8rem,3.4vw,2.7rem)] leading-[1.04] font-medium tracking-[-0.04em] text-ink">
+                Projects that show the work.
+              </h2>
+            </div>
+            <a href="/case-studies/" class="text-sm font-medium text-ink transition-colors hover:text-accent">
+              All case studies →
+            </a>
+          </div>
+          <div class="mt-10 grid gap-5 md:grid-cols-3">
+            {relatedStudies.slice(0, 3).map((study) => <CaseStudyCard study={study} compact />)}
+          </div>
+        </div>
+      </div>
+    )}
+
+    {(relatedProducts.length > 0 || relatedPosts.length > 0 || service.fieldLinks.length > 0) && (
+      <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
+        <div class="grid gap-10 lg:grid-cols-3 lg:gap-16">
+          {relatedProducts.length > 0 && (
+            <div>
+              <p class="font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">Products</p>
+              <ul class="mt-4 border-t border-line">
+                {relatedProducts.map((product) => (
+                  <li class="border-b border-line">
+                    <a href={`/products/${product.slug}/`} class="flex items-center justify-between gap-4 py-3.5 text-sm text-ink-muted transition-colors hover:text-ink">
+                      {product.name}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {relatedPosts.length > 0 && (
+            <div>
+              <p class="font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">Guides</p>
+              <ul class="mt-4 border-t border-line">
+                {relatedPosts.map((post) => (
+                  <li class="border-b border-line">
+                    <a href={`/blog/${post.slug}/`} class="flex items-center justify-between gap-4 py-3.5 text-sm text-ink-muted transition-colors hover:text-ink">
+                      {post.h1}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+                <li class="border-b border-line">
+                  <a href="/blog/" class="flex items-center justify-between gap-4 py-3.5 text-sm text-ink-muted transition-colors hover:text-ink">
+                    All guides
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          )}
+
+          {service.fieldLinks.length > 0 && (
+            <div>
+              <p class="font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">Field services</p>
+              <ul class="mt-4 border-t border-line">
+                {service.fieldLinks.map((link) => (
+                  <li class="border-b border-line">
+                    <a href={link.href} class="flex items-center justify-between gap-4 py-3.5 text-sm text-ink-muted transition-colors hover:text-ink">
+                      {link.label}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+    )}
+
+    <section class="border-t border-line py-16 md:py-24">
+      <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+        <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Questions</p>
+        <h2 class="mt-5 max-w-2xl text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[1.04] font-medium tracking-[-0.04em] text-ink">
+          Practical answers before you commit.
+        </h2>
+        <div class="mt-10 grid gap-x-16 gap-y-0 lg:grid-cols-2">
+          {service.faqs.map((faq) => (
+            <details class="faq-item group border-b border-line">
+              <summary class="flex cursor-pointer list-none items-start gap-4 py-6 marker:content-none [&::-webkit-details-marker]:hidden">
+                <span class="mt-1 font-mono text-[10px] text-ink-dim" aria-hidden="true">+</span>
+                <h3 class="flex-1 text-[1.05rem] leading-snug font-medium text-ink-muted transition-colors group-open:text-ink">
+                  {faq.question}
+                </h3>
+              </summary>
+              <p class="pb-6 pl-8 text-[0.98rem] leading-relaxed text-ink-muted">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-line bg-bg-raised py-16 md:py-20">
+      <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+        <div class="grid gap-8 rounded-3xl border border-line bg-bg p-8 md:p-12 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,0.35fr)] lg:items-center">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Next step</p>
+            <h2 class="mt-4 max-w-2xl text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[1.04] font-medium tracking-[-0.04em] text-balance text-ink">
+              Tell us what the business needs to do.
+            </h2>
+            <p class="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-ink-muted">
+              Send the workflow, the site or the system in mind. We will confirm the scope and send a written quote.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 lg:justify-end">
+            <a
+              href={brand.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-white-btn px-6 py-3 text-sm font-medium text-btn-ink transition-opacity hover:opacity-90"
+            >
+              Chat on WhatsApp
+            </a>
+            <a
+              href="/contact/"
+              class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              Contact ITMAITY
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <PageFooter />
+  <PageMotion />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Layout>

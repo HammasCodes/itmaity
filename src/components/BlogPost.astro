@@ -1,0 +1,250 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from './PageHeader.astro';
+import PageFooter from './PageFooter.astro';
+import PageMotion from './PageMotion.astro';
+import { brand } from '../data/content.ts';
+import { postBySlug, type BlogPost as BlogPostData } from '../data/blog.ts';
+
+interface Props {
+  post: BlogPostData;
+}
+
+const { post } = Astro.props;
+const site = new URL('/', Astro.site ?? 'https://itmaity.info');
+const pageUrl = new URL(`/blog/${post.slug}/`, site).toString();
+const hubUrl = new URL('/blog/', site).toString();
+const organizationId = new URL('/#organization', site).toString();
+const websiteId = new URL('/#website', site).toString();
+const ogImage = new URL('/og-image.png', site).toString();
+
+const publishedLabel = new Date(post.published).toLocaleDateString('en-IN', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+const relatedPosts = post.related.posts.flatMap((slug) => {
+  const related = postBySlug[slug];
+  return related ? [related] : [];
+});
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      '@id': `${pageUrl}#article`,
+      headline: post.h1,
+      description: post.description,
+      url: pageUrl,
+      mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+      datePublished: post.published,
+      dateModified: post.updated ?? post.published,
+      author: { '@id': organizationId },
+      publisher: { '@id': organizationId },
+      image: ogImage,
+      articleSection: post.category,
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site.toString() },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: hubUrl },
+        { '@type': 'ListItem', position: 3, name: post.h1, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: post.title,
+      description: post.description,
+      isPartOf: { '@id': websiteId },
+      about: { '@id': `${pageUrl}#article` },
+      inLanguage: 'en-IN',
+    },
+  ],
+};
+---
+
+<Layout title={post.title} description={post.description}>
+  <PageHeader />
+
+  <main class="bg-bg">
+    <div class="mx-auto max-w-[1280px] px-6 pt-10 md:px-10">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">
+          <li><a href="/" class="transition-colors hover:text-ink">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/blog/" class="transition-colors hover:text-ink">Blog</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="max-w-[18rem] truncate text-ink-muted">{post.category}</li>
+        </ol>
+      </nav>
+    </div>
+
+    <article>
+      <header class="pb-14 pt-10 md:pb-20">
+        <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+          <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">{post.eyebrow}</p>
+          <h1 class="mt-6 max-w-4xl text-[clamp(2.3rem,5vw,4.2rem)] leading-[1.02] font-medium tracking-[-0.045em] text-balance text-ink">
+            {post.h1}
+          </h1>
+          <div class="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">
+            <span>{publishedLabel}</span>
+            <span aria-hidden="true">·</span>
+            <span>{post.readingTime}</span>
+            <span aria-hidden="true">·</span>
+            <span>{post.category}</span>
+          </div>
+          <p class="mt-6 max-w-3xl text-[1.1rem] leading-relaxed text-ink-muted">{post.intro}</p>
+        </div>
+      </header>
+
+      <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+        <div class="grid gap-12 border-t border-line py-12 lg:grid-cols-[minmax(0,0.28fr)_minmax(0,0.72fr)] lg:gap-20 md:py-16">
+          <aside class="h-fit rounded-2xl border border-line bg-bg-raised p-6 lg:sticky lg:top-8">
+            <p class="font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">Key points</p>
+            <ul class="mt-4 space-y-3">
+              {post.takeaways.map((item) => (
+                <li class="flex gap-3 text-sm leading-relaxed text-ink-muted">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div class="mt-6 border-t border-line pt-4">
+              <a href="/contact/" class="text-sm font-medium text-accent">Ask ITMAITY →</a>
+            </div>
+          </aside>
+
+          <div class="max-w-3xl">
+            {post.sections.map((section) => (
+              <section class="mb-10 last:mb-0">
+                <h2 class="text-[clamp(1.5rem,2.8vw,2.1rem)] leading-[1.1] font-medium tracking-[-0.03em] text-ink">
+                  {section.heading}
+                </h2>
+                <div class="mt-4 space-y-4 text-[1.04rem] leading-relaxed text-ink-muted">
+                  {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+                {section.bullets && (
+                  <ul class="mt-5 space-y-2.5 border-t border-line pt-4">
+                    {section.bullets.map((item) => (
+                      <li class="flex gap-3 text-[0.98rem] leading-relaxed text-ink-muted">
+                        <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
+
+            <section class="mt-12 border-t border-line pt-10">
+              <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Questions</p>
+              <h2 class="mt-4 text-[clamp(1.5rem,2.8vw,2.1rem)] leading-[1.1] font-medium tracking-[-0.03em] text-ink">
+                Common questions.
+              </h2>
+              <div class="mt-6">
+                {post.faqs.map((faq) => (
+                  <details class="faq-item group border-b border-line">
+                    <summary class="flex cursor-pointer list-none items-start gap-4 py-5 marker:content-none [&::-webkit-details-marker]:hidden">
+                      <span class="mt-1 font-mono text-[10px] text-ink-dim" aria-hidden="true">+</span>
+                      <h3 class="flex-1 text-[1.02rem] leading-snug font-medium text-ink-muted transition-colors group-open:text-ink">
+                        {faq.question}
+                      </h3>
+                    </summary>
+                    <p class="pb-5 pl-8 text-[0.98rem] leading-relaxed text-ink-muted">{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-y border-line bg-bg-raised">
+        <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-20">
+          <div class="grid gap-10 lg:grid-cols-[minmax(0,0.55fr)_minmax(0,0.45fr)] lg:gap-20">
+            <div>
+              <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Related</p>
+              <h2 class="mt-4 text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.05] font-medium tracking-[-0.04em] text-ink">
+                Go deeper on this.
+              </h2>
+              <ul class="mt-8 border-t border-line">
+                {post.related.links.map((link) => (
+                  <li class="border-b border-line py-4">
+                    <a href={link.href} class="group flex items-start justify-between gap-6">
+                      <span>
+                        <span class="block text-sm font-medium text-ink transition-colors group-hover:text-accent">{link.label}</span>
+                        <span class="mt-1 block text-sm leading-relaxed text-ink-muted">{link.note}</span>
+                      </span>
+                      <span class="mt-1 shrink-0 text-ink-dim transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <p class="font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">More guides</p>
+              <ul class="mt-4 border-t border-line">
+                {relatedPosts.map((related) => (
+                  <li class="border-b border-line">
+                    <a href={`/blog/${related.slug}/`} class="flex items-center justify-between gap-4 py-3.5 text-sm text-ink-muted transition-colors hover:text-ink">
+                      {related.h1}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+                <li class="border-b border-line">
+                  <a href="/blog/" class="flex items-center justify-between gap-4 py-3.5 text-sm text-ink-muted transition-colors hover:text-ink">
+                    All guides
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-20">
+        <div class="grid gap-8 rounded-3xl border border-line bg-bg-raised p-8 md:p-12 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,0.35fr)] lg:items-center">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Next step</p>
+            <h2 class="mt-4 max-w-2xl text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[1.04] font-medium tracking-[-0.04em] text-balance text-ink">
+              Have a site or system to discuss?
+            </h2>
+            <p class="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-ink-muted">
+              Send the address, the system or the workflow. We will confirm the scope and send a written quote.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 lg:justify-end">
+            <a
+              href={brand.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-white-btn px-6 py-3 text-sm font-medium text-btn-ink transition-opacity hover:opacity-90"
+            >
+              Chat on WhatsApp
+            </a>
+            <a
+              href="/contact/"
+              class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              Contact ITMAITY
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <PageFooter />
+  <PageMotion />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Layout>

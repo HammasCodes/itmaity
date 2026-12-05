@@ -189,6 +189,7 @@ export const fieldPages: FieldPage[] = [
       { label: 'CCTV installation', href: '/cctv-installation-raiganj/' },
       { label: 'Computer hardware', href: '/computer-hardware-raiganj/' },
       { label: 'On-site support and AMC', href: '/it-support-amc-raiganj/' },
+      { label: 'Network automation and server setup', href: '/services/network-automation/' },
       { label: 'Field deployments', href: '/field-projects/' },
     ],
   },

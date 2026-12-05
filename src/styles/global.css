@@ -51,6 +51,28 @@
     overflow-x: hidden;
   }
 
+  /* The script font is imported only by the matching locale page. English
+     keeps Plus Jakarta from --font-sans. */
+  html[lang="bn"] body {
+    font-family: "Noto Sans Bengali Variable", var(--font-sans);
+  }
+  html[lang="hi"] body,
+  html[lang="mr"] body {
+    font-family: "Noto Sans Devanagari Variable", var(--font-sans);
+  }
+  html[lang="ta"] body {
+    font-family: "Noto Sans Tamil Variable", var(--font-sans);
+  }
+  html[lang="te"] body {
+    font-family: "Noto Sans Telugu Variable", var(--font-sans);
+  }
+  html[lang="gu"] body {
+    font-family: "Noto Sans Gujarati Variable", var(--font-sans);
+  }
+  html[lang="kn"] body {
+    font-family: "Noto Sans Kannada Variable", var(--font-sans);
+  }
+
   ::selection {
     background: var(--color-accent-dim);
     color: #fff;

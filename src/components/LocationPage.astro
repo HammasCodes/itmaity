@@ -1,0 +1,272 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from './PageHeader.astro';
+import PageFooter from './PageFooter.astro';
+import PageMotion from './PageMotion.astro';
+import SectionHeading from './SectionHeading.astro';
+import { brand } from '../data/content.ts';
+import { caseStudyBySlug } from '../data/caseStudies.ts';
+import { postBySlug } from '../data/blog.ts';
+import type { LocationPage as LocationPageData } from '../data/locations.ts';
+
+interface Props {
+  location: LocationPageData;
+}
+
+const { location } = Astro.props;
+const site = new URL('/', Astro.site ?? 'https://itmaity.info');
+const pageUrl = new URL(`/locations/${location.slug}/`, site).toString();
+const organizationId = new URL('/#organization', site).toString();
+const websiteId = new URL('/#website', site).toString();
+
+const relatedPosts = location.posts.flatMap((slug) => {
+  const post = postBySlug[slug];
+  return post ? [post] : [];
+});
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: `IT services in ${location.city}`,
+      serviceType: 'CCTV, networking, computer hardware and on-site IT support',
+      description: location.description,
+      url: pageUrl,
+      provider: { '@id': organizationId },
+      areaServed: [
+        { '@type': 'City', name: location.city },
+        { '@type': 'AdministrativeArea', name: location.district },
+        { '@type': 'AdministrativeArea', name: 'West Bengal' },
+        { '@type': 'Country', name: 'India' },
+      ],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site.toString() },
+        { '@type': 'ListItem', position: 2, name: location.city, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: location.title,
+      description: location.description,
+      isPartOf: { '@id': websiteId },
+      about: { '@id': `${pageUrl}#service` },
+      inLanguage: 'en-IN',
+    },
+  ],
+};
+---
+
+<Layout title={location.title} description={location.description}>
+  <PageHeader />
+
+  <main class="bg-bg">
+    <div class="mx-auto max-w-[1280px] px-6 pt-10 md:px-10">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">
+          <li><a href="/" class="transition-colors hover:text-ink">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-ink-muted">{location.city}</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="pb-16 pt-10 md:pb-24">
+      <div class="mx-auto grid max-w-[1280px] gap-12 px-6 md:px-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-20">
+        <div>
+          <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">{location.eyebrow}</p>
+          <h1 class="mt-6 max-w-3xl text-[clamp(2.3rem,5vw,4.2rem)] leading-[1.02] font-medium tracking-[-0.045em] text-balance text-ink">
+            {location.h1}
+          </h1>
+          <p class="mt-7 max-w-2xl text-[1.08rem] leading-relaxed text-ink-muted">{location.intro}</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href={brand.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-white-btn px-6 py-3 text-sm font-medium text-btn-ink transition-opacity hover:opacity-90"
+            >
+              Chat on WhatsApp
+            </a>
+            <a
+              href="/contact/"
+              class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              Request a quote
+            </a>
+          </div>
+        </div>
+
+        <aside class="h-fit rounded-2xl border border-line bg-bg-raised p-6 md:p-8">
+          <p class="font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">At a glance</p>
+          <dl class="mt-5 space-y-4 text-sm">
+            <div class="border-t border-line pt-4">
+              <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Base</dt>
+              <dd class="mt-1.5 text-ink-muted">Raiganj, Uttar Dinajpur</dd>
+            </div>
+            <div class="border-t border-line pt-4">
+              <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Area</dt>
+              <dd class="mt-1.5 text-ink-muted">{location.city}, {location.district}</dd>
+            </div>
+            <div class="border-t border-line pt-4">
+              <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Travel</dt>
+              <dd class="mt-1.5 text-ink-muted">Agreed in the written quote before the visit</dd>
+            </div>
+          </dl>
+          <p class="mt-6 border-t border-line pt-4 text-xs leading-relaxed text-ink-dim">
+            {brand.legalAddress}
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="border-y border-line bg-bg-raised">
+      <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-20">
+          <SectionHeading eyebrow="Local proof" title="What we can show in {location.city}." size="lg" />
+          <div class="space-y-5">
+            {location.proof.map((item) => {
+              const study = item.caseStudy ? caseStudyBySlug[item.caseStudy] : undefined;
+              return (
+                <div class="rounded-2xl border border-line bg-bg p-6">
+                  <h3 class="text-[1.1rem] font-medium tracking-[-0.02em] text-ink">{item.title}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+                  {study && (
+                    <a href={`/case-studies/${study.slug}/`} class="mt-4 inline-flex min-h-6 items-center gap-2 text-sm font-medium text-accent">
+                      Read the {study.name} case study
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                  {item.link && (
+                    <a href={item.link.href} class="mt-4 inline-flex min-h-6 items-center gap-2 text-sm font-medium text-accent">
+                      {item.link.label}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </div>
+              );
+            })}
+            <p class="text-sm leading-relaxed text-ink-dim">
+              We add a city page only where there is a real job, deployment or documented project. We do not publish a swapped-city template or a client detail without approval.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-20">
+        <SectionHeading eyebrow="Services" title="What we can do in {location.city}." size="lg" />
+        <ul class="border-t border-line">
+          {location.services.map((service) => (
+            <li class="border-b border-line py-5">
+              <a href={service.href} class="group flex items-start justify-between gap-6">
+                <span>
+                  <span class="block text-[1.05rem] font-medium tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">{service.label}</span>
+                  <span class="mt-1.5 block text-sm leading-relaxed text-ink-muted">{service.note}</span>
+                </span>
+                <span class="mt-1 shrink-0 text-ink-dim transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    {relatedPosts.length > 0 && (
+      <div class="border-t border-line bg-bg-raised">
+        <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-20">
+          <div class="grid gap-10 lg:grid-cols-[minmax(0,0.55fr)_minmax(0,0.45fr)] lg:gap-20">
+            <div>
+              <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Reading</p>
+              <h2 class="mt-4 text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.05] font-medium tracking-[-0.04em] text-ink">
+                Before you book a visit.
+              </h2>
+            </div>
+            <ul class="border-t border-line">
+              {relatedPosts.map((post) => (
+                <li class="border-b border-line">
+                  <a href={`/blog/${post.slug}/`} class="flex items-center justify-between gap-4 py-3.5 text-sm text-ink-muted transition-colors hover:text-ink">
+                    {post.h1}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+              <li class="border-b border-line">
+                <a href="/blog/" class="flex items-center justify-between gap-4 py-3.5 text-sm text-ink-muted transition-colors hover:text-ink">
+                  All guides
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    )}
+
+    <section class="border-t border-line py-16 md:py-24">
+      <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+        <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Questions</p>
+        <h2 class="mt-5 max-w-2xl text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[1.04] font-medium tracking-[-0.04em] text-ink">
+          Practical answers for {location.city}.
+        </h2>
+        <div class="mt-10 grid gap-x-16 gap-y-0 lg:grid-cols-2">
+          {location.faqs.map((faq) => (
+            <details class="faq-item group border-b border-line">
+              <summary class="flex cursor-pointer list-none items-start gap-4 py-6 marker:content-none [&::-webkit-details-marker]:hidden">
+                <span class="mt-1 font-mono text-[10px] text-ink-dim" aria-hidden="true">+</span>
+                <h3 class="flex-1 text-[1.05rem] leading-snug font-medium text-ink-muted transition-colors group-open:text-ink">
+                  {faq.question}
+                </h3>
+              </summary>
+              <p class="pb-6 pl-8 text-[0.98rem] leading-relaxed text-ink-muted">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-line bg-bg-raised py-16 md:py-20">
+      <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+        <div class="grid gap-8 rounded-3xl border border-line bg-bg p-8 md:p-12 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,0.35fr)] lg:items-center">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Next step</p>
+            <h2 class="mt-4 max-w-2xl text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[1.04] font-medium tracking-[-0.04em] text-balance text-ink">
+              Tell us about the {location.city} site.
+            </h2>
+            <p class="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-ink-muted">
+              Send the address, the site type and what needs to be installed or supported. We will confirm the scope and the travel terms in writing.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 lg:justify-end">
+            <a
+              href={brand.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-white-btn px-6 py-3 text-sm font-medium text-btn-ink transition-opacity hover:opacity-90"
+            >
+              Chat on WhatsApp
+            </a>
+            <a
+              href="/contact/"
+              class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              Contact ITMAITY
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <PageFooter />
+  <PageMotion />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Layout>

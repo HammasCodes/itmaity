@@ -1,0 +1,138 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PageFooter from '../../components/PageFooter.astro';
+import PageMotion from '../../components/PageMotion.astro';
+import PostCard from '../../components/PostCard.astro';
+import { blogHub, blogPosts } from '../../data/blog.ts';
+
+const site = new URL('/', Astro.site ?? 'https://itmaity.info');
+const pageUrl = new URL('/blog/', site).toString();
+const websiteId = new URL('/#website', site).toString();
+const [featured, ...rest] = blogPosts;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'ITMAITY guides',
+      description: blogHub.description,
+      isPartOf: { '@id': websiteId },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${pageUrl}#list`,
+      numberOfItems: blogPosts.length,
+      itemListElement: blogPosts.map((post, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: post.h1,
+        url: new URL(`/blog/${post.slug}/`, site).toString(),
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site.toString() },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<Layout title={blogHub.title} description={blogHub.description}>
+  <PageHeader />
+
+  <main class="bg-bg">
+    <div class="mx-auto max-w-[1280px] px-6 pt-10 md:px-10">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">
+          <li><a href="/" class="transition-colors hover:text-ink">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-ink-muted">Blog</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="pb-14 pt-10 md:pb-20">
+      <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+        <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">{blogHub.eyebrow}</p>
+        <h1 class="mt-6 max-w-4xl text-[clamp(2.5rem,6vw,5rem)] leading-[0.98] font-medium tracking-[-0.05em] text-balance text-ink">
+          {blogHub.h1}
+        </h1>
+        <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,0.35fr)] lg:items-end">
+          <p class="max-w-2xl text-[1.08rem] leading-relaxed text-ink-muted">{blogHub.intro}</p>
+          <p class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase lg:text-right">
+            {blogPosts.length} guides
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-[1280px] px-6 pb-20 md:px-10 md:pb-28">
+      <a
+        href={`/blog/${featured.slug}/`}
+        class="group grid gap-8 rounded-3xl border border-line bg-bg-raised p-8 transition-colors hover:border-accent md:p-10 lg:grid-cols-[minmax(0,0.62fr)_minmax(0,0.38fr)] lg:items-end"
+      >
+        <div>
+          <div class="flex flex-wrap items-center gap-3 font-mono text-[10px] tracking-[0.14em] uppercase">
+            <span class="text-accent">{featured.category}</span>
+            <span class="text-ink-dim">{featured.readingTime}</span>
+          </div>
+          <h2 class="mt-5 max-w-2xl text-[clamp(1.9rem,3.8vw,3rem)] leading-[1.04] font-medium tracking-[-0.04em] text-balance text-ink">
+            {featured.h1}
+          </h2>
+          <p class="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-ink-muted">{featured.description}</p>
+        </div>
+        <div class="lg:text-right">
+          <span class="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-medium text-ink transition-colors group-hover:border-accent group-hover:text-accent">
+            Read the guide
+            <span aria-hidden="true">→</span>
+          </span>
+        </div>
+      </a>
+
+      <div class="mb-6 mt-14 flex items-end justify-between gap-4 border-t border-line pt-6">
+        <h2 class="font-mono text-[11px] tracking-[0.18em] text-ink-dim uppercase">All guides</h2>
+        <p class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">{blogPosts.length} guides</p>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {rest.map((post) => <PostCard post={post} />)}
+      </div>
+    </div>
+
+    <div class="border-t border-line bg-bg-raised">
+      <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-20">
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,0.35fr)] lg:items-center">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Need a specific answer?</p>
+            <h2 class="mt-4 max-w-2xl text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[1.04] font-medium tracking-[-0.04em] text-balance text-ink">
+              Ask before you book the work.
+            </h2>
+            <p class="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-ink-muted">
+              Send the site, the system or the software question. We will answer with the scope and the next step, not a sales script.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 lg:justify-end">
+            <a href="/contact/" class="inline-flex items-center gap-2 rounded-full bg-white-btn px-6 py-3 text-sm font-medium text-btn-ink transition-opacity hover:opacity-90">
+              Contact ITMAITY
+            </a>
+            <a href="/services/" class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent">
+              Explore services
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <PageFooter />
+  <PageMotion />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Layout>

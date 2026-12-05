@@ -1,12 +1,20 @@
 ---
 import logo from '../assets/logo.webp';
+import LanguageSwitcher from './LanguageSwitcher.astro';
 import { brand } from '../data/content.ts';
+import { getCurrentLocale } from '../i18n/locales.ts';
+import { getLanguageAlternates } from '../i18n/translations.ts';
+
+const locale = getCurrentLocale(Astro.url.pathname);
+const alternates = getLanguageAlternates(Astro.url.pathname);
 
 const links = [
+  { label: 'Services', href: '/services/' },
+  { label: 'Products', href: '/products/' },
   { label: 'Case studies', href: '/case-studies/' },
+  { label: 'Blog', href: '/blog/' },
   { label: 'CCTV', href: '/cctv-installation-raiganj/' },
   { label: 'Networking', href: '/network-installation-raiganj/' },
-  { label: 'Hardware', href: '/computer-hardware-raiganj/' },
   { label: 'About', href: '/about/' },
 ];
 ---
@@ -26,6 +34,7 @@ const links = [
     </nav>
 
     <div class="ml-auto flex items-center gap-3 lg:ml-0">
+      <LanguageSwitcher locale={locale} alternates={alternates} />
       <a
         href={`tel:${brand.phones[1].replace(/-/g, '')}`}
         class="hidden text-xs font-medium text-ink-muted transition-colors hover:text-ink sm:block"
