@@ -1,0 +1,142 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PageFooter from '../../components/PageFooter.astro';
+import PageMotion from '../../components/PageMotion.astro';
+import CaseStudyCard from '../../components/CaseStudyCard.astro';
+import { caseStudies, sectors, caseStudiesInSector } from '../../data/caseStudies.ts';
+
+const site = new URL('/', Astro.site ?? 'https://itmaity.info');
+const pageUrl = new URL('/case-studies/', site).toString();
+const websiteId = new URL('/#website', site).toString();
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'ITMAITY case studies',
+      description:
+        'Case studies of websites, software, apps and field systems built by ITMAITY for clients across India.',
+      isPartOf: { '@id': websiteId },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${pageUrl}#list`,
+      numberOfItems: caseStudies.length,
+      itemListElement: caseStudies.map((study, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: study.name,
+        url: new URL(`/case-studies/${study.slug}/`, site).toString(),
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site.toString() },
+        { '@type': 'ListItem', position: 2, name: 'Case studies', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title="Case Studies: Websites, Software and Apps | ITMAITY"
+  description="Explore ITMAITY case studies across healthcare, business systems, retail and services. Live client projects, the scope and the public facts."
+>
+  <PageHeader />
+
+  <main class="bg-bg">
+    <div class="mx-auto max-w-[1280px] px-6 pt-10 md:px-10">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">
+          <li><a href="/" class="transition-colors hover:text-ink">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-ink-muted">Case studies</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="pb-14 pt-10 md:pb-20">
+      <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+        <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Selected work</p>
+        <h1 class="mt-6 max-w-4xl text-[clamp(2.5rem,6vw,5rem)] leading-[0.98] font-medium tracking-[-0.05em] text-balance text-ink">
+          Case studies, not mockups.
+        </h1>
+        <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,0.35fr)] lg:items-end">
+          <p class="max-w-2xl text-[1.08rem] leading-relaxed text-ink-muted">
+            Every project below is a live client site, portal, application or store listing. The pages
+            describe the scope and what the public site shows. They do not invent results, ratings or
+            client quotes.
+          </p>
+          <div class="flex gap-8 lg:justify-end">
+            <div>
+              <p class="text-4xl leading-none font-medium tracking-[-0.04em] text-ink">{caseStudies.length}</p>
+              <p class="mt-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Projects</p>
+            </div>
+            <div>
+              <p class="text-4xl leading-none font-medium tracking-[-0.04em] text-ink">{sectors.length}</p>
+              <p class="mt-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Sectors</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-wrap gap-2">
+          {sectors.map((sector) => (
+            <a
+              href={`/sectors/${sector.slug}/`}
+              class="rounded-full border border-line px-4 py-2 text-xs font-medium text-ink-muted transition-colors hover:border-accent hover:text-accent"
+            >
+              {sector.shortName}
+              <span class="ml-2 font-mono text-[10px] text-ink-dim">{caseStudiesInSector(sector.slug).length}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-[1280px] px-6 pb-20 md:px-10 md:pb-28">
+      <div class="mb-6 flex items-end justify-between gap-4 border-t border-line pt-6">
+        <h2 class="font-mono text-[11px] tracking-[0.18em] text-ink-dim uppercase">All projects</h2>
+        <p class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">{caseStudies.length} live projects</p>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {caseStudies.map((study, index) => <CaseStudyCard study={study} priority={index === 0} />)}
+      </div>
+    </div>
+
+    <div class="border-t border-line bg-bg-raised">
+      <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-20">
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,0.35fr)] lg:items-center">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Your project</p>
+            <h2 class="mt-4 max-w-2xl text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[1.04] font-medium tracking-[-0.04em] text-balance text-ink">
+              Have a project that belongs here?
+            </h2>
+            <p class="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-ink-muted">
+              Tell us what the business needs to do, and we will confirm the scope and a written quote.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 lg:justify-end">
+            <a href="/contact/" class="inline-flex items-center gap-2 rounded-full bg-white-btn px-6 py-3 text-sm font-medium text-btn-ink transition-opacity hover:opacity-90">
+              Start a project
+            </a>
+            <a href="/cctv-installation-raiganj/" class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent">
+              Field services
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <PageFooter />
+  <PageMotion />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Layout>

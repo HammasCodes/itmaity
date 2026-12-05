@@ -3,11 +3,11 @@ import logo from '../assets/logo.webp';
 import { brand } from '../data/content.ts';
 
 const links = [
-  { label: 'Field services', href: '/#field-services' },
+  { label: 'Case studies', href: '/case-studies/' },
   { label: 'CCTV', href: '/cctv-installation-raiganj/' },
   { label: 'Networking', href: '/network-installation-raiganj/' },
   { label: 'Hardware', href: '/computer-hardware-raiganj/' },
-  { label: 'Field work', href: '/field-projects/' },
+  { label: 'About', href: '/about/' },
 ];
 ---
 
@@ -34,10 +34,38 @@ const links = [
       </a>
       <a
         href="/contact/"
-        class="rounded-full bg-white-btn px-4 py-2 text-xs font-medium text-btn-ink transition-opacity hover:opacity-90"
+        class="hidden rounded-full bg-white-btn px-4 py-2 text-xs font-medium text-btn-ink transition-opacity hover:opacity-90 sm:inline-flex"
       >
         Request a quote
       </a>
+      <details class="relative lg:hidden">
+        <summary class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-xs font-medium text-ink [&::-webkit-details-marker]:hidden">
+          Menu
+          <span aria-hidden="true">＋</span>
+        </summary>
+        <nav
+          aria-label="Mobile"
+          class="absolute right-0 top-full z-50 mt-2 w-60 rounded-2xl border border-line bg-bg p-2 shadow-[0_20px_50px_rgba(11,11,14,0.16)]"
+        >
+          {links.map((link) => (
+            <a
+              href={link.href}
+              class="block rounded-xl px-3 py-2.5 text-sm text-ink-muted transition-colors hover:bg-bg-raised hover:text-ink"
+            >
+              {link.label}
+            </a>
+          ))}
+          <a href="/contact/" class="mt-1 block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-bg-raised">
+            Contact
+          </a>
+          <a
+            href={`tel:${brand.phones[1].replace(/-/g, '')}`}
+            class="mt-1 block rounded-xl px-3 py-2.5 text-sm text-ink-muted hover:bg-bg-raised hover:text-ink"
+          >
+            {brand.phones[1]}
+          </a>
+        </nav>
+      </details>
     </div>
   </div>
 </header>

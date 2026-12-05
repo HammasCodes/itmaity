@@ -8,12 +8,14 @@ interface Props {
   title?: string;
   description?: string;
   includeSchema?: boolean;
+  preloadHero?: boolean;
 }
 
 const {
   title = 'CCTV, Networking and IT Hardware in Raiganj | ITMAITY',
   description = 'ITMAITY installs and supports CCTV, LAN, Wi-Fi and computer hardware in Raiganj, West Bengal, with field deployments across India.',
   includeSchema = true,
+  preloadHero = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -104,11 +106,14 @@ const ogImageAlt = 'ITMAITY: CCTV, networking and IT hardware in Raiganj, West B
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon-m.png" type="image/png" />
 
-    <!-- The hero entrance waits on document.fonts.ready, and the poster is the
-         LCP element: fetch both at the highest priority. -->
-    <link rel="preload" href={heroPosterAvif.src} as="image" type="image/avif" media="(min-width: 769px)" fetchpriority="high" />
-    <link rel="preload" href={heroPosterMobileAvif.src} as="image" type="image/avif" media="(max-width: 768px)" fetchpriority="high" />
-    <link rel="dns-prefetch" href={HERO_VIDEO_ORIGIN} />
+    <!-- The home hero poster is the LCP element: fetch it at the highest priority. -->
+    {preloadHero && (
+      <>
+        <link rel="preload" href={heroPosterAvif.src} as="image" type="image/avif" media="(min-width: 769px)" fetchpriority="high" />
+        <link rel="preload" href={heroPosterMobileAvif.src} as="image" type="image/avif" media="(max-width: 768px)" fetchpriority="high" />
+        <link rel="dns-prefetch" href={HERO_VIDEO_ORIGIN} />
+      </>
+    )}
 
     <script is:inline>
       /* Entrance arming: must run synchronously, before paint, so there is

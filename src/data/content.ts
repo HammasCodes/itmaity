@@ -19,6 +19,7 @@ export const brand = {
 };
 
 export const nav = [
+  { label: 'Case studies', href: '/case-studies/' },
   { label: 'CCTV', href: '/cctv-installation-raiganj/' },
   { label: 'Networking', href: '/network-installation-raiganj/' },
   { label: 'Hardware', href: '/computer-hardware-raiganj/' },

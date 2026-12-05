@@ -1,0 +1,271 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageHeader from './PageHeader.astro';
+import PageFooter from './PageFooter.astro';
+import PageMotion from './PageMotion.astro';
+import SectionHeading from './SectionHeading.astro';
+import CaseStudyCard from './CaseStudyCard.astro';
+import { brand } from '../data/content.ts';
+import { caseStudyImages } from '../data/caseStudyImages.ts';
+import {
+  caseStudyMetaDescription,
+  relatedCaseStudies,
+  sectorBySlug,
+  type CaseStudy,
+} from '../data/caseStudies.ts';
+
+interface Props {
+  study: CaseStudy;
+}
+
+const { study } = Astro.props;
+const sector = sectorBySlug(study.sector);
+const image = study.imageSlug === null ? undefined : caseStudyImages[study.imageSlug ?? study.slug];
+const related = relatedCaseStudies(study);
+
+const site = new URL('/', Astro.site ?? 'https://itmaity.info');
+const pageUrl = new URL(`/case-studies/${study.slug}/`, site).toString();
+const hubUrl = new URL('/case-studies/', site).toString();
+const organizationId = new URL('/#organization', site).toString();
+const websiteId = new URL('/#website', site).toString();
+const imageUrl = image ? new URL(image.src, site).toString() : new URL('/og-image.png', site).toString();
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CreativeWork',
+      '@id': `${pageUrl}#case-study`,
+      name: `${study.name}: ${study.type}`,
+      headline: `${study.name} case study`,
+      description: study.summary,
+      url: pageUrl,
+      image: imageUrl,
+      genre: study.type,
+      about: { '@type': 'Thing', name: sector?.name ?? study.sector },
+      creator: { '@id': organizationId },
+      isPartOf: { '@id': websiteId },
+      mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site.toString() },
+        { '@type': 'ListItem', position: 2, name: 'Case studies', item: hubUrl },
+        { '@type': 'ListItem', position: 3, name: study.name, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: `${study.name} case study`,
+      description: study.summary,
+      isPartOf: { '@id': websiteId },
+      about: { '@id': `${pageUrl}#case-study` },
+      inLanguage: 'en-IN',
+    },
+  ],
+};
+---
+
+<Layout title={`${study.name} Case Study | ITMAITY`} description={caseStudyMetaDescription(study)}>
+  <PageHeader />
+
+  <main class="bg-bg">
+    <div class="mx-auto max-w-[1280px] px-6 pt-10 md:px-10">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">
+          <li><a href="/" class="transition-colors hover:text-ink">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/case-studies/" class="transition-colors hover:text-ink">Case studies</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-ink-muted">{study.name}</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="pb-16 pt-10 md:pb-24">
+      <div class="mx-auto grid max-w-[1280px] gap-12 px-6 md:px-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-16">
+        <div>
+          <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">{sector?.shortName ?? study.sector}</p>
+          <h1 class="mt-6 max-w-2xl text-[clamp(2.4rem,5vw,4.4rem)] leading-[1.02] font-medium tracking-[-0.045em] text-balance text-ink">
+            {study.name}
+          </h1>
+          <p class="mt-3 text-[clamp(1.2rem,2vw,1.55rem)] leading-snug font-medium tracking-[-0.025em] text-ink-muted">
+            {study.type}
+          </p>
+          <p class="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-ink-muted">{study.summary}</p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href={study.storeUrl ?? study.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-white-btn px-6 py-3 text-sm font-medium text-btn-ink transition-opacity hover:opacity-90"
+            >
+              {study.storeUrl ? 'Open in Google Play' : 'Visit live project'}
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="/contact/"
+              class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              Start a similar project
+            </a>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_30px_80px_-30px_rgba(11,11,14,0.25)]">
+            <div class="flex items-center gap-2 border-b border-line bg-bg px-4 py-3">
+              <span class="h-2 w-2 rounded-full bg-line-strong" aria-hidden="true"></span>
+              <span class="h-2 w-2 rounded-full bg-line-strong" aria-hidden="true"></span>
+              <span class="h-2 w-2 rounded-full bg-line-strong" aria-hidden="true"></span>
+              <span class="ml-2 flex-1 truncate rounded-full bg-bg-raised px-3 py-1 font-mono text-[10px] text-ink-dim">
+                {study.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+              </span>
+            </div>
+            {image ? (
+              <Image
+                src={image}
+                alt={`${study.name} live website`}
+                widths={[640, 1000]}
+                sizes="(min-width: 1024px) 680px, 100vw"
+                format="webp"
+                quality={82}
+                loading="eager"
+                fetchpriority="high"
+                class="h-auto w-full object-cover object-top"
+              />
+            ) : (
+              <div class="flex aspect-[16/10] w-full items-center justify-center bg-[linear-gradient(135deg,#0b0b0e_0%,#1456c8_100%)]">
+                <span class="font-mono text-4xl tracking-[-0.03em] text-white/80">{study.name}</span>
+              </div>
+            )}
+          </div>
+          <p class="mt-3 text-right font-mono text-[10px] tracking-[0.12em] text-ink-dim uppercase">
+            {study.status}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+      <dl class="grid gap-x-10 gap-y-6 border-y border-line py-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Sector</dt>
+          <dd class="mt-2 text-sm text-ink">{sector?.name ?? study.sector}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Project type</dt>
+          <dd class="mt-2 text-sm text-ink">{study.type}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Status</dt>
+          <dd class="mt-2 text-sm text-ink">{study.status}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Live URL</dt>
+          <dd class="mt-2 truncate text-sm text-ink">
+            <a href={study.url} target="_blank" rel="noopener noreferrer" class="hover:text-accent">
+              {study.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+            </a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-20">
+        <SectionHeading eyebrow="The project" title="What the project is." size="lg" />
+        <div class="space-y-5 text-[1.05rem] leading-relaxed text-ink-muted">
+          {study.intro.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </div>
+
+    <div class="border-y border-line bg-bg-raised">
+      <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-20">
+          <SectionHeading eyebrow="Scope" title="What we built." size="lg" />
+          <ul class="grid gap-3 sm:grid-cols-2">
+            {study.built.map((item) => (
+              <li class="flex gap-3 rounded-xl border border-line bg-bg p-4 text-sm leading-relaxed text-ink-muted">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-20">
+        <SectionHeading eyebrow="Notes" title="What this page can and cannot claim." size="lg" />
+        <div class="space-y-5 text-[1.05rem] leading-relaxed text-ink-muted">
+          {study.notes.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </div>
+
+    {related.length > 0 && (
+      <div class="border-t border-line bg-bg-raised">
+        <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Related work</p>
+              <h2 class="mt-4 text-[clamp(1.8rem,3.4vw,2.7rem)] leading-[1.04] font-medium tracking-[-0.04em] text-ink">
+                More in {sector?.shortName ?? study.sector}.
+              </h2>
+            </div>
+            <a href={`/sectors/${study.sector}/`} class="text-sm font-medium text-ink transition-colors hover:text-accent">
+              See the sector →
+            </a>
+          </div>
+          <div class="mt-10 grid gap-5 md:grid-cols-3">
+            {related.map((item) => <CaseStudyCard study={item} compact />)}
+          </div>
+        </div>
+      </div>
+    )}
+
+    <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
+      <div class="grid gap-8 rounded-3xl border border-line bg-bg-raised p-8 md:p-12 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,0.35fr)] lg:items-center">
+        <div>
+          <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Next project</p>
+          <h2 class="mt-4 max-w-2xl text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[1.04] font-medium tracking-[-0.04em] text-balance text-ink">
+            Have a similar project in mind?
+          </h2>
+          <p class="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-ink-muted">
+            Tell us what the business needs to do. We will confirm the scope and send a written quote.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 lg:justify-end">
+          <a
+            href={brand.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full bg-white-btn px-6 py-3 text-sm font-medium text-btn-ink transition-opacity hover:opacity-90"
+          >
+            Chat on WhatsApp
+          </a>
+          <a
+            href="/contact/"
+            class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+          >
+            Contact ITMAITY
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <PageFooter />
+  <PageMotion />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Layout>

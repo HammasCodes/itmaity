@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import type { CaseStudy } from '../data/caseStudies.ts';
+import { caseStudyImages } from '../data/caseStudyImages.ts';
+import { sectorBySlug } from '../data/caseStudies.ts';
+
+interface Props {
+  study: CaseStudy;
+  compact?: boolean;
+  priority?: boolean;
+}
+
+const { study, compact = false, priority = false } = Astro.props;
+const image = study.imageSlug === null ? undefined : caseStudyImages[study.imageSlug ?? study.slug];
+const sector = sectorBySlug(study.sector);
+const initials = study.name
+  .replace(/[^A-Za-z0-9 ]/g, '')
+  .split(' ')
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((word) => word[0])
+  .join('');
+---
+
+<a
+  href={`/case-studies/${study.slug}/`}
+  class="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-bg transition-colors duration-300 hover:border-accent"
+>
+  <div class={`relative overflow-hidden bg-panel ${compact ? 'aspect-[16/9]' : 'aspect-[16/10]'}`}>
+    {image ? (
+      <Image
+        src={image}
+        alt={`${study.name} live website`}
+        widths={[400, 640]}
+        sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw"
+        format="webp"
+        quality={72}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : undefined}
+        decoding="async"
+        class="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]"
+      />
+    ) : (
+      <div class="flex h-full w-full items-center justify-center bg-[linear-gradient(135deg,#0b0b0e_0%,#1456c8_100%)]">
+        <span class="font-mono text-3xl tracking-[-0.03em] text-white/80">{initials}</span>
+      </div>
+    )}
+    <span class="absolute left-3 top-3 rounded-full border border-white/20 bg-black/60 px-2.5 py-1 font-mono text-[9px] tracking-[0.12em] text-white uppercase backdrop-blur">
+      {study.type}
+    </span>
+  </div>
+
+  <div class="flex flex-1 flex-col p-5">
+    <p class="font-mono text-[10px] tracking-[0.14em] text-accent uppercase">{sector?.shortName ?? study.sector}</p>
+    <h3 class="mt-2 text-[1.2rem] leading-tight font-medium tracking-[-0.025em] text-ink">{study.name}</h3>
+    {!compact && <p class="mt-2 text-sm leading-relaxed text-ink-muted">{study.summary}</p>}
+    <span class="mt-auto pt-4 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase transition-colors group-hover:text-accent">
+      Read case study →
+    </span>
+  </div>
+</a>

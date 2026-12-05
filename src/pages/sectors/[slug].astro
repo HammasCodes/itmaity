@@ -1,0 +1,179 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PageFooter from '../../components/PageFooter.astro';
+import PageMotion from '../../components/PageMotion.astro';
+import CaseStudyCard from '../../components/CaseStudyCard.astro';
+import {
+  caseStudiesInSector,
+  sectorBySlug,
+  sectors,
+  type CaseStudySector,
+} from '../../data/caseStudies.ts';
+
+export function getStaticPaths() {
+  return sectors.map((sector) => ({
+    params: { slug: sector.slug },
+    props: { sector },
+  }));
+}
+
+interface Props {
+  sector: CaseStudySector;
+}
+
+const { sector } = Astro.props;
+const studies = caseStudiesInSector(sector.slug);
+const description = sector.intro.length > 158
+  ? `${sector.intro.slice(0, 155).replace(/[,\s]+\S*$/, '')}...`
+  : sector.intro;
+const site = new URL('/', Astro.site ?? 'https://itmaity.info');
+const pageUrl = new URL(`/sectors/${sector.slug}/`, site).toString();
+const websiteId = new URL('/#website', site).toString();
+
+const serviceLinks: Record<string, { label: string; href: string }[]> = {
+  healthcare: [
+    { label: 'Pathology lab software', href: 'https://itmaity.com/pathology-lab-software/' },
+    { label: 'Clinic management software', href: 'https://itmaity.com/clinic-management-software/' },
+    { label: 'On-site IT support and AMC', href: '/it-support-amc-raiganj/' },
+    { label: 'Network installation', href: '/network-installation-raiganj/' },
+  ],
+  'business-systems': [
+    { label: 'Custom software development', href: 'https://itmaity.com/software/' },
+    { label: 'ITMAITY products', href: 'https://itmaity.com/our-products/' },
+    { label: 'On-site IT support and AMC', href: '/it-support-amc-raiganj/' },
+    { label: 'Computer hardware', href: '/computer-hardware-raiganj/' },
+  ],
+  retail: [
+    { label: 'Website development', href: 'https://itmaity.com/websites/' },
+    { label: 'Ecommerce websites', href: 'https://itmaity.com/ecommerce-website-development-india/' },
+    { label: 'Digital marketing', href: 'https://itmaity.com/digital-marketing/' },
+    { label: 'CCTV installation', href: '/cctv-installation-raiganj/' },
+  ],
+  services: [
+    { label: 'Website development', href: 'https://itmaity.com/websites/' },
+    { label: 'Digital marketing', href: 'https://itmaity.com/digital-marketing/' },
+    { label: 'Network installation', href: '/network-installation-raiganj/' },
+    { label: 'Computer hardware', href: '/computer-hardware-raiganj/' },
+  ],
+};
+
+const links = serviceLinks[sector.slug] ?? [];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: `${sector.name} case studies`,
+      description: sector.intro,
+      isPartOf: { '@id': websiteId },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${pageUrl}#list`,
+      numberOfItems: studies.length,
+      itemListElement: studies.map((study, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: study.name,
+        url: new URL(`/case-studies/${study.slug}/`, site).toString(),
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site.toString() },
+        { '@type': 'ListItem', position: 2, name: 'Case studies', item: new URL('/case-studies/', site).toString() },
+        { '@type': 'ListItem', position: 3, name: sector.name, item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<Layout title={`${sector.name} Case Studies | ITMAITY`} description={description}>
+  <PageHeader />
+
+  <main class="bg-bg">
+    <div class="mx-auto max-w-[1280px] px-6 pt-10 md:px-10">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">
+          <li><a href="/" class="transition-colors hover:text-ink">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/case-studies/" class="transition-colors hover:text-ink">Case studies</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-ink-muted">{sector.shortName}</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="pb-14 pt-10 md:pb-20">
+      <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+        <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Sector</p>
+        <h1 class="mt-6 max-w-4xl text-[clamp(2.4rem,5.4vw,4.4rem)] leading-[1.0] font-medium tracking-[-0.045em] text-balance text-ink">
+          {sector.name}.
+        </h1>
+        <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,0.35fr)] lg:items-end">
+          <p class="max-w-2xl text-[1.05rem] leading-relaxed text-ink-muted">{sector.intro}</p>
+          <p class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase lg:text-right">
+            {studies.length} live projects
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-[1280px] px-6 pb-20 md:px-10 md:pb-28">
+      <div class="mb-6 flex items-end justify-between gap-4 border-t border-line pt-6">
+        <h2 class="font-mono text-[11px] tracking-[0.18em] text-ink-dim uppercase">Projects in this sector</h2>
+        <p class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">{studies.length} live projects</p>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {studies.map((study, index) => <CaseStudyCard study={study} priority={index === 0} />)}
+      </div>
+    </div>
+
+    <div class="border-y border-line bg-bg-raised">
+      <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-20">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,0.55fr)_minmax(0,0.45fr)] lg:gap-20">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">Services</p>
+            <h2 class="mt-4 text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.05] font-medium tracking-[-0.04em] text-ink">
+              How we can help this sector.
+            </h2>
+          </div>
+          <ul class="border-t border-line">
+            {links.map((link) => (
+              <li class="border-b border-line">
+                <a href={link.href} class="flex items-center justify-between gap-4 py-3.5 text-sm text-ink-muted transition-colors hover:text-ink">
+                  {link.label}
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-20">
+      <div class="flex flex-wrap items-center justify-between gap-6">
+        <h2 class="max-w-xl text-[clamp(1.7rem,3vw,2.3rem)] leading-[1.06] font-medium tracking-[-0.03em] text-ink">
+          See every project, not just this sector.
+        </h2>
+        <a href="/case-studies/" class="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent">
+          All case studies
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <PageFooter />
+  <PageMotion />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Layout>

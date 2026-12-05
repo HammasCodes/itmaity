@@ -1,0 +1,12 @@
+---
+// Shared page motion: loaded only after first intent, never in first load.
+---
+
+<script>
+  import { onFirstIntent } from '../scripts/deferred.ts';
+
+  onFirstIntent(() => {
+    import('../scripts/smooth-scroll.ts');
+    import('../scripts/section-reveal.ts');
+  }, 60000);
+</script>

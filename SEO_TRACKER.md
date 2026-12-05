@@ -170,12 +170,30 @@ Still open: 301 redirects and `ErrorDocument` on the server, GA4 key events mark
 - Owner data still needed: CCTV brands and recent jobs, photos and permissions, AMC terms, service area, and whether Siliguri has real jobs. No brands, counts, years, response times or prices were invented.
 - Not yet done: deploy the new pages, submit to GSC/Bing, run the OpenSEO `.info` project (cap 200 credits), and start the `.com` case-study/about work in `ITMAITY-WORDPRESS`.
 
+## 2026-12-05 - case-study and sector phase
+
+- 23 English case-study pages built at `/case-studies/<slug>/`, plus `/case-studies/` hub and four sector pages: `/sectors/healthcare/`, `/sectors/business-systems/`, `/sectors/retail/`, `/sectors/services/`.
+- Project facts fetched from the live client sites on 2026-12-05. Rich public detail: The Health Care, HRMS, ThinkIdea, Shriti, PhoneSathi, Roshan, Deys. Title-only or login-only projects use ITMAITY's portfolio description and explicitly say what cannot be claimed.
+- No invented results, revenue, traffic, ratings, reviews, quotes or dates. No demo credentials from TaskFlow or Calling CRM are published. Client claims on PhoneSathi and Deys are attributed, not presented as ITMAITY outcomes.
+- Shared components: `CaseStudyPage.astro`, `CaseStudyCard.astro`, `PageMotion.astro`; data in `src/data/caseStudies.ts` and `src/data/caseStudyImages.ts`.
+- `PageHeader` now has a no-JS mobile menu. Home and page headers link to the case-study hub. Home work section links to all case studies.
+- Hero poster preload is now scoped to the home page (`preloadHero`) instead of every subpage.
+- Sitemap is 37 URLs: 9 existing pages, 1 hub, 23 case studies, 4 sectors. All built internal links resolve. All 24 new pages have valid JSON-LD; privacy remains a utility page without schema.
+- Lighthouse mobile, local production build:
+  - The Health Care case study: 100 performance, 100 accessibility, 100 best practices, 100 SEO; TBT 0.
+  - PhoneSathi case study: 100 across all four.
+  - Case-study hub: 100 across all four; LCP 1.09 s; TBT 3 ms.
+  - Healthcare sector: 100 across all four; LCP 1.64 s; TBT 0.
+  - Home: 99 performance on the final local run, 100 accessibility/best practices/SEO, TBT 16 ms; earlier runs were 100. The only home change is the extra nav link. Live TTFB from the Germany host remains the known limiter.
+- `inlineStylesheets: 'always'` was tested and reverted: it dropped home to 91 and hub to 94. External stylesheet stays.
+- Case-study titles are all 60 characters or fewer; descriptions 140 to 160.
+
 ## Next
 
-- Rebuild, deploy, verify all 9 live URLs, custom 404 and 301s.
-- Run Lighthouse on every new page; keep 100.
-- Submit the 9-URL sitemap to GSC and Bing, request indexing.
-- Run the 10-seed OpenSEO `.info` round and fill volumes/KD.
-- Collect owner proof and replace any generic proof placeholders.
-- Start the `.com` P0/P1 work from the master plan in the WordPress workspace.
-- Decide `.in` (301 or noindex) and the one primary NAP.
+- Deploy the 37-page build and verify the new URLs, hub, sector links and sitemap on cPanel.
+- Submit the 37-URL sitemap to GSC and Bing; request indexing for the hub, healthcare sector and three strongest case studies.
+- Add the service hub, software service pages, product pages, city pages and blog (Phase 2).
+- Add Bengali and Hindi, then the remaining five selected languages, with native review before indexing.
+- Collect client-approved results, quotes and photos before adding any outcome to a case study.
+- Continue the `.com` national work and keep `.info` software/product pages location-qualified.
+
