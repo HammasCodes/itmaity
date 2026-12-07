@@ -309,7 +309,7 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 - Added 48 markdown endpoints: `/index.md`, 5 field pages, 8 services, 5 products, 23 case studies and 6 blog posts. Each detail page now carries `<link rel="alternate" type="text/markdown">`, and `llms.txt` links the detail pages to the `.md` versions. The sitemap stays at 62 HTML URLs.
 - Added `LOCAL_SEO.md`: NAP source of truth, Google Business Profile audit, services and products, photo/post/Q&A plan, review-request templates and a 12-directory citation list. Opening hours are deliberately blank until the owner confirms them.
 - Added `HOST_FIXES.md`: the WAF allowlist request, the Search Console sitemap reset, the URL Inspection order and small-batch curl checks.
-- Rebuilt `itmaity-deploy.zip` with the GEO build: 8,659,087 bytes, SHA256 `EB5BF85703E48BB10032E751A7B76CB40FE578FFDA227D0781613BC8D1CDA64C`, 377 entries, 48 `.md` files, one `llms-full.txt`, no `.htaccess`.
+- Rebuilt `itmaity-deploy.zip` with the GEO build: 8,661,815 bytes, SHA256 `74601185CECD3939071F4687C38A826CC138A13AFD3ADFB7101AA5228260909D`, 378 entries, 48 `.md` files, one `llms-full.txt`, one `rss.xml`, no `.htaccess`.
 - Updated `DEPLOYMENT.md` for the multipage build and the new markdown routes.
 - Deployed to itmaity.info on 2026-12-07 from commit `374905b`. Verified live: home 200 with the 221,671-byte `index.html`, `/services/web-development.md` 200 with `content-type: text/markdown` and a 3,471-byte body, `llms.txt` live, sitemap 62 URLs. LiteSpeed defaulted `.md` to `application/octet-stream`; added `AddType text/markdown .md` and `AddCharset UTF-8 .md` to `.htaccess`, with the pre-change copy at `.htaccess.bak.md-mime`.
 - Added `BING_WEBMASTER.md`. Bingbot returns 200 on `/contact/`, so Bing can be set up without the ModSecurity change. Recommended route is import from Google Search Console, then submit `https://itmaity.info/sitemap.xml` once.
@@ -318,6 +318,7 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 
 - Added `FAQPage` schema to the service, product, field, location and blog templates. Verified 5 questions in the service page graph.
 - Added `/llms-full.txt`, 118,831 bytes, `text/plain`, with every service, product, case study and guide. Linked from `llms.txt`.
+- Added `/rss.xml` with the six guides, linked in the head as `application/rss+xml`. This is a freshness and publication signal for Favorites and Discover, not a submission.
 - Added the official Google Favorites deeplink to the footer on every page and to `/about/`. Used the deeplink instead of the JavaScript button because the button's `news.google.com` iframe sets a cookie and drops Lighthouse best practices to 96. Deeplink keeps 100.
 - Added `GEO_PLAYBOOK.md` and `INDEXING_BATCHES.md`.
 - ModSecurity was turned off for `itmaity.info` on 2026-12-07. Re-tested live: `Google-InspectionTool`, `OAI-SearchBot`, `GPTBot`, `PerplexityBot` and `Claude-SearchBot` all return 200. `Googlebot` and `Bingbot` also return 200.

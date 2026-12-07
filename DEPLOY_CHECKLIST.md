@@ -10,12 +10,13 @@ Local file:
 C:\Users\91639\OneDrive\Documents\ITMAITY\itmaity-deploy.zip
 ```
 
-- Size: 8,659,087 bytes
-- SHA256: `EB5BF85703E48BB10032E751A7B76CB40FE578FFDA227D0781613BC8D1CDA64C`
-- Entries: 377
+- Size: 8,661,815 bytes
+- SHA256: `74601185CECD3939071F4687C38A826CC138A13AFD3ADFB7101AA5228260909D`
+- Entries: 378
 - HTML: 64 (63 pages plus `404.html`)
 - Markdown: 48
 - `llms-full.txt`: 118,831 bytes
+- `rss.xml`: 6 items
 - Sitemap: 62 URLs
 - `.htaccess`: none in the zip
 
@@ -36,6 +37,7 @@ If OneDrive is still syncing, wait until the size matches. A partial zip extract
 - Adds the 20 answer blocks, employee schema and AboutPage person list.
 - Adds `FAQPage` schema to service, product, field, location and blog pages.
 - Adds the Google Favorites deeplink to the footer and About page.
+- Adds `/rss.xml` with the six guides and links it in the head.
 - Updates the HTML for the service, product, case study, blog and field pages.
 - Keeps `sitemap.xml` at 62 URLs.
 
@@ -86,6 +88,7 @@ Check the new text endpoints:
 ```bash
 curl -sI https://itmaity.info/services/web-development.md | head -8
 curl -sI https://itmaity.info/llms-full.txt | head -6
+curl -sI https://itmaity.info/rss.xml | head -6
 curl -s https://itmaity.info/llms.txt | head -5
 curl -s https://itmaity.info/robots.txt | head -14
 curl -s https://itmaity.info/sitemap.xml | grep -o "<loc>" | wc -l

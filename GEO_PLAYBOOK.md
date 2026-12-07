@@ -78,6 +78,7 @@ Optional upgrade: the standard JavaScript button from the official doc. If it is
 
 - `/llms.txt`: curated index with the services, products, case studies, guides and company pages.
 - `/llms-full.txt`: every service, product, case study and guide in one plain-text file, about 119 KB. This is the one URL to give an agent that needs the whole site.
+- `/rss.xml`: the six guides, newest first, linked in the head as `application/rss+xml`. This is a freshness and publication signal for Favorites and Discover. It is not a submission.
 - `/<page>.md`: 48 markdown endpoints, with `rel="alternate" type="text/markdown"` on the matching HTML page.
 - `robots.txt`: explicit groups for Googlebot, OAI-SearchBot, PerplexityBot, Claude-SearchBot, Bingbot and Applebot, plus GPTBot, ClaudeBot, Google-Extended and CCBot.
 - `sitemap.xml`: 62 HTML URLs.
