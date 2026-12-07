@@ -324,6 +324,7 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 - ModSecurity was turned off for `itmaity.info` on 2026-12-07. Re-tested live: `Google-InspectionTool`, `OAI-SearchBot`, `GPTBot`, `PerplexityBot` and `Claude-SearchBot` all return 200. `Googlebot` and `Bingbot` also return 200.
 - GSC `Settings` > `Search generative AI` must be set to **Include**. Turning it to Exclude removes the site from AI features and makes it ineligible for Favorites. Set it on the domain property and check that no child property overrides it.
 - Favorites still shows "No results" for `itmaity.info`. Follow the troubleshooting list in `GEO_PLAYBOOK.md`: Include control, domain property, indexing, fresh content, 24-48 hour wait.
+- Deployed the GEO build on 2026-12-07. Verified live: `/rss.xml` 200 (`application/xml`, 3,432 bytes), `/llms-full.txt` 200 (`text/plain`, 118,831 bytes), `/llms.txt` 200 (`text/plain`, 4,499 bytes), `/services/web-development.md` 200 (`text/markdown`, 3,471 bytes). Google URL Inspection reports the home page as indexed.
 
 ## Next
 
