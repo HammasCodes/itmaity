@@ -39,6 +39,8 @@ curl.exe -sI -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/
 
 Expected: `HTTP/2 200`, no `location: https://recaptcha.cloud/...`.
 
+Confirmed 2026-12-07: after the toggle, `Google-InspectionTool`, `OAI-SearchBot`, `GPTBot`, `PerplexityBot` and `Claude-SearchBot` all return 200.
+
 Do not run a full 62-URL sweep. Check two or three URLs.
 
 ### Fix B: keep ModSecurity on and skip URL Inspection

@@ -6,16 +6,19 @@ Last updated: 2026-12-07
 
 ## 0. The hard blocker: the WAF resets AI crawlers
 
-Verified on 2026-12-07:
+Verified on 2026-12-07, after ModSecurity was turned off for the domain:
 
-- `Googlebot` gets 200.
-- `Bingbot` gets 200.
-- `Google-InspectionTool` gets a 307 to `recaptcha.cloud`.
-- `OAI-SearchBot`, `GPTBot`, `PerplexityBot`, `Claude-SearchBot`, `ClaudeBot` get a TLS connection reset.
+- `Google-InspectionTool`: 200
+- `Googlebot`: 200
+- `Bingbot`: 200
+- `OAI-SearchBot`: 200
+- `GPTBot`: 200
+- `PerplexityBot`: 200
+- `Claude-SearchBot`: 200
 
-`recaptcha.cloud` redirects to `malware.expert/recaptcha/`, so this is the Malware.Expert ModSecurity rule set. Until it is off or the agents are whitelisted, ChatGPT, Perplexity and Claude cannot read the site, and no on-page work will be cited.
+Before the change, `Google-InspectionTool` got a 307 to `recaptcha.cloud` and the AI agents were reset at the TLS handshake. `recaptcha.cloud` redirects to `malware.expert/recaptcha/`, so it was the Malware.Expert ModSecurity rule set, not LiteSpeed.
 
-Fix: `HOST_FIXES.md`, Fix A (cPanel > Security > ModSecurity > `itmaity.info` OFF). Verify with the small batch in section 5 below.
+If the block returns, re-check the cPanel `Security` > `ModSecurity` toggle for `itmaity.info`. Do not disable ModSecurity server-wide.
 
 ## 1. Google Search generative AI control
 
@@ -27,6 +30,8 @@ Direct link: https://search.google.com/search-console/settings/search-gen-ai
 2. Go to `Settings` > `Search generative AI`.
 3. Confirm the choice is **Include my site's links and content in Search generative AI features**.
 4. This is the default, but check it. If it is excluded, AI Overviews, AI Mode and Discover AI cannot show the site.
+5. **Do not set it to Exclude.** Exclude removes the site from AI features and makes it ineligible for Favorites. If Favorites shows "No results", check this setting first.
+6. Set the control on the **domain property** (`itmaity.info`). A URL-prefix child property can override the parent. Check that no child is set to Exclude.
 
 The same page links the Generative AI performance report. Use it after 28 days to see impressions and clicks from AI features.
 
@@ -46,7 +51,17 @@ Check the listing:
 
 1. Open https://www.google.com/preferences/favorites
 2. Search `itmaity.info`.
-3. If it appears, the site is eligible. If not, check section 1 and wait for a recrawl.
+3. If it appears, the site is eligible.
+
+### If the Favorites tool shows "No results"
+
+1. The GSC Search generative AI control must be **Include**. If it is Exclude, Favorites cannot list the site. This is the first thing to fix.
+2. Set it on the **domain property** `itmaity.info`, not only a URL-prefix property. A child property set to Exclude can override the parent.
+3. The site must be indexed. Run `site:itmaity.info`.
+4. Publish or update one real page. The tool warns that sources not updated regularly may be unavailable.
+5. Try both `itmaity.info` and `https://itmaity.info/` in the search box.
+6. Wait 24 to 48 hours after changing the control. It is not instant.
+7. Favorites is a user-selection feature. Eligibility is not a guarantee that it will appear. Do not promise it.
 
 What is implemented:
 

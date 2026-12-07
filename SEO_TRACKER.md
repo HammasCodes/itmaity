@@ -320,8 +320,9 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 - Added `/llms-full.txt`, 118,831 bytes, `text/plain`, with every service, product, case study and guide. Linked from `llms.txt`.
 - Added the official Google Favorites deeplink to the footer on every page and to `/about/`. Used the deeplink instead of the JavaScript button because the button's `news.google.com` iframe sets a cookie and drops Lighthouse best practices to 96. Deeplink keeps 100.
 - Added `GEO_PLAYBOOK.md` and `INDEXING_BATCHES.md`.
-- Verified the WAF blocks the AI agents: `OAI-SearchBot`, `GPTBot`, `PerplexityBot`, `Claude-SearchBot` and `ClaudeBot` are reset at the TLS handshake. `Googlebot` and `Bingbot` return 200. ModSecurity must be off for `itmaity.info` before any AI citation is possible.
-- GSC `Settings` > `Search generative AI` must be set to Include. `itmaity.info` must appear in `https://www.google.com/preferences/favorites`.
+- ModSecurity was turned off for `itmaity.info` on 2026-12-07. Re-tested live: `Google-InspectionTool`, `OAI-SearchBot`, `GPTBot`, `PerplexityBot` and `Claude-SearchBot` all return 200. `Googlebot` and `Bingbot` also return 200.
+- GSC `Settings` > `Search generative AI` must be set to **Include**. Turning it to Exclude removes the site from AI features and makes it ineligible for Favorites. Set it on the domain property and check that no child property overrides it.
+- Favorites still shows "No results" for `itmaity.info`. Follow the troubleshooting list in `GEO_PLAYBOOK.md`: Include control, domain property, indexing, fresh content, 24-48 hour wait.
 
 ## Next
 
