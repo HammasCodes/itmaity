@@ -2,10 +2,25 @@ import PixelTransition from '@/components/bits/PixelTransition';
 import { team } from '@/data/content';
 
 export default function TeamPixels() {
+  // Four cards fill the top row. The remaining cards start half a card in,
+  // so each one sits in the gap of the row above.
+  const colStart = [
+    'lg:col-start-1',
+    'lg:col-start-3',
+    'lg:col-start-5',
+    'lg:col-start-7',
+    'lg:col-start-2',
+    'lg:col-start-4',
+    'lg:col-start-6',
+  ];
+
   return (
-    <ul className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-4 lg:items-start lg:overflow-visible lg:px-0 lg:pb-0">
+    <ul className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-8 lg:items-start lg:overflow-visible lg:px-0 lg:pb-0">
       {team.map((member, i) => (
-        <li key={member.name} className="w-[72vw] max-w-[260px] shrink-0 snap-start lg:w-auto lg:max-w-none">
+        <li
+          key={member.name}
+          className={`w-[72vw] max-w-[260px] shrink-0 snap-start lg:w-auto lg:max-w-none lg:col-span-2 ${colStart[i] ?? ''}`}
+        >
           <PixelTransition
             className="w-full! rounded-[22px]! border border-line"
             aspectRatio="128%"

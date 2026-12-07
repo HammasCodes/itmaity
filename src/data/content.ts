@@ -298,20 +298,6 @@ export type TeamMember = {
 
 export const team: TeamMember[] = [
   {
-    name: 'Mohammad Hammas Ansari',
-    role: 'Senior Developer',
-    email: 'hammas.ansari@itmaity.com',
-    bio: 'Builds and maintains the web applications and internal systems behind the client work, from the database and APIs to the admin screens the team uses every day.',
-    photo: hammasAnsari,
-  },
-  {
-    name: 'Shibam Bhattacharjee',
-    role: 'Senior Video Editor',
-    email: 'shibam.bhattacharjee@itmaity.com',
-    bio: 'Edits the video work for clients and the ITMAITY channels: product films, social reels and event coverage, from the first cut to the final export.',
-    photo: shibamBhattacharjee,
-  },
-  {
     name: 'Manish Maity',
     role: 'Operation Head',
     bio: 'Runs day-to-day operations, plans field work and keeps the schedule and the site handovers on track.',
@@ -334,6 +320,20 @@ export const team: TeamMember[] = [
     role: 'Digital Marketing Executive',
     bio: 'Runs content, social and campaign work, and keeps the client profiles and listings current.',
     photo: jeetRoy,
+  },
+  {
+    name: 'Shibam Bhattacharjee',
+    role: 'Senior Video Editor',
+    email: 'shibam.bhattacharjee@itmaity.com',
+    bio: 'Edits the video work for clients and the ITMAITY channels: product films, social reels and event coverage, from the first cut to the final export.',
+    photo: shibamBhattacharjee,
+  },
+  {
+    name: 'Mohammad Hammas Ansari',
+    role: 'Senior Developer',
+    email: 'hammas.ansari@itmaity.com',
+    bio: 'Builds and maintains the web applications and internal systems behind the client work, from the database and APIs to the admin screens the team uses every day.',
+    photo: hammasAnsari,
   },
   {
     name: 'Ranu Bera',
