@@ -54,3 +54,4 @@ Search Console: Domain property itmaity.info verified via DNS TXT (cPanel Zone E
   The `.md` URL should return `content-type: text/markdown`.
 - Do not run a full 62-URL sweep. The host WAF rate limit will trip.
 - The WAF and Search Console steps are in `HOST_FIXES.md`.
+- Deployed live on 2026-12-07 from commit `374905b`. Home 200, 221,671 bytes. LiteSpeed served `.md` as `application/octet-stream`; fixed by appending `AddType text/markdown .md` and `AddCharset UTF-8 .md` to `.htaccess` after `cp -a .htaccess .htaccess.bak.md-mime`. The `.md` URL now returns `text/markdown`.

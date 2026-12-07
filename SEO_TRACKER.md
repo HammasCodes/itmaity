@@ -311,6 +311,7 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 - Added `HOST_FIXES.md`: the WAF allowlist request, the Search Console sitemap reset, the URL Inspection order and small-batch curl checks.
 - Rebuilt `itmaity-deploy.zip` with the Round Two build: 8,622,724 bytes, SHA256 `B663078A04937679BB21AE7098D12E366C7D55119523BEEECB07C801D84A053B`, 376 entries, 48 `.md` files, no `.htaccess`.
 - Updated `DEPLOYMENT.md` for the multipage build and the new markdown routes.
+- Deployed to itmaity.info on 2026-12-07 from commit `374905b`. Verified live: home 200 with the 221,671-byte `index.html`, `/services/web-development.md` 200 with `content-type: text/markdown` and a 3,471-byte body, `llms.txt` live, sitemap 62 URLs. LiteSpeed defaulted `.md` to `application/octet-stream`; added `AddType text/markdown .md` and `AddCharset UTF-8 .md` to `.htaccess`, with the pre-change copy at `.htaccess.bak.md-mime`.
 
 ## Next
 
