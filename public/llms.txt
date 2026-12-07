@@ -3,6 +3,7 @@
 > ITMAITY installs and supports CCTV, LAN, Wi-Fi, computer hardware and on-site IT support from Raiganj, West Bengal, with field deployments across India. The same team builds websites, software and the ITMAITY software products through itmaity.com.
 
 Base URL: https://itmaity.info/
+Full content: https://itmaity.info/llms-full.txt
 
 Local focus: Raiganj, Uttar Dinajpur and North Bengal. National software and commercial work is on https://itmaity.com/.
 

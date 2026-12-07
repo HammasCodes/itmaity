@@ -60,6 +60,16 @@ const schema = {
       about: { '@id': `${pageUrl}#service` },
       inLanguage: 'en-IN',
     },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      isPartOf: { '@id': `${pageUrl}#webpage` },
+      mainEntity: location.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
   ],
 };
 ---

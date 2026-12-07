@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PageFooter from '../components/PageFooter.astro';
+import AddToFavorites from '../components/AddToFavorites.astro';
 import { brand, fieldServices, mission, team, vision } from '../data/content.ts';
 
 const site = new URL('/', Astro.site ?? 'https://itmaity.info');
@@ -129,6 +130,10 @@ const schema = {
             <p class="mt-2">{vision}</p>
           </div>
         </div>
+      </section>
+
+      <section class="border-t border-line py-12 md:py-16">
+        <AddToFavorites />
       </section>
 
       <section class="border-t border-line py-12 md:py-16">

@@ -1,0 +1,22 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label = 'Add ITMAITY to Google favorites' } = Astro.props;
+---
+
+<div class="rounded-2xl border border-line bg-bg-raised p-5">
+  <p class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Google favorites</p>
+  <p class="mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
+    Add ITMAITY as a favorite source so its guides and service pages are more likely to appear in your Google results and AI Overviews.
+  </p>
+  <a
+    href="https://www.google.com/preferences/favorites?q=itmaity.info"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="mt-4 inline-flex items-center rounded-full border border-line px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-line-strong hover:text-accent"
+  >
+    {label}
+  </a>
+</div>

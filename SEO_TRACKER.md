@@ -314,6 +314,15 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 - Deployed to itmaity.info on 2026-12-07 from commit `374905b`. Verified live: home 200 with the 221,671-byte `index.html`, `/services/web-development.md` 200 with `content-type: text/markdown` and a 3,471-byte body, `llms.txt` live, sitemap 62 URLs. LiteSpeed defaulted `.md` to `application/octet-stream`; added `AddType text/markdown .md` and `AddCharset UTF-8 .md` to `.htaccess`, with the pre-change copy at `.htaccess.bak.md-mime`.
 - Added `BING_WEBMASTER.md`. Bingbot returns 200 on `/contact/`, so Bing can be set up without the ModSecurity change. Recommended route is import from Google Search Console, then submit `https://itmaity.info/sitemap.xml` once.
 
+### GEO batch (2026-12-07)
+
+- Added `FAQPage` schema to the service, product, field, location and blog templates. Verified 5 questions in the service page graph.
+- Added `/llms-full.txt`, 118,831 bytes, `text/plain`, with every service, product, case study and guide. Linked from `llms.txt`.
+- Added the official Google Favorites deeplink to the footer on every page and to `/about/`. Used the deeplink instead of the JavaScript button because the button's `news.google.com` iframe sets a cookie and drops Lighthouse best practices to 96. Deeplink keeps 100.
+- Added `GEO_PLAYBOOK.md` and `INDEXING_BATCHES.md`.
+- Verified the WAF blocks the AI agents: `OAI-SearchBot`, `GPTBot`, `PerplexityBot`, `Claude-SearchBot` and `ClaudeBot` are reset at the TLS handshake. `Googlebot` and `Bingbot` return 200. ModSecurity must be off for `itmaity.info` before any AI citation is possible.
+- GSC `Settings` > `Search generative AI` must be set to Include. `itmaity.info` must appear in `https://www.google.com/preferences/favorites`.
+
 ## Next
 
 - Submit the live 62-URL sitemap to GSC and Bing; request indexing for the hubs, the three strongest case studies and the six guides.
