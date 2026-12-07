@@ -345,6 +345,7 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 - All twelve `.info` India pages are now built. Answer blocks are 144-164 words, titles under 60 characters, descriptions at or under 160.
 - Sitemap 78 URLs, markdown endpoints 64, RSS 13 items, build 79 pages, `llms-full.txt` 188,958 bytes, `astro check` 0 errors.
 - Lighthouse on the two new pages: 100 / 100 / 100 / 100.
+- Deployed the India build on 2026-12-07. Verified live: home, `/services/` hub, all eight India service pages, `/services/digital-marketing/`, `/blog/` and the four India guides return 200. Sitemap 78 URLs, `llms-full.txt` 200 `text/plain`, `/services/ai-development-india.md` 200 `text/markdown`, RSS 13 items. No old phone or Gmail on the live pages; `99072` present.
 
 ## Next
 
