@@ -5,6 +5,7 @@ import SeoJsonLd from '@/components/SeoJsonLd.astro';
 import { heroPosterAvif, heroPosterMobileAvif, HERO_VIDEO_ORIGIN } from '@/components/heroMedia';
 import { getCurrentLocale, localeByCode, type LocaleCode } from '@/i18n/locales.ts';
 import { localeFontUrls } from '@/i18n/fonts.ts';
+import monoFontUrl from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
 import { getLanguageAlternates } from '@/i18n/translations.ts';
 
 interface Props {
@@ -142,6 +143,13 @@ const alternateOgLocales = alternates
 
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon-m.png" type="image/png" />
+    <link
+      rel="preload"
+      href={monoFontUrl}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
     {localeFontUrl && <link rel="stylesheet" href={localeFontUrl} />}
 
     <!-- The home hero poster is the LCP element: fetch it at the highest priority. -->

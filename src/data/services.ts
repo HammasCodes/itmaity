@@ -849,6 +849,444 @@ export const softwareServices: SoftwareService[] = [
     ],
     comLink: { label: 'Digital marketing on itmaity.com', href: 'https://itmaity.com/digital-marketing/' },
   },
+  {
+    slug: 'mobile-apps-india',
+    index: '10',
+    name: 'Mobile app development in India',
+    title: 'Mobile App Development India, from Raiganj | ITMAITY',
+    description:
+      'Mobile app development in India from our Raiganj team: Android, iOS and cross-platform apps with backend, notifications, payments and store release.',
+    eyebrow: 'Mobile apps India',
+    h1: 'Mobile app development company in India, built from Raiganj.',
+    summary:
+      'Android, iOS and cross-platform apps for businesses across India, delivered from Raiganj with backend, notifications and store release.',
+    intro:
+      'ITMAITY builds mobile apps for businesses across India while working from Raiganj, West Bengal. We plan the app with the backend, the notifications and the release, because an app without those pieces is only a screen. Clients in other states work with us through calls, WhatsApp and screen sharing.',
+    answer:
+      'ITMAITY is a mobile app development company in Raiganj, West Bengal, working with businesses across India. We build Android, iOS and cross-platform apps for booking, ordering, field work and internal use. The first question is what the user does on the phone, in one sentence. If the task does not need a phone, we say so before the project starts. We choose a single Android app, a cross-platform build or a mobile web flow based on the users and the budget. The app and the backend are built together: accounts, data, notifications and the admin view. We test on real phones, including a slower device and a weak connection. Release support covers the store listing, the privacy information and the build, and the client owns the developer account. Updates and maintenance run under an agreed scope, and remote delivery keeps the work moving for clients outside West Bengal.',
+    includes: [
+      'Android, iOS and cross-platform app development from Raiganj',
+      'Customer, booking, ordering and field apps',
+      'Backend, API and admin panel built with the app',
+      'Push, SMS and WhatsApp notifications',
+      'Payment gateway integration',
+      'Play Store and App Store release support',
+      'Testing on real phones and weak connections',
+      'Handover, updates and maintenance',
+    ],
+    process: [
+      {
+        title: 'Define the phone task',
+        body:
+          'The first question is what the user does on the phone, in one sentence. If the task does not need a phone, we say so before the project starts.',
+      },
+      {
+        title: 'Choose the platform',
+        body:
+          'A single Android app, a cross-platform build or a mobile web flow each has a different cost and support profile. We choose based on the users, not the framework fashion.',
+      },
+      {
+        title: 'Build the flow with the backend',
+        body:
+          'The app and the backend are built together: accounts, data, notifications and the admin view. A screen that cannot get its data is not a finished feature.',
+      },
+      {
+        title: 'Test on real devices',
+        body:
+          'We test on real phones, including a slower device and a weak connection. The app has to fail clearly, not freeze, when the network drops.',
+      },
+      {
+        title: 'Release and support',
+        body:
+          'We prepare the store listing, the privacy information and the release. After release, updates and support are handled under an agreed scope. Remote delivery keeps the work moving for clients outside West Bengal.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What does a mobile app development company in India do?',
+        answer:
+          'It plans the app, designs the screens, builds the app and the backend it needs, connects notifications and payments, tests on real phones and releases it to the Play Store or App Store. ITMAITY does this from Raiganj for clients across India.',
+      },
+      {
+        question: 'Should I build for Android, iOS or both?',
+        answer:
+          'Most Indian businesses start with Android because it covers the largest share of users. If your customers or staff use iPhones, a cross-platform build with Flutter or React Native gives you both stores from one codebase.',
+      },
+      {
+        question: 'Do I need a backend as well as the app?',
+        answer:
+          'Yes, for almost every app that stores accounts, orders or messages. The app reads from and writes to a backend and an admin panel. We build both together so the screens have real data.',
+      },
+      {
+        question: 'Can the app work offline?',
+        answer:
+          'Some flows can work offline and sync later. It depends on the data and the conflict rules. We confirm what is practical before promising an offline mode.',
+      },
+      {
+        question: 'Do you work with clients outside West Bengal?',
+        answer:
+          'Yes. We are based in Raiganj and work with businesses across India through calls, WhatsApp and screen sharing. Any on-site work is agreed in the written scope.',
+      },
+    ],
+    caseStudies: ['dailyfreshnow', 'bahala-lottery', 'phonesathi'],
+    products: ['ai-appointment-booking-software'],
+    posts: ['mobile-app-cost-india'],
+    fieldLinks: [
+      { label: 'Mobile app development from Raiganj', href: '/services/mobile-apps/' },
+      { label: 'On-site support and AMC', href: '/it-support-amc-raiganj/' },
+    ],
+    comLink: { label: 'The national mobile app practice on itmaity.com', href: 'https://itmaity.com/mobile-app-development-india/' },
+  },
+  {
+    slug: 'seo-services-india',
+    index: '11',
+    name: 'SEO services in India',
+    title: 'SEO Services in India from a Raiganj Team | ITMAITY',
+    description:
+      'SEO services for businesses in India from our Raiganj team: technical audit, on-page work, content, local SEO and Google Business Profile, with clear reporting.',
+    eyebrow: 'SEO services India',
+    h1: 'SEO services in India, run from Raiganj.',
+    summary:
+      'Technical SEO, on-page work, content and local SEO for businesses across India, with monthly reporting and no ranking promises.',
+    intro:
+      'ITMAITY provides SEO services to businesses in India from Raiganj, West Bengal. We work on the site, the service pages, the content, the internal links and the Google Business Profile, then report what changed. We do not promise a ranking or a lead count, because nobody honestly can.',
+    answer:
+      'ITMAITY provides SEO services in India from Raiganj, West Bengal. We start with a technical audit of indexing, sitemaps, canonicals, duplicate pages, speed and mobile issues, then research the queries your customers actually search. On-page work gives each page one intent, one title and one clear action. Content covers the service pages, guides and cost pages that answer questions before a buyer calls. Local SEO covers the Google Business Profile, categories, services, photos, posts, Q&amp;A and citations. Reporting is plain language: what changed, what did not, and the next step. Technical and on-page fixes can show movement in weeks. Competitive commercial keywords usually take months. We do not buy links, reviews or bulk listings, and we do not promise a ranking. Clients across India work with us remotely, with a shared reporting link and a monthly review call so the work stays visible without an office visit.',
+    includes: [
+      'Technical SEO audit from Raiganj',
+      'Keyword research mapped to one page per intent',
+      'On-page titles, headings, internal links and answer blocks',
+      'Content: service pages, guides and cost pages',
+      'Local SEO and a complete Google Business Profile',
+      'Search Console and analytics reporting',
+      'Monthly review with what changed',
+    ],
+    process: [
+      {
+        title: 'Audit what exists',
+        body:
+          'We check indexing, sitemaps, robots, canonicals, duplicate pages, broken links, speed and mobile issues. The audit covers the public site, not only one landing page.',
+      },
+      {
+        title: 'Map the queries to pages',
+        body:
+          'Each real search gets a page with one intent. A page that targets three different intents usually ranks for none of them well.',
+      },
+      {
+        title: 'Fix the site first',
+        body:
+          'Technical and on-page problems are fixed before content is added. New pages on a broken site do not rank for long.',
+      },
+      {
+        title: 'Add content and local signals',
+        body:
+          'Service pages, guides and the Google Business Profile are built together, so local and national searches point at the same trusted source.',
+      },
+      {
+        title: 'Report and adjust',
+        body:
+          'Each month we report what changed, what did not and the next step. A channel that is not producing is stopped, not kept for appearance.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What do SEO services in India include?',
+        answer:
+          'A technical audit, keyword research, on-page work, content, internal links, local SEO and the Google Business Profile, then reporting from Search Console and analytics. ITMAITY works in that order instead of scattering random fixes.',
+      },
+      {
+        question: 'How long does SEO take to show results?',
+        answer:
+          'Technical and on-page fixes can show movement in a few weeks. Steady ranking for competitive commercial keywords usually takes several months. Local ranking for one area is faster than national ranking for a head term.',
+      },
+      {
+        question: 'Do you guarantee first-page rankings?',
+        answer:
+          'No. Nobody can honestly guarantee a Google ranking. We explain the work, the measurement and the review points, and we report what changed and what did not.',
+      },
+      {
+        question: 'Can you work with a business outside West Bengal?',
+        answer:
+          'Yes. We provide SEO services to clients across India and work remotely through calls, shared documents and a reporting link. The work does not need an office visit.',
+      },
+      {
+        question: 'Do you buy links or reviews?',
+        answer:
+          'No. We do not buy links, reviews or bulk directory listings. Those are against Google guidance and create a risk that is not worth the short-term gain.',
+      },
+    ],
+    caseStudies: [],
+    products: [],
+    posts: ['digital-marketing-cost-raiganj'],
+    fieldLinks: [
+      { label: 'Digital marketing services', href: '/services/digital-marketing/' },
+      { label: 'Website development', href: '/services/web-development/' },
+    ],
+    comLink: { label: 'SEO services on itmaity.com', href: 'https://itmaity.com/seo-services-india/' },
+  },
+  {
+    slug: 'hire-developers-india',
+    index: '12',
+    name: 'Hire dedicated developers in India',
+    title: 'Hire Dedicated Developers in India from Raiganj | ITMAITY',
+    description:
+      'Hire dedicated developers from our Raiganj team for projects across India: Laravel, PHP, Node.js, React, Python and mobile, with a clear monthly scope.',
+    eyebrow: 'Hire developers India',
+    h1: 'Hire dedicated developers in India, from Raiganj.',
+    summary:
+      'Named developers and full-stack teams from Raiganj for businesses across India, with a written monthly scope and direct communication.',
+    intro:
+      'ITMAITY provides dedicated developers from Raiganj, West Bengal, for businesses in India and abroad. You get named people working on your project with a clear monthly scope, instead of an anonymous queue. The roles, hours, reporting and exit terms are agreed in writing before the first invoice.',
+    answer:
+      'ITMAITY provides dedicated developers from Raiganj, West Bengal, for businesses across India. You get named people working on your project with a clear monthly scope and direct communication. This suits companies that need extra capacity on a long project, a team that can own one product, or a developer with a specific skill such as Laravel, React, Node.js, Python or mobile. The roles, hours, reporting and exit terms are agreed in writing before the first invoice. We introduce the developer and you interview them. A trial period and a notice period are written into the agreement, so you can scale the team up or down. The developers work on your tools and your code, with a short daily or weekly update. The cost depends on seniority, the skill, the hours and the level of management, so we send a written proposal instead of a made-up fixed price.',
+    includes: [
+      'Dedicated developers and full-stack teams from Raiganj',
+      'Laravel, PHP, Node.js, React, Next.js and Python',
+      'Flutter and React Native mobile developers',
+      'WordPress, QA and DevOps support',
+      'Written monthly scope with hours and reporting',
+      'Interview and trial period before commitment',
+      'Notice period so the team can scale up or down',
+    ],
+    process: [
+      {
+        title: 'Agree the role',
+        body:
+          'We agree the role, the skills, the hours and the time-zone overlap before anyone is introduced.',
+      },
+      {
+        title: 'Meet the developer',
+        body:
+          'We introduce the developer or the team and you interview them. You are hiring people, not a queue.',
+      },
+      {
+        title: 'Write the scope',
+        body:
+          'The monthly scope lists the hours, the reporting format, the trial period and the notice period in writing.',
+      },
+      {
+        title: 'Work on your tools',
+        body:
+          'The developer works on your tools and your code, with a short daily or weekly update and a direct line to you.',
+      },
+      {
+        title: 'Review and scale',
+        body:
+          'We review the engagement and adjust the team size with the notice period written into the agreement.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What does hiring dedicated developers mean?',
+        answer:
+          'You get named developers working on your project for an agreed monthly scope and hours. They work on your tools and your code, with a direct line to you, instead of an anonymous queue.',
+      },
+      {
+        question: 'Which roles can I hire?',
+        answer:
+          'Full-stack, frontend, backend, mobile, WordPress, QA and DevOps roles. Common stacks are Laravel, PHP, Node.js, React, Next.js, Python, Flutter and React Native.',
+      },
+      {
+        question: 'Can I interview the developer before starting?',
+        answer:
+          'Yes. We introduce the developer or the team and you interview them before the engagement starts. A trial period can be agreed in the written scope.',
+      },
+      {
+        question: 'What time zone do the developers work in?',
+        answer:
+          'The team works from India, and we agree the overlap hours with your time zone in the scope. Communication runs through your own tools and a short daily or weekly update.',
+      },
+      {
+        question: 'Can I scale the team up or down?',
+        answer:
+          'Yes, with the notice period written into the agreement. You add capacity when the work grows and reduce it when it slows.',
+      },
+    ],
+    caseStudies: ['hracfi-billing', 'itmaity-calling'],
+    products: [],
+    posts: ['software-development-company-raiganj-guide'],
+    fieldLinks: [
+      { label: 'Custom software development', href: '/services/software-development/' },
+      { label: 'ERP and CRM systems', href: '/services/erp-crm/' },
+    ],
+    comLink: { label: 'Hire dedicated developers on itmaity.com', href: 'https://itmaity.com/hire-dedicated-developers-india/' },
+  },
+  {
+    slug: 'erp-software-india',
+    index: '13',
+    name: 'ERP software development in India',
+    title: 'ERP Software Development India, from Raiganj | ITMAITY',
+    description:
+      'Custom ERP software development from our Raiganj team for businesses in India: sales, purchase, inventory, billing, accounts, HR and reports in one record.',
+    eyebrow: 'ERP software India',
+    h1: 'ERP software development in India, from Raiganj.',
+    summary:
+      'Custom ERP systems for businesses across India: sales, purchase, inventory, billing, accounts, HR and reports, built from Raiganj.',
+    intro:
+      'ITMAITY builds custom ERP software from Raiganj, West Bengal, for businesses across India. A ready-made ERP asks you to change your process to fit the software. A custom ERP keeps your working rules and removes the double entry between departments. Most projects start with one department, then add the next module once the first one is in use.',
+    answer:
+      'ITMAITY builds custom ERP software from Raiganj, West Bengal, for businesses across India. A ready-made ERP asks you to change your process to fit the software. A custom ERP keeps your working rules, your reports and the exceptions that make your business work, and removes the double entry between departments. Modules cover sales and GST billing, purchase and inventory with batch and expiry, accounts, HR and payroll, job work, reports and role-based access with an audit trail. Most projects start with the department that carries the most daily work, then add the next module once the first one is in use. We map the shared record first, so a customer, an invoice or a stock item exists once and is not copied between registers. Multi-branch work gets branch-level data and a head-office view. The price depends on the modules, the data, the integrations and the users, so we send a written scope and a staged plan. Clients across India work with us remotely.',
+    includes: [
+      'Sales and GST billing with returns and part payments',
+      'Purchase, inventory, batch and expiry tracking',
+      'Accounts, receivables and payables',
+      'HR, attendance and payroll',
+      'Job work and production tracking where needed',
+      'Reports and role-based dashboards',
+      'Data import and staged rollout',
+      'Multi-branch data with a head-office view',
+    ],
+    process: [
+      {
+        title: 'Map the departments',
+        body:
+          'We list the teams, the records they keep and the handoffs between them. The gaps usually sit between two departments, not inside one screen.',
+      },
+      {
+        title: 'Define the shared record',
+        body:
+          'A customer, an invoice or a stock item should exist once. We agree that record and who can change it before building the modules.',
+      },
+      {
+        title: 'Build the first module',
+        body:
+          'The first module carries the most daily work, usually billing or inventory. A working first module is a better test than a wide demo.',
+      },
+      {
+        title: 'Connect the next module',
+        body:
+          'Once the first module is in use, we connect the next one. The order follows the business, not a fixed product checklist.',
+      },
+      {
+        title: 'Train and support',
+        body:
+          'Each role gets a short training session on the screens it uses. Support and change requests are agreed in writing after handover.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is a custom ERP?',
+        answer:
+          'A custom ERP is one system built around how your company already works: sales, purchase, inventory, billing, accounts, HR and reports. It replaces separate registers and spreadsheets with one shared record.',
+      },
+      {
+        question: 'Why build a custom ERP instead of buying one?',
+        answer:
+          'A ready-made ERP asks you to change your process to fit the software. A custom ERP keeps your rules, your reports and the exceptions that make your business work.',
+      },
+      {
+        question: 'Can we start with one module?',
+        answer:
+          'Yes, and we usually recommend it. Starting with the module that carries the daily work proves the data and the training before the next module is added.',
+      },
+      {
+        question: 'Can you import our existing data?',
+        answer:
+          'Where the data is available in a usable format, yes. We check the source, clean the duplicates and agree what will be imported before the migration.',
+      },
+      {
+        question: 'Do you build ERP systems for companies outside West Bengal?',
+        answer:
+          'Yes. We build for clients across India and work remotely through calls, WhatsApp and screen sharing. On-site work is agreed in the written scope.',
+      },
+    ],
+    caseStudies: ['hracfi-billing', 'itmaity-hr', 'itmaity-calling'],
+    products: ['billing-software'],
+    posts: ['software-development-cost-india-guide'],
+    fieldLinks: [
+      { label: 'ERP and CRM systems', href: '/services/erp-crm/' },
+      { label: 'Software development', href: '/services/software-development/' },
+    ],
+    comLink: { label: 'ERP development on itmaity.com', href: 'https://itmaity.com/erp-software-development-india/' },
+  },
+  {
+    slug: 'crm-software-india',
+    index: '14',
+    name: 'CRM software development in India',
+    title: 'CRM Software Development India, from Raiganj | ITMAITY',
+    description:
+      'Custom CRM software development from our Raiganj team for businesses in India: leads, calls, follow-ups, quotations, customers and support in one place.',
+    eyebrow: 'CRM software India',
+    h1: 'CRM software development in India, from Raiganj.',
+    summary:
+      'Custom CRM systems for sales teams across India: leads, calls, follow-ups, quotations and support, built from Raiganj.',
+    intro:
+      'ITMAITY builds custom CRM software from Raiganj, West Bengal, for sales teams across India. A CRM usually fails when it is bought before the sales process is clear. We map the stages a lead actually goes through, who owns it at each stage and what has to be recorded, then build the screens around that.',
+    answer:
+      'ITMAITY builds custom CRM software from Raiganj, West Bengal, for sales teams across India. A CRM usually fails when it is bought before the sales process is clear. We map the stages a lead actually goes through, who owns it at each stage and what has to be recorded, then build the screens around that. The system covers lead capture from forms, WhatsApp and calls, the pipeline with the next action, call logs and follow-up reminders, quotations linked to the customer, support tickets and reports on leads by source and conversion by stage. Roles keep it simple: an agent sees their own leads, a manager sees the team, an owner sees everything. Where the account and API rules allow it, we connect WhatsApp messaging and call logs so the conversation and the lead record stay together. The price depends on the modules, the integrations, the users and the reports, so we send a written scope and a staged plan.',
+    includes: [
+      'Lead capture from forms, WhatsApp and calls',
+      'Pipeline with stages, owner and next action',
+      'Call logs, reminders and daily calling list',
+      'Quotations linked to the customer record',
+      'Support tickets with status and owner',
+      'Reports on source, conversion and ageing',
+      'Role-based access for agent, manager and owner',
+      'WhatsApp and calling integration where allowed',
+    ],
+    process: [
+      {
+        title: 'Map the sales stages',
+        body:
+          'We list the stages a lead actually goes through, who owns it at each stage and what the team must record. A CRM built on a guessed process gets abandoned.',
+      },
+      {
+        title: 'Agree the customer record',
+        body:
+          'One record per customer, linked to leads, calls, quotations and tickets. Nothing is copied between spreadsheets.',
+      },
+      {
+        title: 'Build leads and follow-ups first',
+        body:
+          'This is the module that carries the daily work. A working follow-up list is a better test than a wide demo.',
+      },
+      {
+        title: 'Test with the real team',
+        body:
+          'We test with the team\'s real leads and calls before go-live and fix the gaps that only appear in daily use.',
+      },
+      {
+        title: 'Add quotations, support and reports',
+        body:
+          'The next modules follow the business order. Each role gets a short training session on the screens it uses.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What does a custom CRM do?',
+        answer:
+          'It stores leads, calls, follow-ups, quotations, customer records and support in one place, shaped around your sales stages. The team records the next action on each lead instead of keeping it in a notebook.',
+      },
+      {
+        question: 'Why do CRMs fail in small businesses?',
+        answer:
+          'Usually because the CRM is bought before the sales process is clear, or because the team is not part of the design. We map the real stages and the owners first, then build screens the team will actually use.',
+      },
+      {
+        question: 'Can the CRM connect to WhatsApp and calling?',
+        answer:
+          'Where the account and API rules allow it, yes. We can connect WhatsApp messaging and call logs so the conversation and the lead record stay together.',
+      },
+      {
+        question: 'How much does custom CRM development cost in India?',
+        answer:
+          'The price depends on the modules, the integrations, the number of users and the reports. We send a written scope and a staged plan after we understand the sales process.',
+      },
+      {
+        question: 'Can you build a CRM for a team outside West Bengal?',
+        answer:
+          'Yes. We build for clients across India and work remotely through calls, WhatsApp and screen sharing. On-site work is agreed in the written scope.',
+      },
+    ],
+    caseStudies: ['itmaity-calling', 'hracfi-task'],
+    products: [],
+    posts: ['software-development-company-raiganj-guide'],
+    fieldLinks: [
+      { label: 'ERP and CRM systems', href: '/services/erp-crm/' },
+      { label: 'AI and automation', href: '/services/ai-automation/' },
+    ],
+    comLink: { label: 'CRM development on itmaity.com', href: 'https://itmaity.com/crm-software-development-india/' },
+  },
 ];
 
 export const serviceBySlug = Object.fromEntries(

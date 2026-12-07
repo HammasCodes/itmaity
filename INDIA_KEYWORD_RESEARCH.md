@@ -195,22 +195,36 @@ Recurring competitors: Clutch, GoodFirms, DesignRush, The Manifest, Semrush Agen
 
 ## 6. New pages to build, in order
 
-Status on 2026-12-07: the first five are built in the `.com` repo as `page_*.html` plus FAQ data. They need an empty WordPress page and the content-pages snippet pasted. See `..\ITMAITY-WORDPRESS\seo\WORK_2026-12-07_INDIA.md`.
+Status on 2026-12-07: built on **itmaity.info**, anchored to Raiganj and West Bengal so they do not duplicate the `.com` national pages.
 
-1. `/mobile-app-development-india/` — built
-2. `/seo-services-india/` — built
-3. `/hire-dedicated-developers-india/` — built
-4. `/software-development-cost-india/` — built
-5. `/digital-marketing-cost-india/` — built
-6. `/erp-software-development-india/` — built
-7. `/crm-software-development-india/` — built
-8. `/ai-development-company-india/`
-9. `/offshore-software-development-india/`
-10. `/wordpress-development-company-india/`
-11. `/shopify-development-company-india/`
-12. `/laravel-development-company-india/`
-13. `/software-development-for-startups-india/`
-14. `/healthcare-software-development-india/`
+Live on `.info` after the next deploy:
+
+1. `/services/mobile-apps-india/`
+2. `/services/seo-services-india/`
+3. `/services/hire-developers-india/`
+4. `/services/erp-software-india/`
+5. `/services/crm-software-india/`
+6. `/blog/software-development-cost-india-guide/`
+7. `/blog/mobile-app-cost-india/`
+
+Still to build on `.info`:
+
+8. `/services/ai-development-india/`
+9. `/services/wordpress-development-india/`
+10. `/services/shopify-development-india/`
+11. `/blog/digital-marketing-cost-india-guide/`
+12. `/blog/website-development-cost-india-guide/`
+
+## 6a. Domain overlap warning
+
+`itmaity.info` and `itmaity.com` are both live. If they publish the same India head term with similar titles, they compete for the same query.
+
+Current split:
+
+- `.info` pages use the pattern `<service> in India, from Raiganj` and mention Raiganj and West Bengal in the title, intro and FAQs.
+- `.com` pages use the pattern `<service> company in India` with no local anchor.
+
+Do not publish an `.info` page without the Raiganj anchor, and do not add Raiganj to the `.com` pages. If one domain clearly loses, 301 that family to the winner. Check Search Console per property after 60 days.
 
 Each page needs: one intent, a unique title and H1, a 134-167 word answer block, what is included, process, proof, cost factors, 5 FAQs, internal links and `Service` + `FAQPage` + `BreadcrumbList` schema.
 

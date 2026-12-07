@@ -96,6 +96,16 @@ Before starting the next batch, confirm the `recaptcha.cloud` 307 is gone. If UR
 - [ ] https://itmaity.info/blog/website-development-cost-raiganj/
 - [ ] https://itmaity.info/blog/digital-marketing-cost-raiganj/
 
+## Batch 9: India pages (2026-12-07)
+
+- [ ] https://itmaity.info/services/mobile-apps-india/
+- [ ] https://itmaity.info/services/seo-services-india/
+- [ ] https://itmaity.info/services/hire-developers-india/
+- [ ] https://itmaity.info/services/erp-software-india/
+- [ ] https://itmaity.info/services/crm-software-india/
+- [ ] https://itmaity.info/blog/software-development-cost-india-guide/
+- [ ] https://itmaity.info/blog/mobile-app-cost-india/
+
 ## After each batch
 
 - Wait for the live test to finish before clicking Request indexing.

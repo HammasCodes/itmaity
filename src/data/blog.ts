@@ -349,6 +349,204 @@ export const blogPosts: BlogPost[] = [
     },
   },
   {
+    slug: 'software-development-cost-india-guide',
+    category: 'Software',
+    title: 'Software Development Cost in India: What Decides It',
+    description:
+      'What decides custom software development cost in India: modules, data, integrations, users, testing and support, plus how to compare two software quotes.',
+    h1: 'Software development cost in India: what decides it.',
+    eyebrow: 'Software guide',
+    published: '2026-12-07',
+    readingTime: '7 min read',
+    intro:
+      'The cost of custom software in India is decided by the scope, the modules, the data to import, the integrations, the users, the testing and the support after launch. A single number without that list is not a quote you can compare.',
+    answer:
+      'How much does software development cost in India? The price is set by the scope, the modules, the data to import, the integrations, the users, the testing and the support after launch. A first module that removes the double entry in one department is a smaller project than a full ERP with sales, purchase, inventory, accounts, HR and reports. Existing data is real work: the source may be Excel, an old desktop tool or a register, and someone has to clean it before migration. Each integration, such as a payment gateway, WhatsApp or an accounting system, adds setup and testing. Roles, branch-level data and reports change the design. Testing, training and support are part of the build, not extras. Compare two quotes on the same written scope and the same line items, then ask what is out of scope. ITMAITY, based in Raiganj, West Bengal, sends a written scope and a staged plan for clients across India.',
+    takeaways: [
+      'The modules and the first version set the base of the cost.',
+      'Data migration and integrations are real work, not extras.',
+      'Roles, branches and reports change the design.',
+      'Compare two quotes on the same written scope.',
+    ],
+    sections: [
+      {
+        heading: 'The modules and the first version',
+        paragraphs: [
+          'A custom system is priced by what it has to do. A first module that removes the double entry in one department is a smaller project than a full ERP with sales, purchase, inventory, accounts, HR and reports.',
+          'We usually split the work into phases so the team can start using the most important part early and add the next module when the first one is stable. A staged plan is also a better test of the vendor than one large invoice.',
+        ],
+      },
+      {
+        heading: 'The data and the migration',
+        paragraphs: [
+          'Existing data is real work. The source may be Excel, an old desktop tool, a register or a previous system. Someone has to check the format, clean the duplicates and agree what will be imported and what will not.',
+          'A project that ignores the data usually fails at go-live, not in development. Ask how the data will be migrated and who checks it.',
+        ],
+        bullets: [
+          'Where the current data lives',
+          'Who cleans duplicates and wrong entries',
+          'What will not be migrated',
+          'How the migration is tested',
+        ],
+      },
+      {
+        heading: 'The integrations',
+        paragraphs: [
+          'Each integration has its own setup, testing and failure handling. A payment gateway, WhatsApp or SMS, an accounting or stock system, a dialer or a compliance API such as GST or e-invoice are all separate pieces of work.',
+          'A quote that does not name the integrations is incomplete. The surprise cost is almost always in this line.',
+        ],
+      },
+      {
+        heading: 'The users, roles and reports',
+        paragraphs: [
+          'A system with one admin is simpler than one with agents, managers, branch heads and an owner who each see different data. Role-based access, audit trails and branch-level reporting change the design.',
+          'So do the reports. A daily closing report and a multi-branch profitability report are different pieces of work, and each has to be tested with real numbers.',
+        ],
+      },
+      {
+        heading: 'Testing, training and support',
+        paragraphs: [
+          'A system is not finished when the screens work. It has to be tested with real invoices, records or jobs, including the awkward cases. The team has to be trained and the access handed over.',
+          'Support terms should be in writing: what is covered, what is charged and how urgent issues are handled. A cheap build with no testing or support usually costs more in the first year.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much does custom software development cost in India?',
+        answer:
+          'There is no single price. It depends on the modules, the data work, the integrations, the users, the testing and the support. We send a written scope and a staged plan, then price the work against it.',
+      },
+      {
+        question: 'Why do two software quotes differ so much?',
+        answer:
+          'Usually because the scopes are different. One quote may exclude the data migration, the reports, the integrations or the support. Compare the line items, not only the total.',
+      },
+      {
+        question: 'Is a cheap software quote a bad sign?',
+        answer:
+          'Not always, but a low quote with no written scope, no testing and no support usually costs more in the first year. Ask what is included and what is charged separately.',
+      },
+      {
+        question: 'Can the project be split into phases?',
+        answer:
+          'Yes, and we recommend it. Starting with the module that carries the daily work proves the data and the training before the next module, and you see value earlier.',
+      },
+      {
+        question: 'Do you build software for clients outside West Bengal?',
+        answer:
+          'Yes. We are based in Raiganj and work with businesses across India through calls, WhatsApp and screen sharing. On-site work is agreed in the written scope.',
+      },
+    ],
+    related: {
+      links: [
+        { label: 'Software development in Raiganj', href: '/services/software-development/', note: 'Custom software, ERP and CRM from Raiganj.' },
+        { label: 'ERP software development in India', href: '/services/erp-software-india/', note: 'Sales, purchase, inventory, accounts and HR.' },
+        { label: 'How to choose a software development company', href: '/blog/software-development-company-raiganj-guide/', note: 'The checks that matter before you sign.' },
+      ],
+      posts: ['software-development-company-raiganj-guide', 'digital-marketing-cost-raiganj'],
+    },
+  },
+  {
+    slug: 'mobile-app-cost-india',
+    category: 'Mobile apps',
+    title: 'Mobile App Development Cost in India: What Decides It',
+    description:
+      'What decides mobile app development cost in India: screens, roles, backend, integrations, payments, store release and support, without a fake fixed price.',
+    h1: 'Mobile app development cost in India: what decides it.',
+    eyebrow: 'Mobile app guide',
+    published: '2026-12-07',
+    readingTime: '6 min read',
+    intro:
+      'The cost of a mobile app in India is decided by the screens, the user roles, the backend, the integrations, the payment setup, the store release and the support. An app is a product, not a single screen.',
+    answer:
+      'How much does mobile app development cost in India? The price is set by the screens, the user roles, the backend, the integrations, the payment setup, the store release and the support plan. A simple booking app is a much smaller project than a multi-vendor marketplace with payments and commissions. The app needs a backend, an admin panel and notifications, and those are part of the work. Push, SMS or WhatsApp messages, a payment gateway and offline sync each add setup and testing. The store release means the listing, the privacy information, screenshots and the build, with the client owning the developer account. Maintenance matters because store rules and phone systems change. A quote that lists only the screens is not a quote for an app. ITMAITY, based in Raiganj, West Bengal, builds for clients across India and sends a written scope before development starts.',
+    takeaways: [
+      'The screens and the user roles set the base of the cost.',
+      'The backend and admin panel are part of the app.',
+      'Payments, notifications and offline sync add work.',
+      'Store release and maintenance belong in the budget.',
+    ],
+    sections: [
+      {
+        heading: 'The screens and the user roles',
+        paragraphs: [
+          'An app with one user type and five screens is a different project from an app with customers, staff, vendors and an admin, each with their own screens and permissions.',
+          'The role model decides the number of screens, the backend rules and the amount of testing. Ask how many roles the app actually needs before comparing prices.',
+        ],
+        bullets: [
+          'Number of screens and user types',
+          'Who sees what data',
+          'Which flows are essential in version one',
+          'Design work and revisions',
+        ],
+      },
+      {
+        heading: 'The backend and the admin panel',
+        paragraphs: [
+          'Almost every app stores accounts, orders or messages, so it needs a backend and an admin panel. The app reads from and writes to that backend, and your team uses the panel to see and change the data.',
+          'A quote that prices only the app screens will need a backend later. That is where the second invoice comes from.',
+        ],
+      },
+      {
+        heading: 'Payments, notifications and offline use',
+        paragraphs: [
+          'A payment gateway needs setup, testing and handling of failures. Push, SMS or WhatsApp messages need templates, rules and a provider account.',
+          'Offline use is a decision, not a default. Some flows can work offline and sync later; the conflict rules decide how much work that adds.',
+        ],
+      },
+      {
+        heading: 'Store release and the developer account',
+        paragraphs: [
+          'The Play Store and App Store need a listing, screenshots, a privacy policy and a build that passes review. The client should own the developer account so the app is never held hostage.',
+          'Release support should name who prepares the listing, who handles a rejection and what happens at the next update.',
+        ],
+      },
+      {
+        heading: 'Maintenance after launch',
+        paragraphs: [
+          'Phone operating systems and store rules change, so an app needs a route for updates. Maintenance can be a monthly plan or a call-out arrangement, agreed separately from the build.',
+          'Ask what an update costs, how a crash is handled and who is called when the app stops working. A launch without a support route is only half the project.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much does a mobile app cost in India?',
+        answer:
+          'The cost depends on the number of screens, the user roles, the backend, the integrations, the payment setup and the store release. A simple booking app and a multi-vendor marketplace are very different projects.',
+      },
+      {
+        question: 'Why is the backend included in the price?',
+        answer:
+          'Because the app cannot store accounts, orders or messages without it. The app and the backend are built together, so a screen that cannot get its data is not a finished feature.',
+      },
+      {
+        question: 'Should I build for Android, iOS or both?',
+        answer:
+          'Most Indian businesses start with Android because it covers the largest share of users. A cross-platform build with Flutter or React Native gives both stores from one codebase when iPhones matter.',
+      },
+      {
+        question: 'Is a mobile website cheaper than an app?',
+        answer:
+          'Usually yes, and sometimes it is the better first step. If the task works in a browser, a mobile web app can be cheaper to build and easier to update. We will say so if that is the honest answer.',
+      },
+      {
+        question: 'Who owns the app and the store account?',
+        answer:
+          'You do. The client owns the developer account and the code. That keeps the app under your control at every renewal and update.',
+      },
+    ],
+    related: {
+      links: [
+        { label: 'Mobile app development in India', href: '/services/mobile-apps-india/', note: 'Android, iOS and cross-platform apps from Raiganj.' },
+        { label: 'Software development cost in India', href: '/blog/software-development-cost-india-guide/', note: 'What decides a custom software quote.' },
+        { label: 'Mobile app development from Raiganj', href: '/services/mobile-apps/', note: 'The local app service page.' },
+      ],
+      posts: ['software-development-cost-india-guide', 'digital-marketing-cost-raiganj'],
+    },
+  },
+  {
     slug: 'cctv-installation-cost-raiganj',
     category: 'CCTV',
     title: 'CCTV Installation Cost in Raiganj: What Decides It | ITMAITY',

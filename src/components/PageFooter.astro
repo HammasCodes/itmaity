@@ -39,7 +39,7 @@ const year = new Date().getFullYear();
     <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
       <div>
         <a href="/" class="inline-flex" aria-label="ITMAITY home">
-          <img src={logo.src} width={logo.width} height={logo.height} alt="" aria-hidden="true" class="h-8 w-auto" />
+          <img src={logo.src} width={logo.width} height={logo.height} alt="" aria-hidden="true" class="block h-8 w-auto" style={`aspect-ratio:${logo.width}/${logo.height}`} />
         </a>
         <p class="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">
           CCTV, networking, computer hardware and on-site support from Raiganj, West Bengal.

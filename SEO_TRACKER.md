@@ -329,6 +329,15 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 - Favorites still shows "No results" for `itmaity.info`. Follow the troubleshooting list in `GEO_PLAYBOOK.md`: Include control, domain property, indexing, fresh content, 24-48 hour wait.
 - Deployed the GEO build on 2026-12-07. Verified live: `/rss.xml` 200 (`application/xml`, 3,432 bytes), `/llms-full.txt` 200 (`text/plain`, 118,831 bytes), `/llms.txt` 200 (`text/plain`, 4,499 bytes), `/services/web-development.md` 200 (`text/markdown`, 3,471 bytes). Google URL Inspection reports the home page as indexed.
 
+### India targeting on .info (2026-12-07)
+
+- Added five India service pages, each anchored to Raiganj and West Bengal so they do not duplicate the `.com` national pages: `/services/mobile-apps-india/`, `/services/seo-services-india/`, `/services/hire-developers-india/`, `/services/erp-software-india/`, `/services/crm-software-india/`.
+- Added two India cost guides: `/blog/software-development-cost-india-guide/` and `/blog/mobile-app-cost-india/`.
+- All seven have an answer block of 145-163 words, unique titles under 60 characters, descriptions at or under 160, FAQs with `FAQPage` schema, and internal links to the related pillars.
+- Sitemap is 73 URLs, markdown endpoints 59, RSS 11 items, build 74 pages, `astro check` 0 errors.
+- Fixed a sitewide layout shift: the footer logo had no reserved box and the JetBrains Mono font swapped in after first paint. The logo now reserves its aspect ratio and the mono font is preloaded in the head. `/services/mobile-apps-india/` went from 95 to 100 with CLS 0, and the home, web-development and billing pages still measure 100.
+- Domain split recorded in `INDIA_KEYWORD_RESEARCH.md` section 6a: `.info` keeps the Raiganj anchor, `.com` stays national.
+
 ## Next
 
 - Submit the live 62-URL sitemap to GSC and Bing; request indexing for the hubs, the three strongest case studies and the six guides.
