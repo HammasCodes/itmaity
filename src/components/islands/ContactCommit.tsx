@@ -126,7 +126,7 @@ export default function ContactCommit() {
               `Hi, I'm ${data?.get('first-name') ?? ''} ${data?.get('last-name') ?? ''}.`,
               String(data?.get('message') ?? ''),
             ].join(' ');
-            window.open(`https://wa.me/918759027112?text=${encodeURIComponent(text.trim())}`, '_blank', 'noopener');
+            window.open(`https://wa.me/919907227112?text=${encodeURIComponent(text.trim())}`, '_blank', 'noopener');
           }}
           onTap={() => {}}
         >

@@ -13,10 +13,8 @@ Use this exact wording everywhere. Do not shorten the address or change the phon
 | Business name | ITMAITY |
 | Address | Opposite of GST Office, Chandar, Raiganj, Uttar Dinajpur, West Bengal - 733134 |
 | Primary phone | +91-99072-27112 |
-| Secondary phone | +91-87590-27112 |
-| WhatsApp | +91-87590-27112 |
+| WhatsApp | +91-99072-27112 |
 | Email | support@itmaity.com |
-| Secondary email | infoitmaity@gmail.com |
 | Website | https://itmaity.info/ |
 | Contact page | https://itmaity.info/contact/ |
 | Hours | Not published on the site. Confirm the real opening hours with the owner before setting them on any platform. |
@@ -28,6 +26,8 @@ Use this exact wording everywhere. Do not shorten the address or change the phon
 
 Rules:
 
+- One phone number only: `+91-99072-27112`. The old `+91-87590-27112` is retired and must not appear on any page, profile or citation. If a listing still shows it, change it to the new number.
+- One public email only: `support@itmaity.com`. The old Gmail address must not appear anywhere. If a listing still shows it, remove it.
 - The address is the legal address. Do not add a second branch unless it is real.
 - Do not add service-area cities to the address field. Use the service-area setting only for places the team actually serves.
 - Do not publish hours until the owner confirms them. Wrong hours hurt more than missing hours.

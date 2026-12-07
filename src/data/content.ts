@@ -6,9 +6,9 @@ export const brand = {
   name: 'ITMAITY',
   tagline: 'Software, digital and systems, engineered for growth.',
   legalAddress: 'Opposite of GST Office, Chandar, Raiganj, Uttar Dinajpur, West Bengal - 733134',
-  emails: ['support@itmaity.com', 'infoitmaity@gmail.com'],
-  phones: ['+91-99072-27112', '+91-87590-27112'],
-  whatsapp: 'https://wa.me/918759027112?text=Hi%2C%20I%27m%20interested%20in%20your%20services.',
+  emails: ['support@itmaity.com'],
+  phones: ['+91-99072-27112'],
+  whatsapp: 'https://wa.me/919907227112?text=Hi%2C%20I%27m%20interested%20in%20your%20services.',
   social: [
     { label: 'Facebook', href: 'https://www.facebook.com/itmaity' },
     { label: 'Instagram', href: 'https://www.instagram.com/itmaity/' },

@@ -108,11 +108,11 @@ const schema = {
 
         <aside class="h-fit rounded-2xl border border-line bg-bg-raised p-6 md:p-8">
           <p class="font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">Direct contact</p>
-          <a href={`tel:${brand.phones[1].replace(/-/g, '')}`} class="mt-4 block text-xl font-medium tracking-[-0.02em] text-ink">
-            {brand.phones[1]}
+          <a href={`tel:${brand.phones[0].replace(/-/g, '')}`} class="mt-4 block text-xl font-medium tracking-[-0.02em] text-ink">
+            {brand.phones[0]}
           </a>
-          <a href={`mailto:${brand.emails[1]}`} class="mt-1 block text-sm text-ink-muted hover:text-ink">
-            {brand.emails[1]}
+          <a href={`mailto:${brand.emails[0]}`} class="mt-1 block text-sm text-ink-muted hover:text-ink">
+            {brand.emails[0]}
           </a>
           <p class="mt-6 border-t border-line pt-4 text-sm leading-relaxed text-ink-muted">
             {brand.legalAddress}
