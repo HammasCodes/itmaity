@@ -278,16 +278,67 @@ export const aboutStats = [
   { value: 'Pan-India', label: 'Trusted service presence' },
 ];
 
+import type { ImageMetadata } from 'astro';
+
 import manishMaity from '../assets/team/manish-maity.webp';
 import anayJana from '../assets/team/anay-jana.webp';
 import tupenShil from '../assets/team/tupen-shil.webp';
 import jeetRoy from '../assets/team/jeet-roy.webp';
 import ranuBera from '../assets/team/ranu-bera.webp';
+import hammasAnsari from '../assets/team/hammas-ansari.webp';
+import shibamBhattacharjee from '../assets/team/shibam-bhattacharjee.webp';
 
-export const team = [
-  { name: 'Manish Maity', role: 'Operation Head', photo: manishMaity },
-  { name: 'Anay Jana', role: 'HR', photo: anayJana },
-  { name: 'Tupen Shil', role: 'Senior Developer', photo: tupenShil },
-  { name: 'Jeet Roy', role: 'Digital Marketing Executive', photo: jeetRoy },
-  { name: 'Ranu Bera', role: 'Junior Developer', photo: ranuBera },
+export type TeamMember = {
+  name: string;
+  role: string;
+  email?: string;
+  bio: string;
+  photo: ImageMetadata;
+};
+
+export const team: TeamMember[] = [
+  {
+    name: 'Mohammad Hammas Ansari',
+    role: 'Senior Developer',
+    email: 'hammas.ansari@itmaity.com',
+    bio: 'Builds and maintains the web applications and internal systems behind the client work, from the database and APIs to the admin screens the team uses every day.',
+    photo: hammasAnsari,
+  },
+  {
+    name: 'Shibam Bhattacharjee',
+    role: 'Senior Video Editor',
+    email: 'shibam.bhattacharjee@itmaity.com',
+    bio: 'Edits the video work for clients and the ITMAITY channels: product films, social reels and event coverage, from the first cut to the final export.',
+    photo: shibamBhattacharjee,
+  },
+  {
+    name: 'Manish Maity',
+    role: 'Operation Head',
+    bio: 'Runs day-to-day operations, plans field work and keeps the schedule and the site handovers on track.',
+    photo: manishMaity,
+  },
+  {
+    name: 'Anay Jana',
+    role: 'HR',
+    bio: 'Handles hiring, onboarding and the people side of the team, so the right person is on the right project.',
+    photo: anayJana,
+  },
+  {
+    name: 'Tupen Shil',
+    role: 'Senior Developer',
+    bio: 'Works across the software projects, with a focus on the applications that run a client team through the working day.',
+    photo: tupenShil,
+  },
+  {
+    name: 'Jeet Roy',
+    role: 'Digital Marketing Executive',
+    bio: 'Runs content, social and campaign work, and keeps the client profiles and listings current.',
+    photo: jeetRoy,
+  },
+  {
+    name: 'Ranu Bera',
+    role: 'Junior Developer',
+    bio: 'Supports the development team on builds, fixes and the smaller features that keep a project moving.',
+    photo: ranuBera,
+  },
 ];
