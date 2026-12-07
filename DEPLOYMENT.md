@@ -3,7 +3,7 @@
 Last updated 2026-11-27. Live at https://itmaity.info (cPanel, user `illyeqcr`, host s6519, LiteSpeed). Docroot `/home/illyeqcr/itmaity.info/`.
 
 ## Project
-Single-page static Astro 7 site (React islands, Tailwind 4, GSAP, Lenis). No backend, DB or .env. `npm run build` outputs `dist/` (~2.8 MB: `index.html`, `_astro/`, favicons, `_headers`). Contact form is `mailto:` only. Hero video streams from CloudFront. `astro.config.mjs` has `site: 'https://itmaity.info'` (changed 2026-12-03, goes live on next deploy).
+Multipage static Astro 7 site (React islands, Tailwind 4, GSAP, Lenis). No backend, DB or .env. `npm run build` outputs 63 HTML pages plus 48 markdown endpoints in `dist/` (`_astro/`, favicons, `robots.txt`, `sitemap.xml`, `llms.txt`, `_headers`). Contact form is `mailto:` only. Hero video streams from CloudFront. `astro.config.mjs` has `site: 'https://itmaity.info'`.
 
 ## Current server state (deployed 2026-11-21)
 - `index.html`, `_astro/`, `favicon.ico`, `favicon.svg`, `_headers` (inert on Apache/LiteSpeed).
@@ -39,4 +39,18 @@ Rules: never overwrite `.htaccess` (only append, back it up first); File Manager
 
 ## Update 2026-12-03: redeployed to itmaity.info (verified on server: canonical https://itmaity.info/, GA4 tag G-0KZ9FVNP9N in src/layouts/Layout.astro). Includes Network section (src/components/Network.astro, links itmaity.com and itmaity.in) and favicon-m.png. Server index.html.bak is the pre-deploy page. itmaity.in is a separate site in ~/itmaity.in (favicon edited in place, index.html.bak kept). GA Realtime confirmed in Chrome 2026-12-03 (Brave blocks it).
 
-Search Console: Domain property itmaity.info verified via DNS TXT (cPanel Zone Editor) on 2026-12-03; keep that record. Also server file google4d248ce24b24b1a5.html (copy in public/); keep it. No sitemap/robots.txt yet.
+Search Console: Domain property itmaity.info verified via DNS TXT (cPanel Zone Editor) on 2026-12-03; keep that record. Also server file google4d248ce24b24b1a5.html (copy in public/); keep it. `sitemap.xml`, `robots.txt` and `llms.txt` are now in `public/` and in `dist/`.
+
+## Update 2026-12-07: Round Two build
+
+- 63 HTML pages, 48 markdown endpoints, 62 sitemap URLs, AI crawler groups in `robots.txt`, `llms.txt`, 20 answer blocks and `rel="alternate"` markdown links.
+- Deploy method is unchanged. The zip now also contains `.md` files at the root and inside `services/`, `products/`, `case-studies/` and `blog/`.
+- After extraction, verify:
+  ```powershell
+  curl.exe -sI https://itmaity.info | Select-Object -First 8
+  curl.exe -sI https://itmaity.info/services/web-development.md | Select-Object -First 6
+  curl.exe -s https://itmaity.info/llms.txt | Select-Object -First 5
+  ```
+  The `.md` URL should return `content-type: text/markdown`.
+- Do not run a full 62-URL sweep. The host WAF rate limit will trip.
+- The WAF and Search Console steps are in `HOST_FIXES.md`.

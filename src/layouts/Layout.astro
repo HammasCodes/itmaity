@@ -13,6 +13,7 @@ interface Props {
   includeSchema?: boolean;
   preloadHero?: boolean;
   lang?: LocaleCode;
+  markdownUrl?: string;
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   includeSchema = true,
   preloadHero = false,
   lang,
+  markdownUrl,
 } = Astro.props;
 
 const currentLocale = lang ?? getCurrentLocale(Astro.url.pathname);
@@ -107,6 +109,8 @@ const alternateOgLocales = alternates
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="describedby" href="/llms.txt" type="text/plain" />
+    {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
     {hreflangLinks.map((alternate) => (
       <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
     ))}

@@ -24,6 +24,7 @@ export type Product = {
   h1: string;
   summary: string;
   intro: string;
+  answer?: string;
   features: string[];
   forWho: string[];
   proof: ProductProof[];
@@ -60,6 +61,8 @@ export const products: Product[] = [
       'GST invoices, barcode POS, stock, dues and WhatsApp receipts in one cloud app.',
     intro:
       'ITMAITY Billing Software is a cloud billing and POS application for shops, traders and small businesses. It creates GST invoices with HSN and SAC codes, bills by barcode, tracks stock and dues, and sends receipts on WhatsApp. The Raiganj team can set it up, import your item list and train the counter staff.',
+    answer:
+      'ITMAITY Billing Software is a cloud billing and POS application for shops, traders and small businesses. It creates GST invoices with HSN and SAC codes, a CGST and SGST split and your letterhead, bills by barcode, tracks stock and dues, and sends receipts on WhatsApp. The item catalogue, tax rates, users and counter hardware are set up before training. The local team imports your item list, trains the counter staff and supports the system after go-live. The product covers inventory, customer ledgers, part payments, reports and role-based access. It runs in a browser on a computer, tablet or phone. The full feature detail and a live demo are on itmaity.com. No prices are published here; the written quote follows the demo and the scope. The demo uses your own items, so you see the invoice, stock and profit report before you commit.',
     features: [
       'GST tax invoices with HSN and SAC codes, CGST and SGST split, and your letterhead',
       'Counter POS with barcode scanning or item search',
@@ -137,6 +140,8 @@ export const products: Product[] = [
       'Registration, billing, worklists, results, authorisation and reports in one lab workflow.',
     intro:
       'ITMAITY Pathology Lab Software runs the lab from patient registration and billing through sample worklists, result entry, pathologist authorisation and report delivery. It is used in live lab installations, not a demo mockup. The full product detail is on itmaity.com, and the local team handles setup, training and support.',
+    answer:
+      'ITMAITY Pathology Lab Software runs the lab from patient registration and billing through sample worklists, result entry, pathologist authorisation and report delivery. The patient record follows the sample from the front desk to the bench and the report room, so the lab does not track the same test in two registers. The product covers billing, dues, home collection, a doctor referral ledger, a test catalogue and quality control records. Reports can use your letterhead, signature and branding, and can be printed, downloaded or shared after authorisation. It is used in live lab installations, including TruCare Diagnostic and the ITMAITY Lab System. The full product detail is on itmaity.com. No patient data or test volumes are published here. Setup, training and support are handled by the Raiganj team. The demo uses your test catalogue and report format.',
     features: [
       'Patient registration with visit history and referring doctor',
       'Billing, estimates, dues and part payments',
@@ -219,6 +224,8 @@ export const products: Product[] = [
       'Appointments, queue, patient records, prescriptions, billing and follow-ups in one login.',
     intro:
       'ITMAITY Clinic Management Software covers appointments, the daily queue, patient records, prescriptions, billing and follow-ups in one login. It is built for clinics that still run part of the day on paper. The product detail is on itmaity.com, and the Raiganj team handles setup, training and support.',
+    answer:
+      'ITMAITY Clinic Management Software covers appointments, the daily queue, patient records, prescriptions, billing and follow-ups in one login. It is built for clinics that still run part of the day on paper. The product includes dental charting, visit history, GST billing with dues, role-based access and WhatsApp follow-up reminders. The clinic sets the users, modules and appointment rules during onboarding. The Raiganj team handles setup, training and support. The full feature detail and a demo are on itmaity.com. The healthcare projects in our portfolio include BCD Medicare, Dr. Rajdeep Baby Care, Dr. Abhishek Bhaumik and The Health Care; they show the clinic and diagnostic work we build for, and are not presented as clinic software installations. No patient data is published. The demo uses your appointment and billing flow, so you can see the queue before you commit.',
     features: [
       'Appointments and the daily queue',
       'Patient records with visit history',
@@ -294,6 +301,8 @@ export const products: Product[] = [
       'Bed board, admission and discharge, hour-wise bed charges, one running bill and pharmacy stock.',
     intro:
       'ITMAITY Hospital Management Software covers the bed board, admission and discharge, hour-wise bed charges, one running bill per patient, and pharmacy stock with batch and expiry. It is a product for hospitals and nursing homes with inpatient wards. The full detail and a demo are available on itmaity.com.',
+    answer:
+      'ITMAITY Hospital Management Software covers the bed board, admission and discharge, hour-wise bed charges, one running bill per patient, and pharmacy stock with batch and expiry. It is a product for hospitals and nursing homes with inpatient wards. The bed board shows occupancy, and the bill builds from the time spent in the bed rather than a flat day charge. Pharmacy stock tracks batch and expiry, and billing, payments and dues sit on the same patient record. Role-based access separates the ward, billing and pharmacy. The full detail and a demo are on itmaity.com. We do not publish a hospital installation we cannot show. The Health Care is a diagnostic centre and polyclinic website in our portfolio, not a hospital management installation. Deployment depends on the hospital network and data rules, and is confirmed in the written scope.',
     features: [
       'Live bed board with occupancy',
       'Admission and discharge workflow',
@@ -369,6 +378,8 @@ export const products: Product[] = [
       'An AI receptionist that answers patient calls and WhatsApp chats, books the slot and hands over to a person.',
     intro:
       'ITMAITY AI Booking Agent answers patient calls and WhatsApp chats, offers the slots that are actually free, books or reschedules the appointment, and hands over to a person when asked. It is built for clinics that lose bookings when the front desk is busy. The product detail and a demo are on itmaity.com.',
+    answer:
+      'ITMAITY AI Booking Agent answers patient calls and WhatsApp chats, offers the slots that are actually free, books or reschedules the appointment, and hands over to a person when asked. It is built for clinics that lose bookings when the front desk is busy. The agent works with the clinic appointment rules, so it does not offer a slot the clinic cannot keep. It keeps a record of the conversation and the booking. When a request is outside its rules, it hands over instead of guessing. The handover path is part of the setup, not an afterthought. The product detail and a demo are on itmaity.com. We start with your real appointment rules and sample calls or chats, and the demo shows how the agent handles them before you commit. WhatsApp account and message rules are confirmed during setup.',
     features: [
       'Answers patient calls and WhatsApp chats',
       'Offers the slots that are actually free',

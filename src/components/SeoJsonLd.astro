@@ -1,5 +1,5 @@
 ---
-import { brand, capabilities, fieldServices } from '../data/content.ts';
+import { brand, capabilities, fieldServices, team } from '../data/content.ts';
 
 const site = new URL('/', Astro.site ?? 'https://itmaity.info');
 const organizationId = new URL('/#organization', site).toString();
@@ -49,9 +49,23 @@ const schema = {
         { '@type': 'Country', name: 'India' },
       ],
       sameAs: brand.social.map((item) => item.href),
+      employee: team.map((member) => ({
+        '@type': 'Person',
+        name: member.name,
+        jobTitle: member.role,
+        ...(member.email ? { email: member.email } : {}),
+        worksFor: { '@id': organizationId },
+      })),
       knowsAbout: [
         ...capabilities.map((item) => item.title),
         ...fieldServices.map((item) => item.title),
+        'CCTV installation in Raiganj',
+        'LAN and Wi-Fi installation in North Bengal',
+        'Computer hardware supply in Raiganj',
+        'On-site IT support in Raiganj',
+        'Billing software in Raiganj',
+        'Pathology lab software in North Bengal',
+        'Clinic management software in Raiganj',
       ],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',

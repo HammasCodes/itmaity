@@ -290,6 +290,28 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 - `http://itmaity.info/` and `https://www.itmaity.info/` both 301 to `https://itmaity.info/`. A missing URL returns the custom 404 with `text/html`.
 - A 62-URL curl sweep triggered the host WAF after the first batch: `/contact/` and `dailyfreshnow` briefly returned 307, 406 or connection resets. The files themselves are correct. Do not run a full sitemap sweep against the live host. Check in a browser or in small batches.
 
+## 2026-12-07 - Token tools and SEO Round Two
+
+- Verified `ccusage 20.1.2`, `graphify 0.9.124`, `~/.claude/CLAUDE.md` and the plugin list. `claude-mem` is still disabled.
+- `claude-seo` was already installed and enabled as a Claude plugin.
+- Installed `geo-seo-claude` under `~/.claude/skills/geo` with 15 sub-skills, 5 agents and an isolated Python 3.12 venv. Its dependencies import successfully. Playwright browsers are not installed.
+- Added `SEO_ROUND_TWO.md`: 2026 Google AI search guidance, llms.txt v2.1, the GEO paper, Whitespark 2026 local factors, crawler policy, AEO answer-block standard, 12 priority pages, a 20-prompt AI visibility baseline and a 30/60/90 plan.
+- Key blocker: LiteSpeed reCAPTCHA returns a 307 to `recaptcha.cloud` for `Google-InspectionTool` and browser-like GETs on HTML pages. AI crawler access is unverified after the WAF rate limit. Fix the WAF allowlist before measuring GEO.
+
+### Round Two phase 1 implemented
+
+- Added `public/llms.txt` with the services, products, case studies, locations, guides and company links.
+- Added explicit AI crawler groups to `public/robots.txt`: Googlebot, OAI-SearchBot, PerplexityBot, Claude-SearchBot, Bingbot, Applebot, plus GPTBot, ClaudeBot, Google-Extended and CCBot.
+- Added 7 `Person` employees and 7 local `knowsAbout` terms to the Organization schema, and a `Person` ItemList to the AboutPage schema.
+- Added `rel="describedby"` to `/llms.txt` in `Layout.astro`.
+- Added 20 extractable answer blocks: 5 field pages, all 8 services, all 5 products, The Health Care case study and the CCTV cost guide. All are 135-149 words. The home page uses its hero copy rather than a separate block.
+- Verified with `astro check` (0 errors) and Lighthouse on the CCTV and billing pages (100 across all four categories).
+- Added 48 markdown endpoints: `/index.md`, 5 field pages, 8 services, 5 products, 23 case studies and 6 blog posts. Each detail page now carries `<link rel="alternate" type="text/markdown">`, and `llms.txt` links the detail pages to the `.md` versions. The sitemap stays at 62 HTML URLs.
+- Added `LOCAL_SEO.md`: NAP source of truth, Google Business Profile audit, services and products, photo/post/Q&A plan, review-request templates and a 12-directory citation list. Opening hours are deliberately blank until the owner confirms them.
+- Added `HOST_FIXES.md`: the WAF allowlist request, the Search Console sitemap reset, the URL Inspection order and small-batch curl checks.
+- Rebuilt `itmaity-deploy.zip` with the Round Two build: 8,622,724 bytes, SHA256 `B663078A04937679BB21AE7098D12E366C7D55119523BEEECB07C801D84A053B`, 376 entries, 48 `.md` files, no `.htaccess`.
+- Updated `DEPLOYMENT.md` for the multipage build and the new markdown routes.
+
 ## Next
 
 - Submit the live 62-URL sitemap to GSC and Bing; request indexing for the hubs, the three strongest case studies and the six guides.

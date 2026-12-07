@@ -23,6 +23,7 @@ export type SoftwareService = {
   h1: string;
   summary: string;
   intro: string;
+  answer?: string;
   includes: string[];
   process: ServiceProcessStep[];
   faqs: ServiceFaq[];
@@ -57,6 +58,8 @@ export const softwareServices: SoftwareService[] = [
       'Custom web applications and internal tools for billing, HR, CRM, lab and operations work.',
     intro:
       'ITMAITY builds custom software from Raiganj for businesses that have outgrown spreadsheets, disconnected registers or a tool that no longer fits the work. The project starts with the workflow and the data, then the screens. We put the scope in writing before development begins.',
+    answer:
+      'ITMAITY builds custom software from Raiganj for businesses that have outgrown spreadsheets, disconnected registers or a tool that no longer fits the work. The project starts with the workflow and the data, then the screens. We map the current registers, the exceptions and the report the team needs at closing time. You get a written scope that lists the modules, data, roles, integrations and what is out of scope. We build the core workflow first, test it with real invoices, records or jobs, then add reports and secondary screens. The team sees a working system early instead of a demo at the end. Handover includes training, documentation and support terms. Projects include billing, HR, CRM, lab and operations modules, with role-based access and API integrations. The national software practice and more detail are on itmaity.com.',
     includes: [
       'Workflow and data mapping before development',
       'Web applications, internal tools and admin panels',
@@ -141,6 +144,8 @@ export const softwareServices: SoftwareService[] = [
       'Business, clinic, catalogue and portfolio websites built for fast phones and clear enquiries.',
     intro:
       'A business website has to do three things: explain what you do, load quickly on a phone, and make it easy to call, message or enquire. We build sites from Raiganj for local businesses and for clients across India, with the content structure agreed before design starts.',
+    answer:
+      'A business website has to explain what you do, load quickly on a phone, and make it easy to call, message or enquire. ITMAITY builds websites from Raiganj for local businesses and clients across India. We agree the goal and the content first, then plan the page list and navigation. Each page gets one job and one main action. We design with the real content, build the pages, the enquiry path and the technical basics, and size the images rather than uploading full camera files. The site is tested on a phone and a slower connection. On launch we connect the domain, set up SSL, check the forms and links, and hand over the access details. On-page basics include unique titles, descriptions, headings and internal links. The national website practice and more detail are on itmaity.com.',
     includes: [
       'Business, clinic, catalogue and portfolio websites',
       'Responsive layouts that work on a phone first',
@@ -225,6 +230,8 @@ export const softwareServices: SoftwareService[] = [
       'Android and cross-platform apps for booking, ordering, field work and customer-facing flows.',
     intro:
       'We build Android and cross-platform apps for businesses that need a booking, ordering, field or customer flow on a phone. The app is planned with the backend, the notifications and the support model, because an app without those pieces is only a screen.',
+    answer:
+      'We build Android and cross-platform apps for businesses that need a booking, ordering, field or customer flow on a phone. The app is planned with the backend, the notifications and the support model, because an app without those pieces is only a screen. The first question is what the user does on the phone, in one sentence. If the task does not need a phone, we say so before the project starts. We choose a single Android app, a cross-platform build or a mobile web flow based on the users, not the framework fashion. The app and the backend are built together: accounts, data, notifications and the admin view. We test on real phones, including a slower device and a weak connection. Release support covers the store listing, privacy information and the build, and the client owns the developer account. Updates and maintenance run under an agreed scope.',
     includes: [
       'Android and cross-platform app development',
       'Customer-facing and internal field apps',
@@ -309,6 +316,8 @@ export const softwareServices: SoftwareService[] = [
       'Billing, inventory, HR, task, lead and customer modules that share one record instead of five registers.',
     intro:
       'An ERP or CRM should match the way the team already works, then remove the double entry. We build billing, inventory, HR, task, lead and customer modules that share one record, so the report at the end of the day is produced by the system rather than assembled by hand.',
+    answer:
+      'An ERP or CRM should match the way the team already works, then remove the double entry. We build billing, inventory, HR, task, lead and customer modules that share one record, so the report at the end of the day is produced by the system rather than assembled by hand. The work starts by mapping the departments, the records they keep and the handoffs between them, because the gaps usually sit between two departments. We define the shared record and who can change it before building the first module. The first module is the one that carries the most daily work, usually billing or tasks. Once it is in use, we connect the next module in the order the business needs, not a fixed checklist. Each role gets a short training session. Data import, export and handover are agreed in writing.',
     includes: [
       'Billing, inventory and accounting workflows',
       'HR, attendance, leave and task modules',
@@ -393,6 +402,8 @@ export const softwareServices: SoftwareService[] = [
       'Appointment, enquiry, report and document workflows that use AI where it helps and rules where it does not.',
     intro:
       'AI is useful when it removes a repeated task, not when it is added to a slide. We build appointment, enquiry, reporting and document workflows that use AI where it helps and a normal rule where it does not. Every workflow has a human handover and a fallback path.',
+    answer:
+      'AI is useful when it removes a repeated task, not when it is added to a slide. We build appointment, enquiry, reporting and document workflows that use AI where it helps and a normal rule where it does not. Every workflow has a human handover and a fallback path. The first workflow should be a task the team repeats every day and can describe clearly. We decide what the system does when it is unsure, when the data is missing and when the customer asks for a person. The first version handles a narrow case end to end. We test it with real messages, bookings or documents, including the awkward cases. We agree what to measure, such as time saved or handovers avoided, and only then add the next case. The workflow is limited to the sources and actions it is allowed to use.',
     includes: [
       'AI appointment booking and reception workflows',
       'WhatsApp and web enquiry automation',
@@ -480,6 +491,8 @@ export const softwareServices: SoftwareService[] = [
       'Linux servers, deployments, SSL, backups and monitoring for sites and applications that have to stay up.',
     intro:
       'A site or application is only as good as the place it runs. We set up Linux servers, deployments, backups, SSL and monitoring, then document how to restore the system when something goes wrong. The restore plan is tested, not assumed.',
+    answer:
+      'A site or application is only as good as the place it runs. We set up Linux servers, deployments, backups, SSL and monitoring, then document how to restore the system when something goes wrong. The restore plan is tested, not assumed. The review starts with the existing hosting, domain, certificate, deployment method and backups. The plan covers the server, runtime, database, storage and access, and states what will not change in the first move. We move or build with a rollback path. We test a restore, a certificate renewal and a deployment rollback, because the failure paths matter when the site is down. The handover includes server details, deployment steps, the backup schedule and monitoring alerts. The team knows who to call. Hosting management is available where the scope includes it. Access details and the escalation route are part of the handover.',
     includes: [
       'Linux server and VPS setup',
       'Deployment pipelines and release checks',
@@ -564,6 +577,8 @@ export const softwareServices: SoftwareService[] = [
       'Practical hardening for websites, logins, access and backups, with a clear list of what was fixed and what remains.',
     intro:
       'Most small-business security work is basic and overdue: patches, access control, backups, SSL and a login that is not shared. We review the site or office system, fix what is exposed and explain what remains. The output is a list, not a scare report.',
+    answer:
+      'Most small-business security work is basic and overdue: patches, access control, backups, SSL and a login that is not shared. We review the site or office system, fix what is exposed and explain what remains. The output is a list, not a scare report. We agree which site, server or office system is in scope. We check the login, forms, exposed files, certificate and software versions, because the public surface is what an attacker sees first. The first fixes are the ones that are exposed and practical: updates, access, backups and a certificate. We do not start with a tool purchase. Each fix is checked after it is applied. The handover lists what was fixed, what was not, and what the owner should do next, written so a non-specialist can act on it. The scope states what was checked and what was not.',
     includes: [
       'Website and application hardening',
       'SSL, headers and login review',
@@ -648,6 +663,8 @@ export const softwareServices: SoftwareService[] = [
       'Server, switch and Wi-Fi setup with the checks and automation that report a problem before users do.',
     intro:
       'Networks fail quietly: a switch port fills, a backup job stops, a server runs out of disk. We set up the network and servers, then add the checks and automation that tell you before users do. The work is documented so the next change does not start from guesswork.',
+    answer:
+      'Networks fail quietly: a switch port fills, a backup job stops, a server runs out of disk. We set up the network and servers, then add the checks and automation that tell you before users do. The work is documented so the next change does not start from guesswork. We survey the building, cable routes, power, rack and devices before designing the data points, switching, internet handoff, Wi-Fi coverage and server or NAS location. We install, terminate, label and test each run, and test Wi-Fi at the points that matter, not only next to the access point. We set up backup, update and monitoring routines, and test the alert route so it reaches a person who can act. The handover includes port labels, device details, the backup schedule and the support route. A future change starts from the document.',
     includes: [
       'Server and network setup',
       'Switch, router and Wi-Fi configuration',

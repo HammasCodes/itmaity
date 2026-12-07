@@ -19,6 +19,19 @@ const schema = {
       name: 'About ITMAITY',
       isPartOf: { '@id': websiteId },
       about: { '@id': organizationId },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: team.map((member, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'Person',
+            name: member.name,
+            jobTitle: member.role,
+            ...(member.email ? { email: member.email } : {}),
+          },
+        })),
+      },
       inLanguage: 'en-IN',
     },
     {

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHeader from './PageHeader.astro';
 import PageFooter from './PageFooter.astro';
+import AnswerBlock from './AnswerBlock.astro';
 import { brand } from '../data/content.ts';
 import type { FieldPage } from '../data/fieldPages.ts';
 
@@ -55,7 +56,7 @@ const schema = {
 };
 ---
 
-<Layout title={page.title} description={page.description}>
+<Layout title={page.title} description={page.description} markdownUrl={`/${page.slug}.md`}>
   <PageHeader />
 
   <main class="bg-bg">
@@ -114,6 +115,7 @@ const schema = {
     </section>
 
     <div class="mx-auto max-w-[1280px] px-6 md:px-10">
+      <AnswerBlock text={page.answer} />
       {page.sections.map((section) => (
         <section class="border-t border-line py-12 md:py-16">
           <div class="grid gap-8 lg:grid-cols-[minmax(0,0.45fr)_minmax(0,0.55fr)] lg:gap-20">

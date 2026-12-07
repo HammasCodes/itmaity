@@ -21,6 +21,7 @@ export type FieldPage = {
   eyebrow: string;
   h1: string;
   intro: string;
+  answer: string;
   serviceType: string;
   sections: FieldPageSection[];
   faqs: FieldPageFaq[];
@@ -37,6 +38,8 @@ export const fieldPages: FieldPage[] = [
     h1: 'CCTV installation in Raiganj.',
     intro:
       'ITMAITY plans, installs and maintains CCTV systems for shops, offices, homes and institutions in Raiganj and across North Bengal. We start with the site, agree the camera positions and recording, then install and hand over a system you can actually use.',
+    answer:
+      'ITMAITY installs CCTV systems in Raiganj and across North Bengal for shops, offices, homes and institutions. The work starts with a site survey: we check the entry and exit points, the counter, the stock or cash area, the lighting, the cable routes and the recorder location. You get a written scope that lists the camera positions, camera type, recorder and storage, cabling and handover. We install dome, bullet and IP cameras, configure recording and mobile viewing, label the channels and test every camera before handover. Maintenance covers cleaning, recording and storage checks, cabling and support. The cost depends on the camera count, camera type, recorder and storage, cable length, site conditions and whether maintenance is included. There is no fixed package without a survey. If you are comparing quotes, ask for the same line items from each installer.',
     serviceType: 'CCTV installation and maintenance',
     sections: [
       {
@@ -122,6 +125,8 @@ export const fieldPages: FieldPage[] = [
     h1: 'LAN, Wi-Fi and structured cabling in Raiganj.',
     intro:
       'ITMAITY designs and installs office networks in Raiganj and across North Bengal. That includes the cabling, switches, routers, Wi-Fi and the testing that tells you the network will hold up on a normal working day.',
+    answer:
+      'ITMAITY designs and installs office networks in Raiganj and across North Bengal. The work covers structured cabling, switches, routers, internet handoff, Wi-Fi access points, testing and a labelled handover. We start with a site survey: the number of desks and devices, the building, the cable routes, the power, the rack location and the areas that need Wi-Fi. You get a written scope before installation. We install and label each data point, configure the switch and router, place access points for coverage rather than convenience, and test the runs and Wi-Fi at the desks. The handover includes port labels, device details and a support route. Cost depends on the number of points, cable length, building conditions, switch and access point count, and testing. A small office can be a short job; a multi-floor or multi-site rollout needs a scheduled plan. We also handle multi-location field deployments across India.',
     serviceType: 'LAN, Wi-Fi and structured cabling',
     sections: [
       {
@@ -202,6 +207,8 @@ export const fieldPages: FieldPage[] = [
     h1: 'Computer hardware and laptops in Raiganj.',
     intro:
       'ITMAITY supplies, configures and supports computer hardware from Raiganj. That includes desktops, laptops, tablets, printers, scanners, routers, switches and the accessories that keep an office running.',
+    answer:
+      'ITMAITY supplies, configures and supports computer hardware from Raiganj. That includes business desktops, laptops, tablets, monitors, printers, scanners, routers, switches and networking accessories. We help you choose the configuration for the work the machine has to do, not just the lowest price on a list. A billing counter, a design desk and a field laptop have different requirements. Where setup is included, we configure the operating system, user accounts, drivers, printer and network connection before handover. For office orders, we can label machines, record serial numbers and keep a simple asset list for support. Manufacturer warranty stays with the product; our support covers configuration, setup and the way the hardware works with your network and software. We do not publish prices because configurations and availability change. Send the specification or the work the machine has to do, and we will confirm availability and a written quote.',
     serviceType: 'Computer hardware supply and support',
     sections: [
       {
@@ -281,6 +288,8 @@ export const fieldPages: FieldPage[] = [
     h1: 'On-site IT support and AMC in Raiganj.',
     intro:
       'ITMAITY provides on-site support and annual maintenance for the CCTV, network and computer systems we install. The aim is simple: a known contact, a recorded issue and a system that keeps working after the installation invoice is paid.',
+    answer:
+      'ITMAITY provides on-site IT support and annual maintenance for the CCTV, network and computer systems we install in Raiganj and across North Bengal. The scope is agreed for the site. It can cover CCTV camera, recorder and storage checks, network, switch and Wi-Fi checks, computer, printer and peripheral checks, and help with the software that runs on those systems. A preventive visit checks the things that fail quietly: recording, storage, cabling, dust, loose connections and Wi-Fi coverage. After a visit you get a short report of what was checked and what needs attention. You contact us by phone or WhatsApp with the site and the issue; we decide whether it can be handled remotely or needs a visit. We do not promise a response time on this page unless the staffing is confirmed. Parts and major repairs are quoted separately. The support terms are written into the maintenance agreement.',
     serviceType: 'On-site IT support and annual maintenance',
     sections: [
       {
@@ -359,6 +368,8 @@ export const fieldPages: FieldPage[] = [
     h1: 'Field deployments across India.',
     intro:
       'ITMAITY installs CCTV, networks and office systems beyond a single shop. This page records the field work we can describe publicly: the site type, the scope and the locations. We add photographs and client-approved details as projects are handed over.',
+    answer:
+      'ITMAITY handles CCTV, networking and office system deployments beyond a single shop. This page records the field work we can describe publicly: the site type, the scope and the locations. Our published field list includes sites in West Bengal, Bihar, Jharkhand, Uttarakhand, Punjab, Uttar Pradesh and Madhya Pradesh, including the Swiggy Instamart office setup. Each site starts with a survey and ends with a tested handover. The scope can cover office networks, CCTV, cabling, equipment, configuration and testing. For a multi-location rollout, we plan each site, install and test it, and hand over the labels and details the local team needs. We do not publish a client name, photo or result without permission. If you have one office or several locations, send the address, the number of sites and what needs to be installed, and we will confirm what can be handled and provide a written scope.',
     serviceType: 'CCTV, networking and office field deployments',
     sections: [
       {

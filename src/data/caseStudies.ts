@@ -14,6 +14,7 @@ export type CaseStudy = {
   status: string;
   summary: string;
   intro: string[];
+  answer?: string;
   built: string[];
   notes: string[];
   storeUrl?: string;
@@ -138,6 +139,8 @@ export const caseStudies: CaseStudy[] = [
       'The Health Care is a polyclinic and diagnostic centre in Kaliyaganj and Raiganj. The live site brings the laboratory, the polyclinic and the patient journey into one place.',
       'A patient can read about the centre, browse tests and health packages, ask for home collection, find doctor and report information, and use the contact paths on the page. The site also carries a health blog and patient feedback.',
     ],
+    answer:
+      'The Health Care is a polyclinic and diagnostic centre in Kaliyaganj and Raiganj. The live site brings the laboratory, the polyclinic and the patient journey into one place. A patient can read about the centre, browse tests and health packages, ask for home collection, find doctor and report information, and use the contact paths on the page. The site also carries a health blog and patient feedback. The project is a public-facing diagnostic centre website, not a booking system we can describe beyond what the live pages show. The site states that it is open 24 hours and lists a helpline; those are the centre facts, not claims created by ITMAITY. A Google review summary appears on the site, and this case study does not repeat the rating as an ITMAITY result. The public pages are the source.',
     built: [
       'Diagnostic centre homepage with the Kaliyaganj and Raiganj presence',
       'Test and health-package browsing',

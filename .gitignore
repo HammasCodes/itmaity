@@ -27,3 +27,9 @@ pnpm-debug.log*
 
 # deploy artifact
 itmaity-deploy.zip
+
+# local-only working folders
+.commandcode/
+NINA_OLIVERS/
+graphify-out/
+subwork/

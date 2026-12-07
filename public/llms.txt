@@ -1,0 +1,58 @@
+# ITMAITY
+
+> ITMAITY installs and supports CCTV, LAN, Wi-Fi, computer hardware and on-site IT support from Raiganj, West Bengal, with field deployments across India. The same team builds websites, software and the ITMAITY software products through itmaity.com.
+
+Base URL: https://itmaity.info/
+
+Local focus: Raiganj, Uttar Dinajpur and North Bengal. National software and commercial work is on https://itmaity.com/.
+
+## Services
+
+- [Services hub](https://itmaity.info/services/): software, web, app, ERP, AI, cloud, security and network services.
+- [CCTV installation in Raiganj](https://itmaity.info/cctv-installation-raiganj.md): camera planning, recording, mobile viewing and maintenance.
+- [LAN, Wi-Fi and structured cabling in Raiganj](https://itmaity.info/network-installation-raiganj.md): office networks, switches, routers, access points and testing.
+- [Computer hardware in Raiganj](https://itmaity.info/computer-hardware-raiganj.md): desktops, laptops, printers, scanners and networking hardware.
+- [On-site IT support and AMC in Raiganj](https://itmaity.info/it-support-amc-raiganj.md): preventive maintenance and support for installed systems.
+- [Software development in Raiganj](https://itmaity.info/services/software-development.md): custom business applications.
+- [Website development in Raiganj](https://itmaity.info/services/web-development.md): business, clinic and catalogue websites.
+
+## Products
+
+- [Products hub](https://itmaity.info/products/): five software products with local setup and support.
+- [Billing software](https://itmaity.info/products/billing-software.md): GST invoices, POS, stock, dues and WhatsApp receipts.
+- [Pathology lab software](https://itmaity.info/products/pathology-lab-software.md): registration, worklists, results, reports and home collection.
+- [Clinic management software](https://itmaity.info/products/clinic-management-software.md): appointments, records, prescriptions and billing.
+- [Hospital management software](https://itmaity.info/products/hospital-management-software.md): bed board, admission, bed billing and pharmacy stock.
+- [AI appointment booking](https://itmaity.info/products/ai-appointment-booking-software.md): AI reception for calls and WhatsApp.
+
+## Case studies
+
+- [Case-study hub](https://itmaity.info/case-studies/): 23 live client projects across healthcare, business systems, retail and services.
+- [The Health Care](https://itmaity.info/case-studies/the-health-care.md): diagnostic centre and polyclinic website.
+- [TruCare Diagnostic Lab](https://itmaity.info/case-studies/trucare-diagnostic.md): live pathology lab system.
+- [PhoneSathi](https://itmaity.info/case-studies/phonesathi.md): doorstep mobile repair site and app landing.
+- [Shriti Jewellers](https://itmaity.info/case-studies/shriti-jewellers.md): jewellery showroom site.
+
+## Locations
+
+- [Siliguri](https://itmaity.info/locations/siliguri/): CCTV, networking and IT services by arrangement.
+- [Malda](https://itmaity.info/locations/malda/): clinic software, websites and IT services.
+- [Balurghat](https://itmaity.info/locations/balurghat/): CCTV, networking and IT support by arrangement.
+
+## Guides
+
+- [Blog hub](https://itmaity.info/blog/): practical guides for local businesses.
+- [CCTV installation cost in Raiganj](https://itmaity.info/blog/cctv-installation-cost-raiganj.md): what decides the price.
+- [How many CCTV cameras a shop or office needs](https://itmaity.info/blog/how-many-cctv-cameras-shop-office.md): coverage-first planning.
+- [LAN and Wi-Fi for a small office in North Bengal](https://itmaity.info/blog/lan-cabling-wifi-small-office-north-bengal.md): cabling, switching and coverage.
+- [Computer shop or online order](https://itmaity.info/blog/computer-shop-or-online-order.md): what to check before buying.
+- [AMC for CCTV and office networks](https://itmaity.info/blog/amc-cctv-office-networks.md): what should be covered.
+- [Billing software for a Raiganj shop](https://itmaity.info/blog/billing-software-raiganj-shop.md): what to check before you buy.
+
+## Company
+
+- [About ITMAITY](https://itmaity.info/about/): the Raiganj team and how it works.
+- [Contact ITMAITY](https://itmaity.info/contact/): phone, WhatsApp, email and office address.
+- [Privacy](https://itmaity.info/privacy/): what the site collects and how to opt out.
+- [Sitemap](https://itmaity.info/sitemap.xml): all 62 English URLs.
+- [ITMAITY.com](https://itmaity.com/): national software and commercial work.

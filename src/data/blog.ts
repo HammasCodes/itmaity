@@ -26,6 +26,7 @@ export type BlogPost = {
   updated?: string;
   readingTime: string;
   intro: string;
+  answer?: string;
   takeaways: string[];
   sections: BlogSection[];
   faqs: BlogFaq[];
@@ -58,6 +59,8 @@ export const blogPosts: BlogPost[] = [
     readingTime: '6 min read',
     intro:
       'The price of a CCTV installation in Raiganj is decided by the number and type of cameras, the recorder and storage, the cable route, the site conditions and whether maintenance is included. There is no honest fixed package without a site survey.',
+    answer:
+      'The price of a CCTV installation in Raiganj is decided by the number and type of cameras, the recorder and storage, the cable route, the site conditions and whether maintenance is included. There is no honest fixed package without a site survey. The camera count comes from the coverage points: entry, counter, stock or cash area and any blind corridor. Dome and bullet cameras cover the general view; IP cameras give more detail and fit a network setup. The recorder needs enough channels for now and later, and storage is sized from the number of cameras, resolution and retention days. Cable length, drilling, mounting height and power also change the work. Configuration, mobile viewing, channel labels and handover are part of the price, not extras. Maintenance is a separate decision. Compare quotes on the same line items.',
     takeaways: [
       'The camera count and type set the largest part of the cost.',
       'The recorder, storage and cable length matter as much as the cameras.',
