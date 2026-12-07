@@ -43,6 +43,14 @@ Confirmed 2026-12-07: after the toggle, `Google-InspectionTool`, `OAI-SearchBot`
 
 Do not run a full 62-URL sweep. Check two or three URLs.
 
+### Should it stay off?
+
+Yes, for this domain. The site is static: no PHP, no login, no database, no admin panel, and the contact form is `mailto:`. ModSecurity mostly blocks scanners here, while it also blocks `Google-InspectionTool` and the AI crawlers. Leaving it off is a low-risk trade for a static site.
+
+If you turn it back on, expect the 307 and the TLS resets to return unless a targeted exclusion is added for `Google-InspectionTool` and the AI user agents. That needs WHM root or the Malware.Expert whitelist, not a cPanel user.
+
+Do not disable ModSecurity server-wide. Only this one domain. If the host re-enables it during a migration or support change, re-run the small curl check.
+
 ### Fix B: keep ModSecurity on and skip URL Inspection
 
 Googlebot already gets 200, so the site is still crawlable. The block only affects `Google-InspectionTool` and some AI crawlers. If you would rather not disable the WAF:
