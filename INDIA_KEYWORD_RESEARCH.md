@@ -195,21 +195,22 @@ Recurring competitors: Clutch, GoodFirms, DesignRush, The Manifest, Semrush Agen
 
 ## 6. New pages to build, in order
 
-1. `/mobile-app-development-india/`
-2. `/seo-services-india/`
-3. `/hire-dedicated-developers-india/`
-4. `/software-development-cost-india/`
-5. `/website-development-cost-india/`
-6. `/digital-marketing-cost-india/`
-7. `/erp-software-development-india/`
-8. `/crm-software-development-india/`
-9. `/ai-development-company-india/`
-10. `/offshore-software-development-india/`
-11. `/wordpress-development-company-india/`
-12. `/shopify-development-company-india/`
-13. `/laravel-development-company-india/`
-14. `/software-development-for-startups-india/`
-15. `/healthcare-software-development-india/`
+Status on 2026-12-07: the first five are built in the `.com` repo as `page_*.html` plus FAQ data. They need an empty WordPress page and the content-pages snippet pasted. See `..\ITMAITY-WORDPRESS\seo\WORK_2026-12-07_INDIA.md`.
+
+1. `/mobile-app-development-india/` — built
+2. `/seo-services-india/` — built
+3. `/hire-dedicated-developers-india/` — built
+4. `/software-development-cost-india/` — built
+5. `/digital-marketing-cost-india/` — built
+6. `/erp-software-development-india/` — built
+7. `/crm-software-development-india/` — built
+8. `/ai-development-company-india/`
+9. `/offshore-software-development-india/`
+10. `/wordpress-development-company-india/`
+11. `/shopify-development-company-india/`
+12. `/laravel-development-company-india/`
+13. `/software-development-for-startups-india/`
+14. `/healthcare-software-development-india/`
 
 Each page needs: one intent, a unique title and H1, a 134-167 word answer block, what is included, process, proof, cost factors, 5 FAQs, internal links and `Service` + `FAQPage` + `BreadcrumbList` schema.
 
