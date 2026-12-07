@@ -338,6 +338,14 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 - Fixed a sitewide layout shift: the footer logo had no reserved box and the JetBrains Mono font swapped in after first paint. The logo now reserves its aspect ratio and the mono font is preloaded in the head. `/services/mobile-apps-india/` went from 95 to 100 with CLS 0, and the home, web-development and billing pages still measure 100.
 - Domain split recorded in `INDIA_KEYWORD_RESEARCH.md` section 6a: `.info` keeps the Raiganj anchor, `.com` stays national.
 
+### Final India pages on .info (2026-12-07)
+
+- Added three more India services: `/services/ai-development-india/`, `/services/wordpress-development-india/`, `/services/shopify-development-india/`.
+- Added two more India guides: `/blog/digital-marketing-cost-india-guide/` and `/blog/website-development-cost-india-guide/`.
+- All twelve `.info` India pages are now built. Answer blocks are 144-164 words, titles under 60 characters, descriptions at or under 160.
+- Sitemap 78 URLs, markdown endpoints 64, RSS 13 items, build 79 pages, `llms-full.txt` 188,958 bytes, `astro check` 0 errors.
+- Lighthouse on the two new pages: 100 / 100 / 100 / 100.
+
 ## Next
 
 - Submit the live 62-URL sitemap to GSC and Bing; request indexing for the hubs, the three strongest case studies and the six guides.

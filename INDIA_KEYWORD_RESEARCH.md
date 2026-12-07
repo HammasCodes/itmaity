@@ -204,16 +204,17 @@ Live on `.info` after the next deploy:
 3. `/services/hire-developers-india/`
 4. `/services/erp-software-india/`
 5. `/services/crm-software-india/`
-6. `/blog/software-development-cost-india-guide/`
-7. `/blog/mobile-app-cost-india/`
-
-Still to build on `.info`:
-
-8. `/services/ai-development-india/`
-9. `/services/wordpress-development-india/`
-10. `/services/shopify-development-india/`
+6. `/services/ai-development-india/`
+7. `/services/wordpress-development-india/`
+8. `/services/shopify-development-india/`
+9. `/blog/software-development-cost-india-guide/`
+10. `/blog/mobile-app-cost-india/`
 11. `/blog/digital-marketing-cost-india-guide/`
 12. `/blog/website-development-cost-india-guide/`
+
+All twelve India pages on `.info` are built. Each keeps the Raiganj anchor in the title and intro.
+
+Next families on `.info` if they are wanted: AI development for a specific industry, healthcare software, and a national Laravel page. Do not add a page unless the service is real and the intent is distinct from the `.com` page.
 
 ## 6a. Domain overlap warning
 

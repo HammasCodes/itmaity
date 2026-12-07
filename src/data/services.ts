@@ -1287,6 +1287,267 @@ export const softwareServices: SoftwareService[] = [
     ],
     comLink: { label: 'CRM development on itmaity.com', href: 'https://itmaity.com/crm-software-development-india/' },
   },
+  {
+    slug: 'ai-development-india',
+    index: '15',
+    name: 'AI development in India',
+    title: 'AI Development Company in India, from Raiganj | ITMAITY',
+    description:
+      'AI development from our Raiganj team for businesses in India: AI agents, WhatsApp reception, document handling and workflow automation with human handover.',
+    eyebrow: 'AI development India',
+    h1: 'AI development in India, from Raiganj.',
+    summary:
+      'AI agents, automation and document workflows for businesses across India, built from Raiganj with a human handover on every flow.',
+    intro:
+      'ITMAITY builds AI systems from Raiganj, West Bengal, for businesses across India. AI is useful when it removes a repeated task, not when it is added to a slide. We build appointment, enquiry, reporting and document workflows that use AI where it helps and a normal rule where it does not. Every workflow has a human handover and a fallback path.',
+    answer:
+      'ITMAITY builds AI systems from Raiganj, West Bengal, for businesses across India. AI is useful when it removes a repeated task, not when it is added to a slide. We build appointment, enquiry, reporting and document workflows that use AI where it helps and a normal rule where it does not. Every workflow has a human handover and a fallback path. The first workflow should be a task the team repeats every day and can describe clearly. We decide what the system does when it is unsure, when the data is missing and when the customer asks for a person. The first version handles a narrow case end to end, tested with real messages, bookings or documents, including the awkward cases. We agree what to measure, such as time saved or handovers avoided, and only then add the next case. The workflow is limited to the sources and actions it is allowed to use, so it says so or hands over instead of guessing.',
+    includes: [
+      'AI reception and appointment booking on calls and WhatsApp',
+      'Enquiry replies limited to your approved sources',
+      'Document and report drafting from your templates',
+      'Data extraction and classification from forms and files',
+      'Human handover and approval steps',
+      'Monitoring, logging and fallback rules',
+      'Evaluation with your real messages and documents',
+    ],
+    process: [
+      {
+        title: 'Pick one repeated task',
+        body:
+          'The first workflow should be a task the team repeats every day and can describe clearly. A vague goal such as "use AI everywhere" has no test for success.',
+      },
+      {
+        title: 'Define the fallback',
+        body:
+          'We decide what the system does when it is unsure, when the data is missing and when the customer asks for a person. The fallback is part of the design.',
+      },
+      {
+        title: 'Build a small workflow',
+        body:
+          'The first version handles a narrow case end to end. A small workflow that works is more useful than a broad demo that needs a person behind it.',
+      },
+      {
+        title: 'Test with real cases',
+        body:
+          'We run real messages, bookings or documents through the workflow and review the failures. The test set includes the awkward cases, not only the clean ones.',
+      },
+      {
+        title: 'Measure and expand',
+        body:
+          'We agree what to measure, such as time saved or handovers avoided, and only then add the next case. Automation should earn its next step.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What can AI automate in a small business?',
+        answer:
+          'The common starting points are appointment booking, enquiry replies, document drafts and repetitive data entry. The task should be frequent, text-based and easy to check.',
+      },
+      {
+        question: 'Will the AI answer without a human?',
+        answer:
+          'It can handle routine cases, but it needs a handover. We define when it must stop and pass the conversation to a person, and we log what happened.',
+      },
+      {
+        question: 'How do you avoid wrong answers?',
+        answer:
+          'The workflow is limited to the sources and actions it is allowed to use. When the answer is not in those sources, it says so or hands over instead of guessing.',
+      },
+      {
+        question: 'What data do you need to build it?',
+        answer:
+          'We need the real messages, questions, price rules or document examples the team already uses. Without real examples, the workflow cannot be tested properly.',
+      },
+      {
+        question: 'Can you build AI for a business outside West Bengal?',
+        answer:
+          'Yes. We build for clients across India and work remotely through calls, WhatsApp and screen sharing. On-site work, if any, is agreed in the written scope.',
+      },
+    ],
+    caseStudies: ['itmaity-hr', 'itmaity-calling'],
+    products: ['ai-appointment-booking-software'],
+    posts: ['digital-marketing-cost-raiganj'],
+    fieldLinks: [
+      { label: 'AI and automation from Raiganj', href: '/services/ai-automation/' },
+      { label: 'AI appointment booking product', href: '/products/ai-appointment-booking-software/' },
+    ],
+    comLink: { label: 'AI development on itmaity.com', href: 'https://itmaity.com/ai-development-company-india/' },
+  },
+  {
+    slug: 'wordpress-development-india',
+    index: '16',
+    name: 'WordPress development in India',
+    title: 'WordPress Development Company in India, Raiganj | ITMAITY',
+    description:
+      'WordPress development from our Raiganj team for businesses in India: fast themes, plugins, WooCommerce stores, speed fixes and secure support.',
+    eyebrow: 'WordPress India',
+    h1: 'WordPress development in India, from Raiganj.',
+    summary:
+      'WordPress themes, plugins, WooCommerce stores and speed fixes for businesses across India, delivered from Raiganj.',
+    intro:
+      'ITMAITY builds and fixes WordPress sites from Raiganj, West Bengal, for businesses across India. WordPress is a good choice when the owner wants to update the site without a developer. It is a poor choice when it is left unmaintained. We build it so it stays fast and updated.',
+    answer:
+      'ITMAITY builds and fixes WordPress sites from Raiganj, West Bengal, for businesses across India. WordPress is a good choice when the owner wants to update pages and posts without a developer. It is a poor choice when it is left unmaintained, because plugins go stale and the site slows down. We build a clean theme or a child theme, keep the plugin count small, size the images, and set up caching and a backup. For shops we build WooCommerce with the products, payments, shipping and tax configured properly. For existing sites we do a speed and security pass: remove unused plugins, fix the database, correct the titles and add the missing pages. Handover includes the admin access, a short training session and the update routine. The price depends on the page count, the store features, the plugins and the work on the existing content.',
+    includes: [
+      'Custom themes and child themes',
+      'WooCommerce stores with payments and shipping',
+      'Plugin selection and a small plugin footprint',
+      'Speed work: images, caching, database cleanup',
+      'Migration from another platform',
+      'Security basics and backups',
+      'Admin handover and a short training session',
+    ],
+    process: [
+      {
+        title: 'Decide if WordPress is right',
+        body:
+          'WordPress fits a site the owner updates often. For a small static site or a heavy custom app, another route can be cheaper and faster. We say so before the build.',
+      },
+      {
+        title: 'Plan the page list',
+        body:
+          'The pages, the templates and the content come before the theme. A theme chosen first forces the content into its shape.',
+      },
+      {
+        title: 'Build with a small plugin set',
+        body:
+          'Every plugin is a maintenance cost and a risk. We add a plugin only when it does a job that cannot be done simply.',
+      },
+      {
+        title: 'Test speed and mobile',
+        body:
+          'We test the real pages on a phone and a slower connection, then fix images, caching and scripts until it loads quickly.',
+      },
+      {
+        title: 'Hand over and maintain',
+        body:
+          'You get the admin access, a short training session, the update routine and a backup. Maintenance can continue under an agreed scope.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Why choose WordPress for a business site?',
+        answer:
+          'Because the owner can update pages and posts without a developer, and the platform has a large plugin ecosystem. It works best when the plugin count stays small and the site is maintained.',
+      },
+      {
+        question: 'Do you build WooCommerce stores?',
+        answer:
+          'Yes. We set up products, variants, payments, shipping, tax and order emails, and test a real order before launch.',
+      },
+      {
+        question: 'Can you fix a slow WordPress site?',
+        answer:
+          'Usually. We check the plugins, the theme, the images, the database and the hosting, then fix the biggest causes first. Some sites need a rebuild rather than a patch, and we say so.',
+      },
+      {
+        question: 'Do you migrate a site to WordPress?',
+        answer:
+          'Yes, where the content can be exported cleanly. We keep the URLs or set up redirects so the search rankings are not lost.',
+      },
+      {
+        question: 'Do you maintain WordPress sites?',
+        answer:
+          'Yes, under a maintenance scope that covers core and plugin updates, backups, security checks and a small monthly content allowance.',
+      },
+    ],
+    caseStudies: ['the-health-care', 'gca-skill', 'shriti-jewellers'],
+    products: [],
+    posts: ['website-development-cost-india-guide'],
+    fieldLinks: [
+      { label: 'Website development', href: '/services/web-development/' },
+      { label: 'Website cost in Raiganj', href: '/blog/website-development-cost-raiganj/' },
+    ],
+    comLink: { label: 'WordPress development on itmaity.com', href: 'https://itmaity.com/wordpress-development-company-india/' },
+  },
+  {
+    slug: 'shopify-development-india',
+    index: '17',
+    name: 'Shopify development in India',
+    title: 'Shopify Development in India, from Raiganj | ITMAITY',
+    description:
+      'Shopify store setup from our Raiganj team for businesses in India: theme setup, products, payments, shipping, apps and a handover your team can run.',
+    eyebrow: 'Shopify India',
+    h1: 'Shopify store development in India, from Raiganj.',
+    summary:
+      'Shopify store setup and customisation for businesses across India, delivered from Raiganj with payments, shipping and a clean handover.',
+    intro:
+      'ITMAITY sets up and customises Shopify stores from Raiganj, West Bengal, for businesses across India. Shopify suits a business that wants to sell quickly without running its own server. The work is in the setup: the products, the payments, the shipping, the tax, the apps and the theme.',
+    answer:
+      'ITMAITY sets up and customises Shopify stores from Raiganj, West Bengal, for businesses in India. Shopify suits a business that wants to start selling without running its own server, and it keeps the payments, security and updates in one place. The work is in the setup: the theme, the products and variants, the collections, the payment gateway, the shipping rates, the GST, the order emails and the apps. We keep the app count small, because every app adds a monthly cost and a page-speed penalty. For a store that has outgrown Shopify or needs rules it cannot express, a custom store built as software is the better route, and we say so before the build. Handover covers the admin, the order flow and a short training session. The price depends on the theme work, the number of products, the payment and shipping rules and the apps.',
+    includes: [
+      'Shopify theme setup and customisation',
+      'Product, variant and collection setup',
+      'Payment gateway and COD setup',
+      'Shipping rates, zones and GST',
+      'Order emails and notifications',
+      'App selection kept to a minimum',
+      'Admin handover and training',
+    ],
+    process: [
+      {
+        title: 'Check Shopify is the right fit',
+        body:
+          'Shopify suits a standard retail catalogue. If the business needs unusual pricing, B2B rules or deep integration with its own software, a custom store is better. We say so first.',
+      },
+      {
+        title: 'Set up the catalogue',
+        body:
+          'Products, variants, collections and the images are prepared before the theme is finished, so the store launches with real content.',
+      },
+      {
+        title: 'Configure money and delivery',
+        body:
+          'Payments, COD, shipping rates, zones and GST are set up and tested with a real order before launch.',
+      },
+      {
+        title: 'Keep apps and speed under control',
+        body:
+          'Every app is a cost and a speed penalty. We add only what the store needs and check the theme speed after each one.',
+      },
+      {
+        title: 'Hand over and train',
+        body:
+          'You get the admin access, the order flow and a short training session so the team can run the store without us.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What does Shopify development include?',
+        answer:
+          'Theme setup, products and variants, collections, payment gateway, shipping rates, GST, order emails, the necessary apps and a handover. We test a real order before launch.',
+      },
+      {
+        question: 'Shopify or a custom store: which is better?',
+        answer:
+          'Shopify is faster to launch and keeps hosting, payments and security in one place. A custom store gives more control and lower long-term fees, but costs more to build. The right choice depends on the catalogue and the rules.',
+      },
+      {
+        question: 'Do you charge a monthly fee for Shopify?',
+        answer:
+          'No. The Shopify subscription and app fees are paid by you to Shopify and the app providers. We charge for the setup, customisation and support.',
+      },
+      {
+        question: 'Can you move an existing store to Shopify?',
+        answer:
+          'Yes, where the products and content can be exported cleanly. We keep the URLs or set up redirects so the search rankings are not lost.',
+      },
+      {
+        question: 'Can you improve the speed of a slow Shopify store?',
+        answer:
+          'Usually. The common causes are heavy themes, too many apps and oversized images. We remove what is not needed and optimise the rest.',
+      },
+    ],
+    caseStudies: ['phonesathi', 'shriti-jewellers', 'abol-tabol'],
+    products: [],
+    posts: ['website-development-cost-india-guide'],
+    fieldLinks: [
+      { label: 'Ecommerce websites', href: '/services/web-development/' },
+      { label: 'Website cost in Raiganj', href: '/blog/website-development-cost-raiganj/' },
+    ],
+    comLink: { label: 'Shopify development on itmaity.com', href: 'https://itmaity.com/shopify-development-company-india/' },
+  },
 ];
 
 export const serviceBySlug = Object.fromEntries(

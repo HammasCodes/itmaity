@@ -349,6 +349,207 @@ export const blogPosts: BlogPost[] = [
     },
   },
   {
+    slug: 'digital-marketing-cost-india-guide',
+    category: 'Digital marketing',
+    title: 'Digital Marketing Cost in India: What Decides It',
+    description:
+      'What decides digital marketing cost in India: channels, goal, content, ad budget and reporting, and how to compare two agency quotes honestly.',
+    h1: 'Digital marketing cost in India: what decides it.',
+    eyebrow: 'Digital marketing guide',
+    published: '2026-12-07',
+    readingTime: '6 min read',
+    intro:
+      'The cost of digital marketing in India depends on the channels, the goal, the starting point, the content, the ad budget and how much of the work you want managed. A monthly package that does not name the work is not a plan you can measure.',
+    answer:
+      'How much does digital marketing cost in India? The price depends on the channels, the goal, the starting point, the content, the ad budget and how much of the work you want managed. A Google Business Profile cleanup and a few local pages is a smaller scope than ongoing SEO, social media and paid campaigns running together. The plan should name the work: the profile updates, the pages, the posts, the ads, the tracking and the reporting. Ask what is included each month and what is charged separately. The ad budget is separate from the management fee, because the spend goes to Google or Meta while the fee covers the setup, targeting, creative and review. A package that promises a ranking or a lead count without naming the work is not measurable, and nobody can honestly guarantee either. Start with the channel that matches the goal, measure it for a defined period, and add the next channel only when the first one is working.',
+    takeaways: [
+      'The goal and the starting point set the scope.',
+      'The ad budget is separate from the management fee.',
+      'Content and creative are real work, not extras.',
+      'Compare two quotes on the monthly work, not the price.',
+    ],
+    sections: [
+      {
+        heading: 'The goal and the starting point',
+        paragraphs: [
+          'More calls, more enquiries, more direction requests and more online orders are different goals. The starting point matters too: a business with no profile, no site and no tracking needs a different first month from one that already has traffic and only needs conversion work.',
+          'A plan that starts with a channel list instead of a goal is hard to measure. Agree one goal, one measurement and one review date before the work starts.',
+        ],
+      },
+      {
+        heading: 'The channels and what each costs',
+        paragraphs: [
+          'Local SEO covers the Google Business Profile, categories, services, photos, posts, Q&A, reviews and citations. Technical and on-page SEO covers indexing, speed, titles, headings, internal links and service pages.',
+          'Content covers the guides and cost pages that answer questions before a buyer calls. Paid ads cover Google search, performance max or shopping, and Meta campaigns. Social covers planning, design, publishing and replies. Each is a distinct scope with its own monthly hours.',
+        ],
+        bullets: [
+          'Local SEO and Google Business Profile',
+          'Technical and on-page SEO',
+          'Content and guides',
+          'Google Ads and Meta Ads',
+          'Social media management',
+          'Email or WhatsApp follow-up flows',
+        ],
+      },
+      {
+        heading: 'The content and the creative',
+        paragraphs: [
+          'Someone has to write the pages, design the posts, edit the videos and check the facts. A package that promises a fixed number of posts without saying who writes them, how long they are and how many revisions are included is not comparable.',
+          'Ask how many pieces per month, who approves them and what happens if a post needs a rewrite.',
+        ],
+      },
+      {
+        heading: 'The ad budget',
+        paragraphs: [
+          'The ad budget is separate from the management fee. The spend goes to Google or Meta; the fee covers the setup, targeting, creative, tracking and review.',
+          'A campaign should start only when the offer, the landing page and the tracking are ready, otherwise the budget buys clicks that cannot be followed to an enquiry.',
+        ],
+      },
+      {
+        heading: 'Reporting and review',
+        paragraphs: [
+          'Good reporting is work. It means connecting Search Console, Analytics, call tracking and the ad accounts, then explaining what changed and what did not.',
+          'A monthly report should show the goal, the numbers, the work done and the next step. If a channel is not producing, say so and stop it instead of keeping it for appearance.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much does digital marketing cost in India?',
+        answer:
+          'It depends on the channels, the goal, the starting point, the content and the ad budget. We send a written scope that lists the monthly work and separates the ad spend from the management fee.',
+      },
+      {
+        question: 'Is the ad budget included in the fee?',
+        answer:
+          'No. The ad spend goes to Google or Meta. The management fee covers the setup, targeting, creative, tracking and review. Keeping them separate makes the numbers honest.',
+      },
+      {
+        question: 'Which channel should a small business start with?',
+        answer:
+          'Usually the Google Business Profile and the website pages first, because they are the foundation every other channel points to. Ads can come after the offer and the landing page are ready.',
+      },
+      {
+        question: 'How long before digital marketing shows results?',
+        answer:
+          'Paid ads can produce data within days. Local SEO and content usually take months. We agree review points so you see what changed instead of waiting for one moment.',
+      },
+      {
+        question: 'Do you guarantee a ranking or a lead count?',
+        answer:
+          'No. We report what changed and what did not, and we stop a channel that is not producing instead of keeping it for appearance.',
+      },
+    ],
+    related: {
+      links: [
+        { label: 'Digital marketing services', href: '/services/digital-marketing/', note: 'Local SEO, profile, content, social and ads.' },
+        { label: 'SEO services in India', href: '/services/seo-services-india/', note: 'Technical, on-page and local SEO from Raiganj.' },
+        { label: 'Digital marketing cost in Raiganj', href: '/blog/digital-marketing-cost-raiganj/', note: 'The same breakdown for a local business.' },
+      ],
+      posts: ['digital-marketing-cost-raiganj', 'seo-or-google-ads-small-business'],
+    },
+  },
+  {
+    slug: 'website-development-cost-india-guide',
+    category: 'Websites',
+    title: 'Website Development Cost in India: What Decides It',
+    description:
+      'What decides website development cost in India: page list, content, design, ecommerce, hosting, maintenance and the platform, with no fake fixed price.',
+    h1: 'Website development cost in India: what decides it.',
+    eyebrow: 'Website guide',
+    published: '2026-12-07',
+    readingTime: '7 min read',
+    intro:
+      'A website quote in India changes with the page list, the content, the design, the ecommerce features, the platform, the hosting and the support. A fixed package that does not list those items is not a quote you can compare.',
+    answer:
+      'How much does website development cost in India? The price is set by the page list, the content, the design, the ecommerce features, the platform, the hosting and the support. A small business site with a few pages costs far less than a catalogue with payments, filters and stock. The quote should list the pages, who writes the content, the images, the forms, the domain and hosting, the SSL, the testing and the handover. Ask what is charged separately: extra pages, copywriting, product uploads, maintenance and changes. The platform matters too: WordPress, Shopify and a custom build have different costs and different running fees. A fixed package without that list is not comparable, and the cheapest quote can become the most expensive if the content, the hosting or the support is excluded. Compare two quotes on the same page list and the same handover, and ask who owns the domain and the hosting account.',
+    takeaways: [
+      'The page list and the content set the base of the cost.',
+      'The platform changes both the build and the running cost.',
+      'Ecommerce features are a separate scope.',
+      'Who owns the domain and hosting matters.',
+    ],
+    sections: [
+      {
+        heading: 'The page list and the content',
+        paragraphs: [
+          'A website is priced by what has to be built. A five-page business site, a clinic site with services and doctors, a catalogue with fifty products and an ecommerce store are different projects even if they look similar in a screenshot.',
+          'The content is part of the work. Someone has to write the page copy, collect the images, check the facts and decide the call to action. If the quote leaves the content out, the project waits on the owner or the cost appears later.',
+        ],
+        bullets: [
+          'Number of pages and templates',
+          'Who writes and edits the copy',
+          'Photos, logo and brand files',
+          'Forms, WhatsApp and call paths',
+          'Language and location pages',
+        ],
+      },
+      {
+        heading: 'The platform: WordPress, Shopify or custom',
+        paragraphs: [
+          'WordPress suits a site the owner updates often, and it keeps hosting and content in your control. Shopify suits a standard retail catalogue and keeps payments, security and updates in one place, with a monthly subscription.',
+          'A custom build costs more up front and gives more control, with no platform subscription. The right choice depends on the catalogue, the rules and who will maintain the site.',
+        ],
+      },
+      {
+        heading: 'Ecommerce and catalogue features',
+        paragraphs: [
+          'A catalogue with products, categories and an enquiry button is not the same as a store with payments, shipping, tax, stock and order emails. The second needs more setup, testing and support.',
+          'Ask how products are added, who uploads them and what happens when a price or stock changes. A store the owner cannot update becomes a monthly cost.',
+        ],
+      },
+      {
+        heading: 'Hosting, domain and SSL',
+        paragraphs: [
+          'Hosting, the domain and the SSL certificate are part of the running cost. A cheap host can make a good site slow. The quote should say where the site will run, who owns the account and what happens at renewal.',
+          'Keep the domain and hosting in the owner name where possible. The website company should have access, not sole ownership.',
+        ],
+      },
+      {
+        heading: 'Maintenance and updates',
+        paragraphs: [
+          'A website needs updates, backups, security checks and small content changes. Maintenance can be a monthly plan or a call-out arrangement, and it should be separate from the build so it can be compared.',
+          'Ask what a content change costs, how backups are kept and who is called if the site goes down. A launch without a support route is only half the project.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much does a website cost in India?',
+        answer:
+          'It depends on the page list, the content, the design, the ecommerce features, the platform, the hosting and the support. We send a written quote after the scope is clear instead of a fixed package that hides those items.',
+      },
+      {
+        question: 'Is WordPress cheaper than a custom website?',
+        answer:
+          'Usually to build, and it has a monthly hosting and maintenance cost. A custom build costs more up front and gives more control. The cheaper option is the one that fits how the site will be maintained.',
+      },
+      {
+        question: 'What is included in a website quote?',
+        answer:
+          'A complete quote lists the pages, the content work, the design revisions, the forms, the hosting, the domain, the SSL, the testing and the handover. It also states what is charged separately.',
+      },
+      {
+        question: 'Do I need to pay monthly?',
+        answer:
+          'Hosting and maintenance can be monthly or annual. The build is usually a one-time scope. Ask which parts are recurring and what happens if you stop paying.',
+      },
+      {
+        question: 'Who should own the domain and hosting?',
+        answer:
+          'You should, wherever possible. The website company should have access to do the work, not sole ownership of the account. That keeps the site under your control.',
+      },
+    ],
+    related: {
+      links: [
+        { label: 'Website development', href: '/services/web-development/', note: 'Business, clinic, catalogue and ecommerce sites.' },
+        { label: 'WordPress development in India', href: '/services/wordpress-development-india/', note: 'Themes, plugins and WooCommerce stores.' },
+        { label: 'Website cost in Raiganj', href: '/blog/website-development-cost-raiganj/', note: 'The local version of this guide.' },
+      ],
+      posts: ['website-development-cost-raiganj', 'wordpress-development-india'],
+    },
+  },
+  {
     slug: 'software-development-cost-india-guide',
     category: 'Software',
     title: 'Software Development Cost in India: What Decides It',

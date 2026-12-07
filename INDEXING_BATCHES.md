@@ -103,8 +103,13 @@ Before starting the next batch, confirm the `recaptcha.cloud` 307 is gone. If UR
 - [ ] https://itmaity.info/services/hire-developers-india/
 - [ ] https://itmaity.info/services/erp-software-india/
 - [ ] https://itmaity.info/services/crm-software-india/
+- [ ] https://itmaity.info/services/ai-development-india/
+- [ ] https://itmaity.info/services/wordpress-development-india/
+- [ ] https://itmaity.info/services/shopify-development-india/
 - [ ] https://itmaity.info/blog/software-development-cost-india-guide/
 - [ ] https://itmaity.info/blog/mobile-app-cost-india/
+- [ ] https://itmaity.info/blog/digital-marketing-cost-india-guide/
+- [ ] https://itmaity.info/blog/website-development-cost-india-guide/
 
 ## After each batch
 

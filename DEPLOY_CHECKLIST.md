@@ -10,14 +10,14 @@ Local file:
 C:\Users\91639\OneDrive\Documents\ITMAITY\itmaity-deploy.zip
 ```
 
-- Size: 8,820,516 bytes
-- SHA256: `88FDB1D94D88ECF5A8217269E19563F5F7062EFBD64228D64A380677CF034D6F`
-- Entries: 400
-- HTML: 75 (74 pages plus `404.html`)
-- Markdown: 59
-- `llms-full.txt`: 167,884 bytes
-- `rss.xml`: 11 items
-- Sitemap: 73 URLs
+- Size: 8,890,740 bytes
+- SHA256: `1A173DB2F4867353E9B85F968D90BA59ECE7224F19DBFCCAFB23BF0DC9FC57F2`
+- Entries: 410
+- HTML: 80 (79 pages plus `404.html`)
+- Markdown: 64
+- `llms-full.txt`: 188,958 bytes
+- `rss.xml`: 13 items
+- Sitemap: 78 URLs
 - `.htaccess`: none in the zip
 
 Check the local file before uploading:
@@ -37,12 +37,13 @@ If OneDrive is still syncing, wait until the size matches. A partial zip extract
 - Adds the 24 answer blocks, employee schema and AboutPage person list.
 - Adds `FAQPage` schema to service, product, field, location and blog pages.
 - Adds the Google Favorites deeplink to the footer and About page.
-- Adds `/rss.xml` with the nine guides and links it in the head.
+- Adds `/rss.xml` with the thirteen guides and links it in the head.
 - Adds the West Bengal commercial pages: digital marketing, software development guide, website cost guide and digital marketing cost guide.
 - Adds five India service pages: mobile apps, SEO services, hire developers, ERP and CRM, each anchored to Raiganj and West Bengal in the title and intro.
-- Adds two India cost guides: software development cost and mobile app cost.
+- Adds three more India service pages: AI development, WordPress and Shopify.
+- Adds four India cost guides: software development, mobile apps, digital marketing and website development.
 - Preloads the JetBrains Mono font in the head, which removes the header font-swap layout shift on every page.
-- Raises `sitemap.xml` to 73 URLs.
+- Raises `sitemap.xml` to 78 URLs.
 
 ## 1. Upload
 

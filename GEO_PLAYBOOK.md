@@ -77,11 +77,11 @@ Optional upgrade: the standard JavaScript button from the official doc. If it is
 ## 3. Retrieval files and endpoints
 
 - `/llms.txt`: curated index with the services, products, case studies, guides and company pages.
-- `/llms-full.txt`: every service, product, case study and guide in one plain-text file, about 168 KB. This is the one URL to give an agent that needs the whole site.
-- `/rss.xml`: the eleven guides, newest first, linked in the head as `application/rss+xml`. This is a freshness and publication signal for Favorites and Discover. It is not a submission.
-- `/<page>.md`: 59 markdown endpoints, with `rel="alternate" type="text/markdown"` on the matching HTML page.
+- `/llms-full.txt`: every service, product, case study and guide in one plain-text file, about 189 KB. This is the one URL to give an agent that needs the whole site.
+- `/rss.xml`: the thirteen guides, newest first, linked in the head as `application/rss+xml`. This is a freshness and publication signal for Favorites and Discover. It is not a submission.
+- `/<page>.md`: 64 markdown endpoints, with `rel="alternate" type="text/markdown"` on the matching HTML page.
 - `robots.txt`: explicit groups for Googlebot, OAI-SearchBot, PerplexityBot, Claude-SearchBot, Bingbot and Applebot, plus GPTBot, ClaudeBot, Google-Extended and CCBot.
-- `sitemap.xml`: 73 HTML URLs.
+- `sitemap.xml`: 78 HTML URLs.
 
 Do not expect `llms.txt` to force inclusion. It is a convenience. The crawler must still be allowed and the content must still be good.
 
