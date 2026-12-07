@@ -3,9 +3,9 @@ import { team } from '@/data/content';
 
 export default function TeamPixels() {
   return (
-    <ul className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-5 lg:items-start lg:overflow-visible lg:px-0 lg:pb-0">
+    <ul className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-4 lg:items-start lg:overflow-visible lg:px-0 lg:pb-0">
       {team.map((member, i) => (
-        <li key={member.name} className={`w-[72vw] max-w-[260px] shrink-0 snap-start lg:w-auto lg:max-w-none ${i % 2 ? 'lg:mt-16' : ''}`}>
+        <li key={member.name} className="w-[72vw] max-w-[260px] shrink-0 snap-start lg:w-auto lg:max-w-none">
           <PixelTransition
             className="w-full! rounded-[22px]! border border-line"
             aspectRatio="128%"
