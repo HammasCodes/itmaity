@@ -2,7 +2,7 @@
 
 This is the runbook for the two server-side blockers. Both need the cPanel or Search Console login, so the commands are ready but not executed here.
 
-## 1. The 307 reCAPTCHA block
+## 1. The 307 captcha block (Malware.Expert ModSecurity)
 
 ### What happens
 
@@ -12,31 +12,21 @@ A request with the `Google-InspectionTool` user agent, or a browser-like GET, ge
 https://recaptcha.cloud/?template=cpg&server=...&ip=...&host=itmaity.info&url=/contact/
 ```
 
-A real Googlebot user agent gets 200. The redirect comes from the host WAF (Imunify360 captcha), not from the Astro build or `.htaccess`. It blocks Search Console "Request indexing" and URL Inspection.
+`recaptcha.cloud` redirects to `malware.expert/recaptcha/`, so this is the Malware.Expert ModSecurity ruleset, not LiteSpeed's built-in CAPTCHA. Googlebot is on the ruleset's good-bot list and gets 200. `Google-InspectionTool`, which Search Console URL Inspection uses, is not, so it is challenged.
 
-### What to ask the host
+This is a domain-level ModSecurity setting. It is not an Astro, `.htaccess` or DNS problem, and it does not need a host ticket.
 
-Open a ticket with the host, or use the Imunify360 panel if the cPanel plan exposes it. Ask for this, in these words:
+### Fix A: turn ModSecurity off for itmaity.info (cPanel, reversible)
 
-> Please allowlist the Google crawler and inspection traffic for itmaity.info so it is not sent to the Imunify360 captcha:
-> - `Googlebot`
-> - `Google-InspectionTool`
-> - `GoogleOther`
-> - `Google-Extended`
-> - `OAI-SearchBot`, `GPTBot`, `PerplexityBot`, `Claude-SearchBot`, `Bingbot`, `Applebot`
->
-> Use the published Google and Bing IP ranges, not only the user agent. Do not disable the captcha for general visitors.
+The site is static: no PHP, no login, no CMS, no database. The contact form is `mailto:`. ModSecurity adds almost nothing here, and the rule is currently challenging normal browser-like requests too.
 
-If the host asks for a narrower change, allowlist the Google IP ranges for `itmaity.info` only. Do not turn the WAF off site-wide.
+1. Log in to cPanel.
+2. Open `Security` > `ModSecurity`.
+3. Find `itmaity.info`.
+4. Toggle it `OFF`.
+5. Wait a few seconds.
 
-### If the cPanel has an Imunify360 whitelist
-
-The exact menu name varies by host. Look for `Imunify360`, `Firewall`, `Whitelist` or `Allowlist`.
-
-1. Add the Google crawler IP ranges for `itmaity.info`.
-2. Add the named user agents if the panel supports user-agent rules.
-3. Save and wait for the rule to apply.
-4. Do not add a general `*` rule.
+This is scoped to the one domain and can be toggled back on at any time.
 
 ### Verify
 
@@ -47,9 +37,27 @@ curl.exe -sI -A "Google-InspectionTool" "https://itmaity.info/contact/" | Select
 curl.exe -sI -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" "https://itmaity.info/contact/" | Select-Object -First 8
 ```
 
-Expected after the fix: `HTTP/2 200`, no `location: https://recaptcha.cloud/...`.
+Expected: `HTTP/2 200`, no `location: https://recaptcha.cloud/...`.
 
-Do not run a full 62-URL sweep. The host rate limit will trip and the result will be noise. Check two or three URLs.
+Do not run a full 62-URL sweep. Check two or three URLs.
+
+### Fix B: keep ModSecurity on and skip URL Inspection
+
+Googlebot already gets 200, so the site is still crawlable. The block only affects `Google-InspectionTool` and some AI crawlers. If you would rather not disable the WAF:
+
+1. Submit the sitemap once.
+2. Keep the internal links and the 62-URL sitemap as the discovery path.
+3. Check indexing with a `site:itmaity.info` search after 48 hours.
+4. Use Bing Webmaster Tools and IndexNow for faster non-Google discovery.
+5. Do not wait on URL Inspection for this release.
+
+### Fix C: targeted exclusion (needs WHM root)
+
+If ModSecurity must stay on and URL Inspection must work, the exact rule ID has to be excluded for `Google-InspectionTool`, or the user agent added to the Malware.Expert whitelist. That needs WHM or root, not a cPanel user. This is optional. Fix A or Fix B is enough.
+
+### If Fix A does not stop the 307
+
+Run the check again. If the redirect still comes from `recaptcha.cloud`, the host also has a server-level LiteSpeed CAPTCHA. In that case, ask the host only for this: add `Google-InspectionTool` to the LiteSpeed CAPTCHA bot whitelist for `itmaity.info`. Do not disable the server CAPTCHA globally.
 
 ## 2. Search Console sitemap row
 
@@ -66,7 +74,7 @@ Do not submit `sitemap-index.xml`. This site uses one manual `sitemap.xml` with 
 
 ## 3. URL Inspection order
 
-Do this only after the 307 is fixed.
+Do this only after Fix A or Fix C. If you chose Fix B, skip this section and use the sitemap plus `site:itmaity.info` instead.
 
 1. Inspect `https://itmaity.info/`.
 2. Confirm "URL is on Google" or request indexing.
@@ -90,7 +98,8 @@ Expected:
 
 ## 5. What not to do
 
-- Do not disable the WAF or captcha for all visitors.
+- Do not disable ModSecurity server-wide. Only toggle it for `itmaity.info`.
+- Do not add `SecRuleEngine Off` to `.htaccess` unless you test it and keep a backup. The cPanel toggle is safer.
 - Do not add a wildcard allowlist.
 - Do not run a 62-URL curl sweep.
 - Do not resubmit the sitemap repeatedly. Remove, submit once, then wait.
