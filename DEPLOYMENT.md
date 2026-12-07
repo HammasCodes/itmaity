@@ -3,7 +3,7 @@
 Last updated 2026-11-27. Live at https://itmaity.info (cPanel, user `illyeqcr`, host s6519, LiteSpeed). Docroot `/home/illyeqcr/itmaity.info/`.
 
 ## Project
-Multipage static Astro 7 site (React islands, Tailwind 4, GSAP, Lenis). No backend, DB or .env. `npm run build` outputs 63 HTML pages plus 48 markdown endpoints in `dist/` (`_astro/`, favicons, `robots.txt`, `sitemap.xml`, `llms.txt`, `_headers`). Contact form is `mailto:` only. Hero video streams from CloudFront. `astro.config.mjs` has `site: 'https://itmaity.info'`.
+Multipage static Astro 7 site (React islands, Tailwind 4, GSAP, Lenis). No backend, DB or .env. `npm run build` outputs 67 HTML pages plus 52 markdown endpoints in `dist/` (`_astro/`, favicons, `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `rss.xml`, `_headers`). Contact form is `mailto:` only. Hero video streams from CloudFront. `astro.config.mjs` has `site: 'https://itmaity.info'`.
 
 ## Current server state (deployed 2026-11-21)
 - `index.html`, `_astro/`, `favicon.ico`, `favicon.svg`, `_headers` (inert on Apache/LiteSpeed).
@@ -43,7 +43,7 @@ Search Console: Domain property itmaity.info verified via DNS TXT (cPanel Zone E
 
 ## Update 2026-12-07: Round Two build
 
-- 63 HTML pages, 48 markdown endpoints, 62 sitemap URLs, AI crawler groups in `robots.txt`, `llms.txt`, 20 answer blocks and `rel="alternate"` markdown links.
+- 67 HTML pages, 52 markdown endpoints, 66 sitemap URLs, AI crawler groups in `robots.txt`, `llms.txt`, `llms-full.txt`, `rss.xml`, 24 answer blocks, `FAQPage` schema and `rel="alternate"` markdown links.
 - Deploy method is unchanged. The zip now also contains `.md` files at the root and inside `services/`, `products/`, `case-studies/` and `blog/`.
 - After extraction, verify:
   ```powershell

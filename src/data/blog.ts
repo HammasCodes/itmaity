@@ -48,6 +48,307 @@ export const blogHub = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'software-development-company-raiganj-guide',
+    category: 'Software',
+    title: 'How to Choose a Software Development Company in Raiganj | ITMAITY',
+    description:
+      'A practical checklist for choosing a software development company in Raiganj and West Bengal: scope, team, support, data, testing, handover and the questions to ask.',
+    h1: 'How to choose a software development company in Raiganj.',
+    eyebrow: 'Software guide',
+    published: '2026-12-07',
+    readingTime: '7 min read',
+    intro:
+      'The best software development company in Raiganj is not the one with the longest portfolio. It is the one that can explain the workflow, write a scope, test with your data and support the system after launch. These are the checks that matter before you sign.',
+    answer:
+      'How do you choose a software development company in Raiganj? Start with the workflow, not the portfolio. Ask the company to describe your current process, the exceptions and the report you need at closing time. Ask for a written scope that lists the modules, the data, the roles, the integrations and what is out of scope. Meet the person who will actually build and support the system. Ask how the team tests with real invoices, records or jobs, and what the handover includes. A company that cannot explain the handover or the support terms is not ready for a custom build. Compare two quotes on the same scope, not on a headline price. The best company for you is the one that can show a working workflow and stay reachable after launch. Ask for references from the same industry.',
+    takeaways: [
+      'Start with the workflow, not the portfolio.',
+      'A written scope is the first thing to ask for.',
+      'Meet the person who builds and supports the system.',
+      'Compare handover and support, not only the quote.',
+    ],
+    sections: [
+      {
+        heading: 'Start with the workflow',
+        paragraphs: [
+          'A software company can show a long portfolio and still build the wrong system. The first conversation should be about your working day: the registers, the handoffs, the exceptions and the report the team needs at closing time.',
+          'If the company starts with a product demo before understanding the workflow, the project is already at risk. A custom system has to fit the work, not the other way round.',
+        ],
+      },
+      {
+        heading: 'Ask for a written scope',
+        paragraphs: [
+          'The scope should list the modules, the data, the roles, the integrations and what is deliberately out of scope. It should also say how changes are priced and who signs them off.',
+          'A scope that only says billing software is not a scope. It is a category. Ask what the first version will do, what it will not do, and how the team will test it.',
+        ],
+        bullets: [
+          'Modules and screens in the first version',
+          'Data to import and who cleans it',
+          'Roles and who can change what',
+          'Integrations and third-party services',
+          'What is out of scope for this phase',
+        ],
+      },
+      {
+        heading: 'Meet the person who will build it',
+        paragraphs: [
+          'Ask who will write the code and who will answer the phone after launch. A sales call is not a build plan. The person who understands the system should be in the handover.',
+          'If the work is subcontracted, ask who owns the code, the data and the deployment access. Those answers belong in writing.',
+        ],
+      },
+      {
+        heading: 'Test with real data',
+        paragraphs: [
+          'A demo with sample data hides the awkward cases. The team should test with real invoices, records or jobs before go-live, including a failed entry, a correction and a month-end report.',
+          'Ask how bugs are tracked and how long a fix takes. A system that cannot be corrected quickly becomes a second register.',
+        ],
+      },
+      {
+        heading: 'Check handover and support',
+        paragraphs: [
+          'The handover should include training, documentation, access details and a named support route. The local team should be able to run a normal day without the developer.',
+          'Support terms should be in writing: what is covered, what is charged and how urgent issues are handled. A promise on a call is not a support plan.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What should a software development company in Raiganj include in a quote?',
+        answer:
+          'The quote should list the modules, the data work, the roles, the integrations, the testing, the training and the support terms. It should also state what is out of scope and how changes are priced.',
+      },
+      {
+        question: 'How long does custom software take?',
+        answer:
+          'It depends on the modules, the data and the integrations. A first working module can be weeks, while a multi-department system takes longer. Ask for a staged plan, not a single date before the scope is clear.',
+      },
+      {
+        question: 'Can a small business afford custom software?',
+        answer:
+          'A small business usually needs one workflow done properly, not a large platform. Scoping the smallest system that removes the double entry is cheaper than buying a suite that the team will not use.',
+      },
+      {
+        question: 'Do we need an office in Raiganj?',
+        answer:
+          'No. We are based in Raiganj and work with businesses across West Bengal and other states. The build, testing and handover can run remotely, with on-site work agreed in the scope.',
+      },
+      {
+        question: 'What happens after launch?',
+        answer:
+          'Support is agreed in writing. It can cover fixes, small changes, monitoring or a maintenance window. The handover should leave the local team able to run the normal day without the developer.',
+      },
+    ],
+    related: {
+      links: [
+        { label: 'Software development in Raiganj', href: '/services/software-development/', note: 'Custom software, ERP and CRM from Raiganj.' },
+        { label: 'Billing software', href: '/products/billing-software/', note: 'The product route for shops and traders.' },
+        { label: 'Billing software for a Raiganj shop', href: '/blog/billing-software-raiganj-shop/', note: 'What to check before you buy.' },
+      ],
+      posts: ['website-development-cost-raiganj', 'digital-marketing-cost-raiganj'],
+    },
+  },
+  {
+    slug: 'website-development-cost-raiganj',
+    category: 'Websites',
+    title: 'Website Development Cost in Raiganj: What Decides It | ITMAITY',
+    description:
+      'What decides website development cost in Raiganj and West Bengal: page count, content, design, ecommerce, hosting and maintenance, without a fake fixed price.',
+    h1: 'Website development cost in Raiganj: what decides it.',
+    eyebrow: 'Website guide',
+    published: '2026-12-07',
+    readingTime: '6 min read',
+    intro:
+      'A website quote in Raiganj changes with the page list, the content, the design, the ecommerce features, the hosting and the support. A fixed package that does not list those items is not a quote you can compare.',
+    answer:
+      'How much does website development cost in Raiganj? The price is set by the page list, the content, the design, the ecommerce features, the hosting and the support. A small business site with a few pages costs less than a catalogue with payments, filters and stock. The quote should list the pages, who writes the content, the images, the forms, the domain and hosting, the SSL, the testing and the handover. Ask what is charged separately: extra pages, copywriting, product uploads, maintenance and changes. A fixed package without that list is not comparable. The cheapest quote can become the most expensive if the content, the hosting or the support is excluded. Compare two quotes on the same page list and the same handover. Ask for the written page list before you compare two quotes.',
+    takeaways: [
+      'The page list and the content set the base of the cost.',
+      'Ecommerce and catalogue features are a separate scope.',
+      'Hosting, SSL and maintenance belong in the quote.',
+      'Compare two quotes on the same page list.',
+    ],
+    sections: [
+      {
+        heading: 'The page list and the content',
+        paragraphs: [
+          'A website is priced by what has to be built. A five-page business site, a clinic site with services and doctors, a catalogue with fifty products and an ecommerce store are different projects even if they look similar in a screenshot.',
+          'The content is part of the work. Someone has to write the page copy, collect the images, check the facts and decide the call to action. If the quote leaves the content out, the project waits on the owner or the cost appears later.',
+        ],
+        bullets: [
+          'Number of pages and templates',
+          'Who writes and edits the copy',
+          'Photos, logo and brand files',
+          'Forms, WhatsApp and call paths',
+          'Language and location pages',
+        ],
+      },
+      {
+        heading: 'Design and build',
+        paragraphs: [
+          'A custom design takes more time than a template. The build also covers the responsive layout, the navigation, the page speed, the metadata and the testing on a phone. Those are not extras; they decide whether the site works.',
+          'Ask what the design includes: how many revisions, who approves the pages and what happens if the direction changes after the build starts.',
+        ],
+      },
+      {
+        heading: 'Ecommerce and catalogue features',
+        paragraphs: [
+          'A catalogue with products, categories and an enquiry button is not the same as a store with payments, shipping, tax, stock and order emails. The second needs more setup, testing and support.',
+          'Ask how products are added, who uploads them and what happens when a price or stock changes. A store that the owner cannot update becomes a monthly cost.',
+        ],
+      },
+      {
+        heading: 'Hosting, domain and SSL',
+        paragraphs: [
+          'Hosting, the domain and the SSL certificate are part of the running cost. A cheap host can make a good site slow. The quote should say where the site will run, who owns the account and what happens at renewal.',
+          'Keep the domain and hosting in the owner name where possible. The website company should have access, not sole ownership.',
+        ],
+      },
+      {
+        heading: 'Maintenance and updates',
+        paragraphs: [
+          'A website needs updates, backups, security checks and small content changes. Maintenance can be a monthly plan or a call-out arrangement. It should be separate from the build so it can be compared.',
+          'Ask what a content change costs, how backups are kept and who is called if the site goes down. A launch without a support route is only half the project.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much does a website cost in Raiganj?',
+        answer:
+          'It depends on the page list, the content, the design, the ecommerce features, the hosting and the support. We send a written quote after the scope is clear instead of a fixed package that hides those items.',
+      },
+      {
+        question: 'What is included in a website quote?',
+        answer:
+          'A complete quote lists the pages, the content work, the design revisions, the forms, the hosting, the domain, the SSL, the testing and the handover. It also states what is charged separately.',
+      },
+      {
+        question: 'Do I need to pay monthly?',
+        answer:
+          'Hosting and maintenance can be monthly or annual. The build is usually a one-time scope. Ask which parts are recurring and what happens if you stop paying.',
+      },
+      {
+        question: 'Can I update the site myself?',
+        answer:
+          'Where the site uses a content system, yes. For a small static site, we agree which parts the owner will update and how, so a text change does not need a developer.',
+      },
+      {
+        question: 'Do you build ecommerce sites?',
+        answer:
+          'Yes, where the catalogue, the payments, the shipping and the stock rules are clear. An ecommerce store is a larger scope than a catalogue with an enquiry button, and the quote reflects that.',
+      },
+    ],
+    related: {
+      links: [
+        { label: 'Website development in Raiganj', href: '/services/web-development/', note: 'Business, clinic, catalogue and ecommerce sites.' },
+        { label: 'Computer shop or online order', href: '/blog/computer-shop-or-online-order/', note: 'What to check before buying hardware online.' },
+        { label: 'Software development in Raiganj', href: '/services/software-development/', note: 'Custom systems behind the website.' },
+      ],
+      posts: ['software-development-company-raiganj-guide', 'digital-marketing-cost-raiganj'],
+    },
+  },
+  {
+    slug: 'digital-marketing-cost-raiganj',
+    category: 'Digital marketing',
+    title: 'Digital Marketing Cost in Raiganj: What Decides It | ITMAITY',
+    description:
+      'What decides digital marketing cost in Raiganj: local SEO, Google Business Profile, content, social media and paid ads, with no fake fixed packages.',
+    h1: 'Digital marketing cost in Raiganj: what decides it.',
+    eyebrow: 'Digital marketing guide',
+    published: '2026-12-07',
+    readingTime: '6 min read',
+    intro:
+      'Digital marketing cost in Raiganj depends on the goal, the starting point, the channels, the content and the ad budget. A monthly package that does not name the work is not a plan you can measure.',
+    answer:
+      'How much does digital marketing cost in Raiganj? The price depends on the goal, the starting point, the channels, the content and the ad budget. A Google Business Profile cleanup and a few local pages is a smaller scope than ongoing SEO, social media and paid campaigns. The plan should name the work: the profile updates, the pages, the posts, the ads, the tracking and the reporting. Ask what is included each month and what is charged separately. The ad budget is separate from the management fee. A package that promises a ranking or a lead count without naming the work is not measurable. Start with the channel that matches the goal, measure it for a defined period, and add the next channel only when the first one is working. Ask for the plan in writing.',
+    takeaways: [
+      'The goal and the starting point set the scope.',
+      'The Google Business Profile is the first local asset.',
+      'Content and the website carry the ranking work.',
+      'The ad budget is separate from the management fee.',
+    ],
+    sections: [
+      {
+        heading: 'The goal and the starting point',
+        paragraphs: [
+          'More calls, more enquiries, more direction requests and more online orders are different goals. The starting point matters too: a business with no profile, no site and no tracking needs a different first month from one that already has traffic.',
+          'A plan that starts with a channel list instead of a goal is hard to measure. Agree one goal, one measurement and one review date before the work starts.',
+        ],
+      },
+      {
+        heading: 'Local SEO and the Google Business Profile',
+        paragraphs: [
+          'For a Raiganj business, the profile is often the first thing a customer sees. Categories, services, hours, photos, the address, the phone and the website have to be complete and consistent.',
+          'Reviews and citations support the profile, but they have to be real. A review request goes to every customer, not only the happy ones, and no one should be paid or filtered for a review.',
+        ],
+        bullets: [
+          'Primary and secondary categories',
+          'Services, products and attributes',
+          'Hours, address and phone consistency',
+          'Photos and posts',
+          'Review requests and replies',
+          'Local citations',
+        ],
+      },
+      {
+        heading: 'Content and the website',
+        paragraphs: [
+          'The website pages that answer real questions do more than a monthly blog post that no one reads. Service pages, cost guides and local pages should match how people search and end with a clear next step.',
+          'Content work includes the writing, the editing, the internal links and the page structure. If the quote only says posts, ask how many, on what topics and who writes them.',
+        ],
+      },
+      {
+        heading: 'Social media',
+        paragraphs: [
+          'Social media is not one service. A local business may need a Google profile post, a WhatsApp status, a Facebook page and a few short videos. A different business may need none of those.',
+          'Ask which platform, how often, who makes the creative and how the enquiries are tracked. Posting without a path to a call or a message is decoration, not marketing.',
+        ],
+      },
+      {
+        heading: 'Paid ads and the budget',
+        paragraphs: [
+          'Google Ads and Meta Ads have two costs: the ad spend and the management. The spend goes to the platform, the management covers the setup, the targeting, the creative and the review.',
+          'A campaign should start only when the offer, the landing page and the tracking are ready. Otherwise the budget buys clicks that cannot be followed to an enquiry.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much does digital marketing cost in Raiganj?',
+        answer:
+          'It depends on the goal, the starting point, the channels, the content and the ad budget. We send a written scope that names the monthly work and separates the ad spend from the management fee.',
+      },
+      {
+        question: 'Is local SEO worth it for a small business?',
+        answer:
+          'For a business that serves a local area, the Google Business Profile and the local pages are often the highest-value work. It is worth doing when the profile, the site and the enquiry path are fixed together.',
+      },
+      {
+        question: 'Do I need Google Ads?',
+        answer:
+          'Not always. Ads can produce enquiries quickly, but they need a budget, a clear offer and a landing page that converts. If the organic profile and pages are weak, fix those first or run ads to a stronger page.',
+      },
+      {
+        question: 'How long before results?',
+        answer:
+          'Profile and on-page changes can show movement in weeks. Steady local ranking and compounding content usually take months. Paid ads can produce data sooner, but the cost continues while the ads run.',
+      },
+      {
+        question: 'Do you guarantee rankings?',
+        answer:
+          'No. No honest agency can guarantee a Google ranking. We explain the work, the measurement and the review points, and we report what changed and what did not.',
+      },
+    ],
+    related: {
+      links: [
+        { label: 'Digital marketing in Raiganj', href: '/services/digital-marketing/', note: 'Local SEO, profile, content, social and ads.' },
+        { label: 'Website development in Raiganj', href: '/services/web-development/', note: 'The site the campaigns point to.' },
+        { label: 'Billing software for a Raiganj shop', href: '/blog/billing-software-raiganj-shop/', note: 'The software side of the same business.' },
+      ],
+      posts: ['software-development-company-raiganj-guide', 'website-development-cost-raiganj'],
+    },
+  },
+  {
     slug: 'cctv-installation-cost-raiganj',
     category: 'CCTV',
     title: 'CCTV Installation Cost in Raiganj: What Decides It | ITMAITY',

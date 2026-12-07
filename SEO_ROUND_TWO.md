@@ -2,7 +2,7 @@
 
 Date: 2026-12-07
 Scope: itmaity.info only. The .com national site and the .in redirect stay separate.
-Status: phase 1 implemented. The `llms.txt`, explicit AI crawler rules, employee/Person schema, 20 answer blocks and 48 markdown endpoints are live in the build. The remaining work is in section 5.
+Status: phase 1 and 2 implemented. The `llms.txt`, `llms-full.txt`, `rss.xml`, explicit AI crawler rules, employee/Person schema, `FAQPage` schema, 24 answer blocks, 52 markdown endpoints and the West Bengal commercial pages are in the build. The remaining work is in section 5. The India-wide plan is in `INDIA_KEYWORD_RESEARCH.md` and targets itmaity.com.
 
 ## 1. What Round One delivered
 
@@ -10,7 +10,7 @@ Status: phase 1 implemented. The `llms.txt`, explicit AI crawler rules, employee
 - Unique titles, descriptions, canonicals, OG tags, breadcrumbs and JSON-LD on the new pages.
 - Manual 62-URL sitemap, robots.txt pointing to it.
 - Lighthouse 100 on the new templates and the about page; home measured 99 and 100 on different runs.
-- Live deploy of the 62-page build; sitemap 62 URLs.
+- Live deploy of the multipage build; sitemap now 66 URLs.
 - Eight-locale foundation, native-review gate, language switcher hidden until review.
 - Two token-saving tools are now available: claude-seo (Claude plugin, enabled) and geo-seo-claude (installed under `~/.claude/skills/geo` with its own venv).
 

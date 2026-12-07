@@ -89,6 +89,13 @@ Before starting the next batch, confirm the `recaptcha.cloud` 307 is gone. If UR
 - [ ] https://itmaity.info/case-studies/dailyfreshnow/
 - [ ] https://itmaity.info/case-studies/bahala-lottery/
 
+## Batch 8: new commercial pages (2026-12-07)
+
+- [ ] https://itmaity.info/services/digital-marketing/
+- [ ] https://itmaity.info/blog/software-development-company-raiganj-guide/
+- [ ] https://itmaity.info/blog/website-development-cost-raiganj/
+- [ ] https://itmaity.info/blog/digital-marketing-cost-raiganj/
+
 ## After each batch
 
 - Wait for the live test to finish before clicking Request indexing.

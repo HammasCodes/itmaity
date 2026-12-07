@@ -1,6 +1,6 @@
 # ITMAITY
 
-> ITMAITY installs and supports CCTV, LAN, Wi-Fi, computer hardware and on-site IT support from Raiganj, West Bengal, with field deployments across India. The same team builds websites, software and the ITMAITY software products through itmaity.com.
+> ITMAITY installs and supports CCTV, LAN, Wi-Fi, computer hardware and on-site IT support from Raiganj, West Bengal, with field deployments across India. The same team builds software and websites, runs digital marketing from Raiganj, and runs the ITMAITY software products through itmaity.com.
 
 Base URL: https://itmaity.info/
 Full content: https://itmaity.info/llms-full.txt
@@ -9,13 +9,14 @@ Local focus: Raiganj, Uttar Dinajpur and North Bengal. National software and com
 
 ## Services
 
-- [Services hub](https://itmaity.info/services/): software, web, app, ERP, AI, cloud, security and network services.
+- [Services hub](https://itmaity.info/services/): software, web, digital marketing, app, ERP, AI, cloud, security and network services.
 - [CCTV installation in Raiganj](https://itmaity.info/cctv-installation-raiganj.md): camera planning, recording, mobile viewing and maintenance.
 - [LAN, Wi-Fi and structured cabling in Raiganj](https://itmaity.info/network-installation-raiganj.md): office networks, switches, routers, access points and testing.
 - [Computer hardware in Raiganj](https://itmaity.info/computer-hardware-raiganj.md): desktops, laptops, printers, scanners and networking hardware.
 - [On-site IT support and AMC in Raiganj](https://itmaity.info/it-support-amc-raiganj.md): preventive maintenance and support for installed systems.
-- [Software development in Raiganj](https://itmaity.info/services/software-development.md): custom business applications.
-- [Website development in Raiganj](https://itmaity.info/services/web-development.md): business, clinic and catalogue websites.
+- [Software development in Raiganj](https://itmaity.info/services/software-development.md): custom business applications for Raiganj and West Bengal.
+- [Website development in Raiganj](https://itmaity.info/services/web-development.md): business, clinic, catalogue and ecommerce websites.
+- [Digital marketing in Raiganj](https://itmaity.info/services/digital-marketing.md): local SEO, Google Business Profile, content, social media and ads.
 
 ## Products
 
@@ -49,11 +50,14 @@ Local focus: Raiganj, Uttar Dinajpur and North Bengal. National software and com
 - [Computer shop or online order](https://itmaity.info/blog/computer-shop-or-online-order.md): what to check before buying.
 - [AMC for CCTV and office networks](https://itmaity.info/blog/amc-cctv-office-networks.md): what should be covered.
 - [Billing software for a Raiganj shop](https://itmaity.info/blog/billing-software-raiganj-shop.md): what to check before you buy.
+- [How to choose a software development company in Raiganj](https://itmaity.info/blog/software-development-company-raiganj-guide.md): scope, team, testing and support.
+- [Website development cost in Raiganj](https://itmaity.info/blog/website-development-cost-raiganj.md): what decides the quote.
+- [Digital marketing cost in Raiganj](https://itmaity.info/blog/digital-marketing-cost-raiganj.md): what decides the monthly scope.
 
 ## Company
 
 - [About ITMAITY](https://itmaity.info/about/): the Raiganj team and how it works.
 - [Contact ITMAITY](https://itmaity.info/contact/): phone, WhatsApp, email and office address.
 - [Privacy](https://itmaity.info/privacy/): what the site collects and how to opt out.
-- [Sitemap](https://itmaity.info/sitemap.xml): all 62 English URLs.
+- [Sitemap](https://itmaity.info/sitemap.xml): all 66 English URLs.
 - [ITMAITY.com](https://itmaity.com/): national software and commercial work.

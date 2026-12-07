@@ -35,13 +35,13 @@ export type SoftwareService = {
 };
 
 export const servicesHub = {
-  title: 'Software Development and IT Services in Raiganj | ITMAITY',
+  title: 'Software, Web and Digital Marketing Services in Raiganj | ITMAITY',
   description:
-    'Software, web, app, ERP, AI, cloud, security and network services from Raiganj, with field installation and support across North Bengal and beyond.',
+    'Software development, website development and digital marketing from Raiganj, serving businesses across West Bengal, with field installation and support.',
   eyebrow: 'Services',
-  h1: 'Software and IT services, built from Raiganj.',
+  h1: 'Software, web and digital marketing services, built from Raiganj.',
   intro:
-    'ITMAITY builds software and websites from Raiganj and installs the field systems that keep them running. The software pages below are location-qualified for Raiganj and North Bengal. The national commercial work stays on itmaity.com.',
+    'ITMAITY builds software and websites and runs digital marketing from Raiganj, and installs the field systems that keep them running. The service pages below are written for Raiganj and West Bengal searches. The national commercial work stays on itmaity.com.',
 };
 
 export const softwareServices: SoftwareService[] = [
@@ -49,18 +49,20 @@ export const softwareServices: SoftwareService[] = [
     slug: 'software-development',
     index: '01',
     name: 'Software development',
-    title: 'Software Development in Raiganj, West Bengal | ITMAITY',
+    title: 'Software Development Company in Raiganj & West Bengal | ITMAITY',
     description:
-      'Custom software development in Raiganj for billing, HR, CRM, lab and operations workflows. We scope the work, build, deploy and support the system.',
+      'Custom software development company in Raiganj and West Bengal. We build billing, ERP, CRM, lab, HR and operations systems, with scoping, deployment and support.',
     eyebrow: 'Software development',
-    h1: 'Software development in Raiganj.',
+    h1: 'Software development company in Raiganj and West Bengal.',
     summary:
-      'Custom web applications and internal tools for billing, HR, CRM, lab and operations work.',
+      'Custom software, web applications, ERP, CRM and internal tools for businesses in Raiganj and across West Bengal.',
     intro:
-      'ITMAITY builds custom software from Raiganj for businesses that have outgrown spreadsheets, disconnected registers or a tool that no longer fits the work. The project starts with the workflow and the data, then the screens. We put the scope in writing before development begins.',
+      'ITMAITY is a software development company in Raiganj, West Bengal. We build custom software for businesses that have outgrown spreadsheets, disconnected registers or a tool that no longer fits the work. The project starts with the workflow and the data, then the screens. We put the scope in writing before development begins, and we support the system after launch.',
     answer:
-      'ITMAITY builds custom software from Raiganj for businesses that have outgrown spreadsheets, disconnected registers or a tool that no longer fits the work. The project starts with the workflow and the data, then the screens. We map the current registers, the exceptions and the report the team needs at closing time. You get a written scope that lists the modules, data, roles, integrations and what is out of scope. We build the core workflow first, test it with real invoices, records or jobs, then add reports and secondary screens. The team sees a working system early instead of a demo at the end. Handover includes training, documentation and support terms. Projects include billing, HR, CRM, lab and operations modules, with role-based access and API integrations. The national software practice and more detail are on itmaity.com.',
+      'ITMAITY is a software development company in Raiganj, West Bengal. We build custom software for businesses that have outgrown spreadsheets, disconnected registers or a tool that no longer fits the work. The project starts with the workflow and the data, then the screens. We map the current registers, the exceptions and the report the team needs at closing time. You get a written scope that lists the modules, data, roles, integrations and what is out of scope. We build the core workflow first, test it with real invoices, records or jobs, then add reports and secondary screens. The team sees a working system early instead of a demo at the end. Handover includes training, documentation and support terms. Projects include billing, ERP, CRM, HR, lab and operations modules, with role-based access and API integrations. We work with businesses in Raiganj, across West Bengal and beyond.',
     includes: [
+      'A Raiganj-based team serving businesses across West Bengal',
+      'Custom software, ERP, CRM and internal tools',
       'Workflow and data mapping before development',
       'Web applications, internal tools and admin panels',
       'Billing, HR, CRM, lab and operations modules',
@@ -121,10 +123,20 @@ export const softwareServices: SoftwareService[] = [
         answer:
           'No. A custom system is priced after the scope is understood. We send a written quote that lists what is included and what is charged separately.',
       },
+      {
+        question: 'How do I choose the best software development company in Raiganj?',
+        answer:
+          'Check the written scope, the person who will build the system, the support terms and whether the company can show a working workflow. Ask for a staged plan and the name of the team that handles support. A portfolio page is not enough; ask how the handover and the testing work.',
+      },
+      {
+        question: 'Do you work with businesses outside Raiganj?',
+        answer:
+          'Yes. We are based in Raiganj and work with businesses across West Bengal and other states. The build, testing and handover can run remotely, and any on-site work is agreed in the written scope.',
+      },
     ],
     caseStudies: ['hracfi-billing', 'itmaity-hr', 'itmaity-calling', 'itmaity-lab'],
     products: ['billing-software', 'pathology-lab-software'],
-    posts: ['billing-software-raiganj-shop'],
+    posts: ['software-development-company-raiganj-guide', 'billing-software-raiganj-shop'],
     fieldLinks: [
       { label: 'On-site support and AMC', href: '/it-support-amc-raiganj/' },
       { label: 'Network installation', href: '/network-installation-raiganj/' },
@@ -135,18 +147,21 @@ export const softwareServices: SoftwareService[] = [
     slug: 'web-development',
     index: '02',
     name: 'Web development',
-    title: 'Website Development in Raiganj, West Bengal | ITMAITY',
+    title: 'Website Development Company in Raiganj & West Bengal | ITMAITY',
     description:
-      'Website development in Raiganj for shops, clinics, studios and institutions. Fast pages, clear content, WhatsApp and enquiry paths, and local support.',
+      'Website development company in Raiganj and West Bengal. Business, clinic, catalogue and ecommerce websites built for fast phones, clear content and enquiries.',
     eyebrow: 'Web development',
-    h1: 'Website development in Raiganj.',
+    h1: 'Website development company in Raiganj and West Bengal.',
     summary:
-      'Business, clinic, catalogue and portfolio websites built for fast phones and clear enquiries.',
+      'Business, clinic, catalogue and ecommerce websites for Raiganj and West Bengal, built for fast phones and clear enquiries.',
     intro:
-      'A business website has to do three things: explain what you do, load quickly on a phone, and make it easy to call, message or enquire. We build sites from Raiganj for local businesses and for clients across India, with the content structure agreed before design starts.',
+      'ITMAITY is a website development company in Raiganj, West Bengal. A business website has to do three things: explain what you do, load quickly on a phone, and make it easy to call, message or enquire. We build sites for local businesses and for clients across West Bengal, with the content structure agreed before design starts.',
     answer:
-      'A business website has to explain what you do, load quickly on a phone, and make it easy to call, message or enquire. ITMAITY builds websites from Raiganj for local businesses and clients across India. We agree the goal and the content first, then plan the page list and navigation. Each page gets one job and one main action. We design with the real content, build the pages, the enquiry path and the technical basics, and size the images rather than uploading full camera files. The site is tested on a phone and a slower connection. On launch we connect the domain, set up SSL, check the forms and links, and hand over the access details. On-page basics include unique titles, descriptions, headings and internal links. The national website practice and more detail are on itmaity.com.',
+      'ITMAITY is a website development company in Raiganj and West Bengal. A business website has to explain what you do, load quickly on a phone, and make it easy to call, message or enquire. We agree the goal and the content first, then plan the page list and navigation. Each page gets one job and one main action. We design with the real content, build the pages, the enquiry path and the technical basics, and size the images rather than uploading full camera files. The site is tested on a phone and a slower connection. On launch we connect the domain, set up SSL, check the forms and links, and hand over the access details. On-page basics include unique titles, descriptions, headings and internal links. We build business, clinic, catalogue and ecommerce sites for Raiganj and West Bengal.',
     includes: [
+      'Website design and development for Raiganj and West Bengal businesses',
+      'Ecommerce and catalogue websites',
+      'SEO-ready page structure and metadata',
       'Business, clinic, catalogue and portfolio websites',
       'Responsive layouts that work on a phone first',
       'On-page basics: titles, descriptions, headings and internal links',
@@ -207,10 +222,20 @@ export const softwareServices: SoftwareService[] = [
         answer:
           'We can structure the content and edit what the owner supplies. We do not invent client results, reviews or claims. The facts have to come from the business.',
       },
+      {
+        question: 'How much does a website cost in Raiganj?',
+        answer:
+          'A website is priced after the page list, the content, the enquiry path, the ecommerce features and the hosting are clear. A small business site and a catalogue with payments are different projects. We send a written quote that lists the pages, the features, the hosting and what is charged separately. We do not publish a fixed package because it would hide the scope.',
+      },
+      {
+        question: 'Do you build websites for businesses outside Raiganj?',
+        answer:
+          'Yes. We are based in Raiganj and work with businesses across West Bengal and other states. Content, design, build and launch can run remotely, with calls and a shared review link. Any on-site work is agreed in the scope.',
+      },
     ],
     caseStudies: ['the-health-care', 'thinkidea', 'shriti-jewellers', 'roshan-interior', 'deys-cleaners', 'gca-skill'],
     products: ['clinic-management-software'],
-    posts: [],
+    posts: ['website-development-cost-raiganj'],
     fieldLinks: [
       { label: 'Computer hardware', href: '/computer-hardware-raiganj/' },
       { label: 'On-site support and AMC', href: '/it-support-amc-raiganj/' },
@@ -736,6 +761,93 @@ export const softwareServices: SoftwareService[] = [
       { label: 'On-site support and AMC', href: '/it-support-amc-raiganj/' },
     ],
     comLink: { label: 'The national software practice on itmaity.com', href: 'https://itmaity.com/software/' },
+  },
+  {
+    slug: 'digital-marketing',
+    index: '09',
+    name: 'Digital marketing',
+    title: 'Digital Marketing Agency in Raiganj & West Bengal | ITMAITY',
+    description:
+      'Digital marketing agency in Raiganj and West Bengal for local SEO, Google Business Profile, social media, Google Ads and content, with clear monthly reporting.',
+    eyebrow: 'Digital marketing',
+    h1: 'Digital marketing agency in Raiganj and West Bengal.',
+    summary:
+      'Local SEO, Google Business Profile, social media, Google Ads and content for businesses in Raiganj and West Bengal.',
+    intro:
+      'ITMAITY is a digital marketing agency in Raiganj, West Bengal. We work on the parts that move a local business: the Google Business Profile, local search, the website, social media and paid campaigns. We agree the goal and the measurement before the work starts, and we report what changed.',
+    answer:
+      'ITMAITY is a digital marketing agency in Raiganj, West Bengal. We work on the parts that move a local business: the Google Business Profile, local search, the website, social media and paid campaigns. The first step is a short audit of what is already online: the profile, the site, the pages that rank, the enquiries and the tracking. We agree one goal and the measurement before the work starts. Local SEO covers the profile, categories, services, photos, reviews and citations. Content covers the pages and posts that answer real questions. Paid campaigns are separate and depend on the budget and the offer. We report what changed and what did not. We do not promise a ranking or a lead count. The work is reviewed monthly. The scope is written before the first post or campaign.',
+    includes: [
+      'Local SEO for Raiganj and West Bengal searches',
+      'Google Business Profile setup and monthly updates',
+      'Website content and on-page improvements',
+      'Social media planning and publishing',
+      'Google Ads and Meta Ads setup and review',
+      'Analytics, call and enquiry tracking',
+      'Monthly reporting with what changed',
+    ],
+    process: [
+      {
+        title: 'Audit the current presence',
+        body:
+          'We check the Google Business Profile, the website, the indexed pages, the enquiry paths and the tracking. The audit starts with what exists, not with a channel list.',
+      },
+      {
+        title: 'Agree one goal and the measurement',
+        body:
+          'A goal such as more calls, more enquiries or more direction requests is agreed first. We define how it will be measured before any campaign starts.',
+      },
+      {
+        title: 'Fix the profile and the site',
+        body:
+          'The profile categories, services, hours, photos and links are corrected first. The website pages that receive the traffic are checked for a clear next step.',
+      },
+      {
+        title: 'Publish content and campaigns',
+        body:
+          'Content answers the questions people actually ask. Paid campaigns are separate and only start when the offer, the budget and the landing page are ready.',
+      },
+      {
+        title: 'Review and adjust',
+        body:
+          'We review the data every month and keep what works. A channel that does not produce a measurable result is not kept for appearance.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What digital marketing services do you offer in Raiganj?',
+        answer:
+          'We work on local SEO, the Google Business Profile, website content, social media, Google Ads, Meta Ads and enquiry tracking. The mix depends on the goal and the starting point.',
+      },
+      {
+        question: 'Do you guarantee first-page rankings?',
+        answer:
+          'No. No honest agency can guarantee a Google ranking. We explain the work, the measurement and the time it usually takes, and we report what changed.',
+      },
+      {
+        question: 'How long does local SEO take?',
+        answer:
+          'It depends on the starting point, the competition and the changes needed. Profile and on-page fixes can show movement in weeks, while steady local ranking usually takes months. We agree the review points in the scope.',
+      },
+      {
+        question: 'Do you manage Google Ads?',
+        answer:
+          'Yes, where the offer and the landing page are ready. The ad budget is separate from the management work, and the campaign is reviewed against calls or enquiries, not only clicks.',
+      },
+      {
+        question: 'Do you work with businesses outside Raiganj?',
+        answer:
+          'Yes. We are based in Raiganj and work with businesses across West Bengal and other states. The work runs remotely with calls and a shared reporting link.',
+      },
+    ],
+    caseStudies: [],
+    products: [],
+    posts: ['digital-marketing-cost-raiganj'],
+    fieldLinks: [
+      { label: 'Website development', href: '/services/web-development/' },
+      { label: 'Software development', href: '/services/software-development/' },
+    ],
+    comLink: { label: 'Digital marketing on itmaity.com', href: 'https://itmaity.com/digital-marketing/' },
   },
 ];
 
