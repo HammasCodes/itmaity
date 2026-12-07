@@ -61,7 +61,10 @@ Check the listing:
 4. Publish or update one real page. The tool warns that sources not updated regularly may be unavailable.
 5. Try both `itmaity.info` and `https://itmaity.info/` in the search box.
 6. Wait 24 to 48 hours after changing the control. It is not instant.
-7. Favorites is a user-selection feature. Eligibility is not a guarantee that it will appear. Do not promise it.
+7. Include is confirmed on the domain property. If the tool still shows "No results", the site is simply not in Google's source list yet. Favorites has no manual submission form.
+8. Index the site first. Run URL Inspection on `https://itmaity.info/`, confirm the live test is 200, and request indexing again. The earlier batch 1 request happened while the WAF still blocked `Google-InspectionTool`.
+9. Keep publishing real updates and check the tool again in one to two weeks.
+10. Favorites is a user-selection feature. Eligibility is not a guarantee that it will appear. Do not promise it.
 
 What is implemented:
 

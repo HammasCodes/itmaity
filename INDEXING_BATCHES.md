@@ -1,10 +1,12 @@
 # Google indexing batches
 
-Batch 1 was requested in Search Console on 2026-12-07. The rest are saved here for later. Do not request all 62 in one day. Search Console has a daily quota of roughly 10, and the sitemap already covers discovery.
+Batch 1 was attempted on 2026-12-07, before the ModSecurity fix. If the live test showed the `recaptcha.cloud` redirect, those requests did not go through. Re-run the 10 batch 1 URLs now that the WAF returns 200.
+
+The rest are saved here for later. Do not request all 62 in one day. Search Console has a daily quota of roughly 10, and the sitemap already covers discovery.
 
 Before starting the next batch, confirm the `recaptcha.cloud` 307 is gone. If URL Inspection still redirects, fix the ModSecurity block first (see `HOST_FIXES.md`).
 
-## Batch 1: done 2026-12-07
+## Batch 1: redo now (attempted before the WAF fix)
 
 - [x] https://itmaity.info/
 - [x] https://itmaity.info/contact/
