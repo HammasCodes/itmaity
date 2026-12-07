@@ -94,7 +94,9 @@ Expected:
 - `robots.txt` shows the Google, OpenAI, Perplexity, Claude, Bing and Apple groups.
 - The sitemap count is `62`.
 
-## 4. If `.md` files download instead of display
+## 4. Fix the `.md` MIME type
+
+Confirmed on 2026-12-07: LiteSpeed serves `.md` as `application/octet-stream`, so the browser downloads the file instead of showing it. Apply this once.
 
 Check the header first:
 
@@ -102,29 +104,36 @@ Check the header first:
 curl -sI https://itmaity.info/services/web-development.md | grep -i content-type
 ```
 
-If it says `application/octet-stream`, set the MIME type. Prefer the cPanel UI.
+If it says `application/octet-stream`, back up `.htaccess` and append the block:
 
-**[cPanel] MIME Types**
+```bash
+cd ~/itmaity.info
+cp -a .htaccess .htaccess.bak.md-mime
+cat >> .htaccess <<'EOF'
 
-- Type: `text/markdown`
-- Extension: `md`
-
-If the panel has no MIME Types tool, back up `.htaccess` and append this block:
-
-```apache
 # ---- ITMAITY markdown MIME ----
 AddType text/markdown .md
 AddCharset UTF-8 .md
 # ---- end ITMAITY markdown MIME ----
+EOF
 ```
 
-Then verify again. If the site returns 500, restore the backup:
+Verify:
 
 ```bash
-cp -a .htaccess.bak.20261207 .htaccess
+curl -sI https://itmaity.info/services/web-development.md | head -8
+curl -sI https://itmaity.info/index.md | head -8
 ```
 
-`text/plain` is acceptable. The content is what matters. Only fix a download or a 500.
+Expected: `content-type: text/markdown` and `content-length` unchanged. The body is the same 3,471 bytes.
+
+If the site returns 500, restore the backup:
+
+```bash
+cp -a .htaccess.bak.md-mime .htaccess
+```
+
+The cPanel MIME Types UI also works: type `text/markdown`, extension `md`. `text/plain` is acceptable if `AddType` is not allowed, but not `application/octet-stream`.
 
 ## 5. Browser check
 
