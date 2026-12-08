@@ -1,5 +1,7 @@
 # Local SEO working file
 
+> **Parked on 2026-12-08.** The owner decided not to do directory listings. Sections 2 and 3 of this file are reference only. The NAP table in section 1 still applies to the site, the schema and any future listing.
+
 Scope: itmaity.info, Raiganj and North Bengal. This file is the checklist for Google Business Profile, citations and reviews. It does not claim any listing, review or ranking that does not exist.
 
 Last updated: 2026-12-07

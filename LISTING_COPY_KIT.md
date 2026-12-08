@@ -1,5 +1,7 @@
 # Listing copy kit: ready to paste
 
+> **Parked on 2026-12-08.** The owner decided not to do directory listings. Do not use this file, do not create listings, and do not raise it again unless the owner asks. It is kept only so the copy does not have to be rewritten if the decision changes.
+
 Every value below is written to fit the platform limit and matches the NAP source of truth in `LOCAL_SEO.md`. Do not improvise a field, and do not add a claim that is not in this file.
 
 Last updated: 2026-12-08

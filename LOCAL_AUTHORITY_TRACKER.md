@@ -1,5 +1,7 @@
 # Local authority tracker
 
+> **Parked on 2026-12-08.** The owner decided not to do directory listings. Treat every row below as "not being pursued". Do not create, claim or correct a listing unless the owner explicitly asks.
+
 One row per platform. Update this file, not a memory. A listing is only "consistent" when all five NAP fields match the source of truth in `LOCAL_SEO.md`.
 
 Ready-to-paste copy for every platform is in `LISTING_COPY_KIT.md`.
