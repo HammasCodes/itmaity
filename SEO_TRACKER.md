@@ -382,9 +382,20 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 - Next content queue: choosing a CCTV camera, LAN cost per point, ERP and CRM price, SEO cost in India, website maintenance cost, GST billing for a retail shop.
 - Verified: `astro check` 0 errors, build 80 pages, sitemap 80, markdown 66, RSS 15. Lighthouse 100 on the CCTV page, the AMC page and the CCTV cost guide; billing measured 100 on two re-runs after one 96 from run variance.
 
+### Deployed 2026-12-08
+
+- Build: 84 pages, 83 sitemap URLs, 69 markdown endpoints, 18 RSS items, `llms-full.txt` 243,237 bytes, 85 HTML files.
+- Archive: 8,994,469 bytes, SHA256 `088BF48B...1DA78`, 420 entries, no `.htaccess`.
+- Live index.html is 224,210 bytes, matching the local build exactly, so the upload is current.
+- Verified live, all `HTTP/2 200`: home, `/services/`, `/products/billing-software/`, `/case-studies/trucare-diagnostic/`, `/about/`, `/contact/`, `/cctv-installation-raiganj/`, `/rss.xml`, `/blog/seo-cost-india/`, `/blog/gst-billing-software-retail-shop/`, `/blog/website-maintenance-cost-india/`, `/services/shopify-development-india/`.
+- Sitemap returns 83 URLs. `llms-full.txt` returns 200 `text/plain`. `/blog/seo-cost-india.md` returns 200 `text/markdown`, 4,854 bytes, so the `.htaccess` MIME rule survived.
+- Live guide check: FAQPage schema present with 5 questions, the "In short" block renders, no retired phone or Gmail, `99072` present. All three new guides are in the live `llms.txt`.
+
 ## Next
 
-- Submit the live 62-URL sitemap to GSC and Bing; request indexing for the hubs, the three strongest case studies and the six guides.
+- Request indexing for the URLs added since the last submission: the India service pages, the West Bengal pages and the five new guides. See `INDEXING_BATCHES.md`, batches 8 to 10.
+- Local authority work is parked by owner decision. Do not create, claim or correct listings.
+- Translations stay draft until a native reviewer is named for each locale.
 - Open `/contact/` and `/case-studies/dailyfreshnow/` in a normal browser after the WAF cooldown to close the two transient checks.
 - Confirm one native reviewer for each of the seven locales: Bengali, Hindi, Tamil, Telugu, Marathi, Gujarati and Kannada. Add translation records only after review. Every locale stays draft until its reviewer signs the table in `TRANSLATION_REVIEW.md`.
 - Launch order when reviews arrive: Bengali and Hindi cover all 62 pages first. Tamil, Telugu, Marathi, Gujarati and Kannada start with the core pages (home, services, field services, products, case-study hub, about, contact), then case studies, sectors, locations, blog and privacy.
