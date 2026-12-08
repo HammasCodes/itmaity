@@ -10,14 +10,14 @@ Local file:
 C:\Users\91639\OneDrive\Documents\ITMAITY\itmaity-deploy.zip
 ```
 
-- Size: 8,948,800 bytes
-- SHA256: `47796418D1DCA68F184F6EFCDC748BE9373ADE069E558FC94D278D089044BCB9`
-- Entries: 414
-- HTML: 81 (80 pages plus `404.html`)
-- Markdown: 66
-- `llms-full.txt`: 221,626 bytes
-- `rss.xml`: 15 items
-- Sitemap: 80 URLs
+- Size: 8,994,469 bytes
+- SHA256: `088BF48BCDDE528D607905A671D4231154B0611A165D0F8D2EFB485133A1DA78`
+- Entries: 420
+- HTML: 85 (84 pages plus `404.html`)
+- Markdown: 69
+- `llms-full.txt`: 243,237 bytes
+- `rss.xml`: 18 items
+- Sitemap: 83 URLs
 - `.htaccess`: none in the zip
 
 Check the local file before uploading:
@@ -44,9 +44,10 @@ If OneDrive is still syncing, wait until the size matches. A partial zip extract
 - Adds four India cost guides: software development, mobile apps, digital marketing and website development.
 - Adds answer blocks to every case study, sector, location and guide page, and to the four hubs.
 - Adds internal linking: sibling service blocks, an India services strip on home and about, and a "Services used" block on every case study.
-- Adds two new guides: AI automation cost and custom vs ready-made software.
+- Adds five new guides: AI automation cost, custom vs ready-made software, website maintenance cost, GST billing for a retail shop, and SEO cost in India.
+- Adds price-intent FAQs to the four field pages and all five product pages.
 - Preloads the JetBrains Mono font in the head, which removes the header font-swap layout shift on every page.
-- Raises `sitemap.xml` to 80 URLs.
+- Raises `sitemap.xml` to 83 URLs.
 
 ## 1. Upload
 
