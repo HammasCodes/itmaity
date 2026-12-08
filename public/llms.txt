@@ -67,11 +67,14 @@ Local focus: Raiganj, Uttar Dinajpur and North Bengal. National software and com
 - [Website development cost in India](https://itmaity.info/blog/website-development-cost-india-guide.md): page list, platform, hosting and support.
 - [AI automation cost in India](https://itmaity.info/blog/ai-automation-cost-india.md): workflow, data, integrations and monitoring.
 - [Custom vs ready-made software](https://itmaity.info/blog/custom-vs-readymade-software-india.md): which route fits your process.
+- [Website maintenance cost in India](https://itmaity.info/blog/website-maintenance-cost-india.md): domain, hosting, backups and updates.
+- [GST billing software for a retail shop](https://itmaity.info/blog/gst-billing-software-retail-shop.md): invoice, barcode, stock and dues.
+- [SEO cost in India](https://itmaity.info/blog/seo-cost-india.md): what a monthly SEO scope covers.
 
 ## Company
 
 - [About ITMAITY](https://itmaity.info/about/): the Raiganj team and how it works.
 - [Contact ITMAITY](https://itmaity.info/contact/): phone, WhatsApp, email and office address.
 - [Privacy](https://itmaity.info/privacy/): what the site collects and how to opt out.
-- [Sitemap](https://itmaity.info/sitemap.xml): all 80 English URLs.
+- [Sitemap](https://itmaity.info/sitemap.xml): all 83 English URLs.
 - [ITMAITY.com](https://itmaity.com/): national software and commercial work.

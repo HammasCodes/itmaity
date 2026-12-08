@@ -153,6 +153,29 @@ Still open: `SEO cost per month in India` is a strong commercial query. The Indi
 
 Each needs: one intent, a unique title under 60 characters, a description under 160, an answer block of 134-167 words, 5 FAQs, and internal links back to the matching service or product page.
 
+## Source check against itmaity.com, 2026-12-08
+
+Before writing the queue, each topic was checked against the `.com` site for existing source material, so nothing is invented.
+
+| Topic | Has `.com` source | What `.com` provides |
+|---|---|---|
+| Website maintenance cost | Yes | `/website-cost-india/` has a "costs that continue" section covering domain, hosting, SSL, business email, backups and updates. Built. |
+| GST billing for a retail shop | Yes | `/billing-software-small-business-guide/` and `/billing-software/` cover the tax invoice format, barcode POS, stock, dues, WhatsApp receipts and data export. Built. |
+| SEO cost in India | Partial | `/seo-or-google-ads-small-business/` explains the mechanics, speed, cost behaviour and warning signs, but publishes no price. The guide was written from the mechanics only. Built. |
+| Choosing a CCTV camera | **No** | `.com` does not offer CCTV at all; its cleanup snippet removes CCTV wording from every page. Not built. |
+| LAN cabling cost per point | **No** | `.com` lists LAN and network setup as a service but has no cost detail and no guide. Not built. |
+| ERP and CRM software price | **No** | `.com` describes ERP and CRM as capabilities but publishes no price material. Not built. |
+
+Three of the six topics have no `.com` source. They need either a decision to write from `.info`'s own field experience, or they wait.
+
+## Built on 2026-12-08
+
+- `/blog/website-maintenance-cost-india/`
+- `/blog/gst-billing-software-retail-shop/`
+- `/blog/seo-cost-india/`
+
+All three in the sitemap, `llms.txt` and `llms-full.txt`. Sitemap 83, RSS 18, markdown 69, build 83 pages.
+
 ## What not to do
 
 - Do not build pages for Agra, Noida, Lucknow or any city where the team has no proof.
