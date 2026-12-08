@@ -74,9 +74,11 @@ What to send for a location page:
 
 A rating collected on another platform belongs to that platform. It can be shown on the site only with attribution and a link, and only after the owner confirms the listing is theirs.
 
+Current state: the owner states the company has no directory listing. No third-party rating can be used.
+
 | Platform | What it shows | Owner confirmed | Can show on site | Notes |
 |---|---|---|---|---|
-| Justdial | 5.0 from 29 reviews, 19 photos, listed as `It Maity Raiganj` | Pending | No | Confirm ownership and the current review count before using. Show as `Rated 5.0 on Justdial from 29 reviews` with the listing link. Do not add `AggregateRating` schema. |
+| Justdial | A page appears as `It Maity Raiganj` with 5.0 from 29 reviews and 19 photos | No, owner says no listing exists | No | Unclaimed and not confirmed as ITMAITY's. Do not use the rating, the review count or the photos. See `LOCAL_SEO.md` section 7. |
 
 ## What to collect from the owner or client
 

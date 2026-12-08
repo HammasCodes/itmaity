@@ -20,8 +20,8 @@ If a platform does not accept the full address, use the closest allowed form and
 
 | Platform | Status | URL | Login holder | NAP verified | Date | Notes |
 |---|---|---|---|---|---|---|
-| Google Business Profile | To verify | | | No | | Exists per earlier notes but does not surface for `ITMAITY Raiganj Google Maps`. Confirm verification and category. |
-| Justdial | Exists, name mismatch | https://www.justdial.com/Raiganj/It-Maity-Raiganj-Chanditala/9999P3523-3523-250923223222-X8F3_BZDET | | No | 2026-12-08 | Listed as `It Maity Raiganj`, Computer Repair & Services, 5.0 from 29 reviews, 19 photos. Claim it, rename to `ITMAITY`, confirm phone and email. |
+| Google Business Profile | To verify | | | No | | Confirm whether a profile exists and is verified. It does not surface for `ITMAITY Raiganj Google Maps`. |
+| Justdial | Unclaimed, ownership unconfirmed | https://www.justdial.com/Raiganj/It-Maity-Raiganj-Chanditala/9999P3523-3523-250923223222-X8F3_BZDET | None | No | 2026-12-08 | A public listing exists as `It Maity Raiganj`, Computer Repair & Services, showing 5.0 from 29 reviews and 19 photos. The owner says the company has no directory listing, so this page is not confirmed as theirs. Do not claim, rename or use the reviews until ownership is proven. |
 | Facebook | Exists, old contact | https://www.facebook.com/itmaity | | No | | Update phone, email and website. `Itmaity Academy` is a separate page; confirm whether it is the same entity. |
 | Instagram | Exists | https://www.instagram.com/itmaity/ | | No | | Bio link and contact. |
 | LinkedIn | Exists as personal profile | https://www.linkedin.com/in/itmaity1 | | No | | A personal profile is not a company page. Create a Company Page or convert. |
@@ -29,12 +29,12 @@ If a platform does not accept the full address, use the closest allowed form and
 | X | Exists | https://x.com/MaityIt2000 | | No | | Bio and link. |
 | Bing Places | To claim | | | No | | Import from Google Business Profile. |
 | Apple Business Connect | To claim | | | No | | Free. Align with the same NAP. |
-| Sulekha | Not found | | | No | | Create a local IT services listing. |
-| IndiaMART | Not found | | | No | | List only billing and pathology products. No prices. |
-| TradeIndia | Not found | | | No | | Same product-only approach. |
+| Sulekha | Not created | | | No | | Create a local IT services listing. |
+| IndiaMART | Not created | | | No | | List only billing and pathology products. No prices. |
+| TradeIndia | Not created | | | No | | Same product-only approach. |
 | Yellow Pages India | Not checked | | | No | | Only if the free listing is clean. |
 
-Status values: `Not found`, `To claim`, `To verify`, `Exists`, `Claimed`, `Consistent`, `Blocked`.
+Status values: `Not created`, `Not checked`, `To claim`, `Unclaimed, ownership unconfirmed`, `To verify`, `Exists`, `Claimed`, `Consistent`, `Blocked`.
 
 ## Weekly review numbers
 

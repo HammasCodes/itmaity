@@ -251,40 +251,58 @@ Search the platform for `ITMAITY` and the phone number first. If a listing alrea
 
 ## 7. Audit findings, 2026-12-08
 
-Recorded from public search on 2026-12-08. Live status per platform is in `LOCAL_AUTHORITY_TRACKER.md`.
+Recorded from public search on 2026-12-08, then corrected by the owner: **the company has no directory listing.**
 
-### Justdial listing exists under the wrong name
+Live status per platform is in `LOCAL_AUTHORITY_TRACKER.md`.
 
-There is already a Justdial listing at `It Maity Raiganj`, Chanditala, under Computer Repair & Services. It shows a 5.0 rating from 29 reviews and 19 photos.
+### The Justdial page is not confirmed as ours
 
-Why this matters: the name `It Maity Raiganj` does not match `ITMAITY`. That splits the entity signal between two names, and a citation with the wrong name is weaker than no citation for entity matching.
+A public Justdial page exists at `It Maity Raiganj`, Chanditala, under Computer Repair & Services, showing 5.0 from 29 reviews and 19 photos. The owner says there is no directory listing, so this page is **unclaimed and not confirmed as ITMAITY's**.
 
-Action: claim it, rename it to `ITMAITY`, confirm the phone, email, address and category, and keep the 19 photos. Do not create a second listing.
+What that means:
+
+- Do not claim it on the assumption that it is ours.
+- Do not rename it.
+- Do not use the 29 reviews or the 5.0 rating anywhere on the site, in a report, or in a pitch.
+- Do not treat the 19 photos as our work.
+
+If the owner later confirms it, the rule is still to claim and correct rather than recreate. If it belongs to another business with a similar name, leave it alone and create a separate, correct listing.
+
+### How to confirm ownership, if you want to
+
+1. Open the Justdial page in a normal browser and read the phone number and address shown.
+2. Compare them with `+91 99072 27112` and the Chanditala address.
+3. If they match, use Justdial's claim flow and verify by phone or business documents.
+4. If they do not match, it is not our listing. Do not claim it.
+
+Justdial blocks automated fetches, so this check has to be done by hand.
+
+### There are no directory listings to correct
+
+This is the simpler case. Start from zero:
+
+1. Google Business Profile, if none exists.
+2. Bing Places and Apple Business Connect, which mirror the Google profile.
+3. Then Sulekha, IndiaMART, TradeIndia and Justdial as new listings.
+
+For each new listing: use the exact NAP, add only real services, upload only real photos, and record the login holder in the tracker.
 
 ### No Sulekha or IndiaMART listing was found
 
-Both are worth having. IndiaMART suits the products only, not the field services. Sulekha suits the local IT services.
+That matches the owner's statement. Both are new listings, not corrections.
 
 ### itmaity.com still shows the retired contacts in Google's index
 
-Search results for the `.com` contact page still show `+91 87590 27112` and `infoitmaity@gmail.com`. That contradicts the new NAP and weakens the entity. The other agent is applying the fix; confirm it lands before starting the citation work, so a platform crawl does not pick up the old details again.
+Search results for the `.com` contact page still show `+91 87590 27112` and `infoitmaity@gmail.com`. That contradicts the new NAP and weakens the entity. The other agent is applying the fix; confirm it lands before a platform crawl picks up the old details again.
 
 ### The Google Business Profile does not surface
 
-A search for `ITMAITY Raiganj Google Maps` returns only the website. The profile exists per earlier notes, so it is probably thin, unverified or under a different name. Confirm the verification and the exact name before anything else.
-
-### The 29 Justdial reviews are a real asset
-
-They are verifiable third-party proof. Two rules:
-
-1. Do not move, copy or restate them as ITMAITY's own review count on the site without attribution.
-2. If the owner confirms the listing is theirs, the site can show a line such as `Rated 5.0 on Justdial from 29 reviews`, linked to the listing. Keep it attributed and keep the date.
-
-Do not add `AggregateRating` schema for a third-party rating. Google's review snippet guidelines do not allow self-serving reviews collected elsewhere.
+A search for `ITMAITY Raiganj Google Maps` returns only the website. Confirm whether a profile exists and is verified before creating a new one, so you do not end up with two.
 
 ### What this changes in the plan
 
-- Justdial moves from "create" to "claim and correct". It is the first fix because the listing already has proof attached.
-- Google Business Profile is the second fix because search is not finding it.
-- Sulekha and IndiaMART are new listings, lower priority than the correction.
-- The site change is one attributed line, not a reviews page.
+- Justdial moves from "claim and correct" to "verify ownership first, otherwise create new".
+- The 29 reviews are removed from the plan as an asset. Nothing on the site uses them.
+- Google Business Profile becomes the first listing, not the second.
+- Sulekha, IndiaMART and TradeIndia are new listings.
+- The site change (an attributed rating line) is dropped until a listing is confirmed and has reviews.
