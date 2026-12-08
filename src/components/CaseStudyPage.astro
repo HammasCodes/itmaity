@@ -9,6 +9,7 @@ import SectionHeading from './SectionHeading.astro';
 import CaseStudyCard from './CaseStudyCard.astro';
 import { brand } from '../data/content.ts';
 import { caseStudyImages } from '../data/caseStudyImages.ts';
+import { caseStudyServices } from '../data/caseStudyServices.ts';
 import {
   caseStudyMetaDescription,
   relatedCaseStudies,
@@ -21,6 +22,7 @@ interface Props {
 }
 
 const { study } = Astro.props;
+const relatedServices = caseStudyServices[study.slug] ?? [];
 const sector = sectorBySlug(study.sector);
 const image = study.imageSlug === null ? undefined : caseStudyImages[study.imageSlug ?? study.slug];
 const related = relatedCaseStudies(study);
@@ -246,10 +248,34 @@ const schema = {
           <p class="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-ink-muted">
             Tell us what the business needs to do. We will confirm the scope and send a written quote.
           </p>
-          <a href="/services/" class="mt-4 inline-flex min-h-6 items-center gap-2 text-sm font-medium text-accent">
-            Explore the services behind this work
-            <span aria-hidden="true">→</span>
-          </a>
+          {relatedServices.length > 0 ? (
+            <div class="mt-6">
+              <p class="font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase">Services used</p>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {relatedServices.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      class="inline-flex items-center rounded-full border border-line px-3.5 py-1.5 text-xs text-ink-muted transition-colors hover:border-accent hover:text-accent"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a href="/services/" class="inline-flex items-center rounded-full border border-line-strong px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent">
+                    All services
+                    <span class="ml-1.5" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          ) : (
+            <a href="/services/" class="mt-4 inline-flex min-h-6 items-center gap-2 text-sm font-medium text-accent">
+              Explore the services behind this work
+              <span aria-hidden="true">→</span>
+            </a>
+          )}
         </div>
         <div class="flex flex-wrap gap-3 lg:justify-end">
           <a

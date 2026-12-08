@@ -45,6 +45,8 @@ export const productsHub = {
   h1: 'Software products, supported from Raiganj.',
   intro:
     'ITMAITY builds and runs five software products for billing, pathology labs, clinics, hospitals and AI appointment booking. The full product detail lives on itmaity.com. This page is the local route: what each product does, the projects that show it, and how setup and support work from Raiganj.',
+  answer:
+    'ITMAITY builds and runs five software products from Raiganj: billing software for shops and traders, pathology lab software for diagnostic labs, clinic management for clinics and dental practices, hospital management for facilities with inpatient wards, and an AI booking agent for calls and WhatsApp. Each product is used in live work rather than a mockup. Billing covers GST invoices, barcode POS, stock and dues. The lab product covers registration, worklists, results and reports. Clinic management covers appointments, records, prescriptions and billing. Hospital management covers the bed board, admission, hour-wise bed charging and pharmacy stock. The AI booking agent offers real free slots and hands over to a person. Setup, training and support are handled locally. No prices are published here, because a quote follows the demo and the scope you actually need. The demo uses your own items, tests or appointments, so the decision is based on your own work rather than a sample.',
 };
 
 export const products: Product[] = [

@@ -10,7 +10,7 @@ import { brand } from '../data/content.ts';
 import { caseStudyBySlug } from '../data/caseStudies.ts';
 import { productBySlug } from '../data/products.ts';
 import { postBySlug } from '../data/blog.ts';
-import type { SoftwareService } from '../data/services.ts';
+import { softwareServices, type SoftwareService } from '../data/services.ts';
 
 interface Props {
   service: SoftwareService;
@@ -22,6 +22,14 @@ const pageUrl = new URL(`/services/${service.slug}/`, site).toString();
 const hubUrl = new URL('/services/', site).toString();
 const organizationId = new URL('/#organization', site).toString();
 const websiteId = new URL('/#website', site).toString();
+
+const isIndiaPage = service.slug.endsWith('-india');
+const cluster = softwareServices.filter(
+  (item) => item.slug !== service.slug && item.slug.endsWith('-india') === isIndiaPage,
+);
+// Rotate the list per page so every sibling gets inbound links, not only the first six.
+const offset = Math.max(0, softwareServices.findIndex((item) => item.slug === service.slug)) % cluster.length;
+const siblings = [...cluster.slice(offset), ...cluster.slice(0, offset)].slice(0, 6);
 
 const relatedStudies = service.caseStudies.flatMap((slug) => {
   const study = caseStudyBySlug[slug];
@@ -217,9 +225,27 @@ const schema = {
       </div>
     )}
 
-    {(relatedProducts.length > 0 || relatedPosts.length > 0 || service.fieldLinks.length > 0) && (
+    {(relatedProducts.length > 0 || relatedPosts.length > 0 || service.fieldLinks.length > 0 || siblings.length > 0) && (
       <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
         <div class="grid gap-10 lg:grid-cols-3 lg:gap-16">
+          {siblings.length > 0 && (
+            <div>
+              <p class="font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">
+                {isIndiaPage ? 'More India services' : 'More services'}
+              </p>
+              <ul class="mt-4 border-t border-line">
+                {siblings.map((item) => (
+                  <li class="border-b border-line">
+                    <a href={`/services/${item.slug}/`} class="flex items-center justify-between gap-4 py-3.5 text-sm text-ink-muted transition-colors hover:text-ink">
+                      {item.name}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {relatedProducts.length > 0 && (
             <div>
               <p class="font-mono text-[11px] tracking-[0.14em] text-ink-dim uppercase">Products</p>

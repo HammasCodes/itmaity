@@ -111,6 +111,11 @@ Before starting the next batch, confirm the `recaptcha.cloud` 307 is gone. If UR
 - [ ] https://itmaity.info/blog/digital-marketing-cost-india-guide/
 - [ ] https://itmaity.info/blog/website-development-cost-india-guide/
 
+## Batch 10: new guides (2026-12-08)
+
+- [ ] https://itmaity.info/blog/ai-automation-cost-india/
+- [ ] https://itmaity.info/blog/custom-vs-readymade-software-india/
+
 ## After each batch
 
 - Wait for the live test to finish before clicking Request indexing.

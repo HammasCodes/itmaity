@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PageFooter from '../components/PageFooter.astro';
 import AddToFavorites from '../components/AddToFavorites.astro';
+import IndiaServicesLinks from '../components/IndiaServicesLinks.astro';
 import { brand, fieldServices, mission, team, vision } from '../data/content.ts';
 
 const site = new URL('/', Astro.site ?? 'https://itmaity.info');
@@ -135,6 +136,8 @@ const schema = {
       <section class="border-t border-line py-12 md:py-16">
         <AddToFavorites />
       </section>
+
+      <IndiaServicesLinks title="Services we deliver across India" />
 
       <section class="border-t border-line py-12 md:py-16">
         <div class="flex flex-wrap items-end justify-between gap-6">

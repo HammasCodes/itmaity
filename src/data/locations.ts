@@ -26,6 +26,7 @@ export type LocationPage = {
   h1: string;
   summary: string;
   intro: string;
+  answer?: string;
   proof: LocationProof[];
   services: LocationService[];
   posts: string[];
@@ -46,6 +47,8 @@ export const locations: LocationPage[] = [
       'Field IT work in Siliguri, delivered from the Raiganj base with a written scope and a tested handover.',
     intro:
       'ITMAITY works in Siliguri from our Raiganj base. Our published field list includes a site in Siliguri, Darjeeling district, and we take on CCTV, LAN, Wi-Fi, hardware and on-site support work in the city by arrangement. Every job starts with a site survey and a written scope.',
+    answer:
+      'ITMAITY provides CCTV, LAN, Wi-Fi, computer hardware and on-site IT support in Siliguri, working from the Raiganj base. Our published field list includes a site in Siliguri, Darjeeling district, as part of a multi-location rollout. We do not publish the client name, site photos or internal details without approval. There is no office in Siliguri: the team travels for surveyed work, and the travel terms are confirmed in the written quote. Every job starts with a site survey, then a written scope that lists the cameras, data points, hardware and support included. The same team handles installation, testing and handover, so the site is not left with an unlabelled rack or a recorder nobody can operate. Software and website work for a Siliguri business is delivered by the same company, which means one point of contact for the field systems and the software behind them.',
     proof: [
       {
         title: 'Field deployment in Siliguri',
@@ -123,6 +126,8 @@ export const locations: LocationPage[] = [
       'A documented clinic website in Malda, plus clinic software, billing, lab software and field IT work by arrangement.',
     intro:
       'Our documented work in Malda is a clinic website for Dr. Rajdeep Baby Care, a child specialist practice. From Raiganj, we also take on clinic software, billing, lab software and field IT work in Malda by arrangement. We do not claim a local deployment that we cannot show.',
+    answer:
+      'ITMAITY serves clinics and businesses in Malda from the Raiganj base. Our documented work in the city is a clinic website for Dr. Rajdeep Baby Care, a child specialist practice: a public site built around the child specialist service and the parent route to contact, not a patient portal we cannot show. From Raiganj we also take on clinic management software, billing software, pathology lab software and field IT work in Malda by arrangement. We do not claim a CCTV or network deployment in Malda that we cannot evidence, so this page keeps the proof to the clinic project and lists the rest as available work. Every project starts with a written scope that states what is included, and the software work is delivered remotely with calls and screen sharing. If you run a clinic in Malda and want to compare systems, the useful first step is a demo with your own patient and billing flow.',
     proof: [
       {
         title: 'Dr. Rajdeep Baby Care',
@@ -200,6 +205,8 @@ export const locations: LocationPage[] = [
       'Field IT work in Balurghat, delivered from the Raiganj base with a written scope and a tested handover.',
     intro:
       'ITMAITY works in Balurghat from our Raiganj base. Our published field list includes a site in Balurghat, South Dinajpur, and we take on CCTV, LAN, Wi-Fi, hardware and support work in the city by arrangement. The first step is a site survey and a written scope, not a package price.',
+    answer:
+      'ITMAITY provides CCTV, LAN, Wi-Fi, computer hardware and on-site IT support in Balurghat, working from the Raiganj base. Our published field list includes a site in Balurghat, South Dinajpur, as part of a multi-location rollout. We do not publish the client name, site photos or internal details without approval. There is no office in Balurghat: the team travels for surveyed work, and the travel terms are confirmed in the written quote. The first step is a site survey, not a package price, because the camera count, the cable route and the power arrangement decide the work. After the survey we send a written scope that lists the cameras, data points, hardware and support included, then install, test and hand over. The same team supports the system afterwards, so a support call does not start from zero.',
     proof: [
       {
         title: 'Field deployment in Balurghat',

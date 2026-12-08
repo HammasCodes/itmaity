@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import PageFooter from '../../components/PageFooter.astro';
 import PageMotion from '../../components/PageMotion.astro';
+import AnswerBlock from '../../components/AnswerBlock.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import CaseStudyCard from '../../components/CaseStudyCard.astro';
 import { products, productsHub } from '../../data/products.ts';
@@ -91,7 +92,8 @@ const schema = {
           {productsHub.h1}
         </h1>
         <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,0.35fr)] lg:items-end">
-          <p class="max-w-2xl text-[1.08rem] leading-relaxed text-ink-muted">{productsHub.intro}</p>
+          {productsHub.answer && <AnswerBlock text={productsHub.answer} />}
+        <p class="max-w-2xl text-[1.08rem] leading-relaxed text-ink-muted">{productsHub.intro}</p>
           <div class="flex gap-8 lg:justify-end">
             <div>
               <p class="text-4xl leading-none font-medium tracking-[-0.04em] text-ink">{products.length}</p>

@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import PageFooter from '../../components/PageFooter.astro';
 import PageMotion from '../../components/PageMotion.astro';
+import AnswerBlock from '../../components/AnswerBlock.astro';
 import CaseStudyCard from '../../components/CaseStudyCard.astro';
 import { caseStudies, sectors, caseStudiesInSector } from '../../data/caseStudies.ts';
 
@@ -75,6 +76,7 @@ const schema = {
             describe the scope and what the public site shows. They do not invent results, ratings or
             client quotes.
           </p>
+          <AnswerBlock text="Every project on this page is a live client site, portal, application or store listing, delivered by ITMAITY from Raiganj. They cover healthcare and diagnostics, business systems, retail and commerce, and creative and service businesses. Each case study describes the scope and what the public site or system actually shows: the pages built, the workflow behind them, and the handover that lets the client team run it. They do not invent results, ratings, client quotes, traffic figures or revenue. Where a number on a live site belongs to the client, such as a rating or a download count, the case study says so rather than claiming it. Use these pages to judge the kind of work we do, then read the service page for how a project runs. If a project is close to your case, ask about the scope behind it before you compare quotes." />
           <div class="flex gap-8 lg:justify-end">
             <div>
               <p class="text-4xl leading-none font-medium tracking-[-0.04em] text-ink">{caseStudies.length}</p>

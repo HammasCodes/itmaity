@@ -42,6 +42,8 @@ export const servicesHub = {
   h1: 'Software, web and digital marketing services, built from Raiganj.',
   intro:
     'ITMAITY builds software and websites and runs digital marketing from Raiganj, and installs the field systems that keep them running. The service pages below are written for Raiganj and West Bengal searches. The national commercial work stays on itmaity.com.',
+  answer:
+    'ITMAITY provides software development, website development and digital marketing from Raiganj, West Bengal, and installs the field systems that keep them running. The software work covers custom applications, ERP and CRM, mobile apps, AI automation, cloud and security. The web work covers business, clinic, catalogue and ecommerce sites. The marketing work covers local SEO, the Google Business Profile, content, social media and ads. The field side covers CCTV, LAN and Wi-Fi, computer hardware, and on-site support with AMC. Both the local Raiganj pages and the India-focused pages are in this section, so you can start from the nearest match. Each service page lists what is included, how the work runs, and the questions to ask before you commit. If you are not sure which service you need, describe the problem and we will tell you the smallest useful step.',
 };
 
 export const softwareServices: SoftwareService[] = [
@@ -1017,7 +1019,7 @@ export const softwareServices: SoftwareService[] = [
     ],
     caseStudies: [],
     products: [],
-    posts: ['digital-marketing-cost-raiganj'],
+    posts: ['digital-marketing-cost-india-guide'],
     fieldLinks: [
       { label: 'Digital marketing services', href: '/services/digital-marketing/' },
       { label: 'Website development', href: '/services/web-development/' },
@@ -1367,7 +1369,7 @@ export const softwareServices: SoftwareService[] = [
     ],
     caseStudies: ['itmaity-hr', 'itmaity-calling'],
     products: ['ai-appointment-booking-software'],
-    posts: ['digital-marketing-cost-raiganj'],
+    posts: ['ai-automation-cost-india'],
     fieldLinks: [
       { label: 'AI and automation from Raiganj', href: '/services/ai-automation/' },
       { label: 'AI appointment booking product', href: '/products/ai-appointment-booking-software/' },

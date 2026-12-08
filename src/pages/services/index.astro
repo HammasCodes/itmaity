@@ -4,6 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import PageFooter from '../../components/PageFooter.astro';
 import PageMotion from '../../components/PageMotion.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
+import AnswerBlock from '../../components/AnswerBlock.astro';
 import { softwareServices, servicesHub } from '../../data/services.ts';
 import { fieldServices } from '../../data/content.ts';
 
@@ -75,7 +76,8 @@ const schema = {
           {servicesHub.h1}
         </h1>
         <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,0.35fr)] lg:items-end">
-          <p class="max-w-2xl text-[1.08rem] leading-relaxed text-ink-muted">{servicesHub.intro}</p>
+          {servicesHub.answer && <AnswerBlock text={servicesHub.answer} />}
+        <p class="max-w-2xl text-[1.08rem] leading-relaxed text-ink-muted">{servicesHub.intro}</p>
           <div class="flex gap-8 lg:justify-end">
             <div>
               <p class="text-4xl leading-none font-medium tracking-[-0.04em] text-ink">{softwareServices.length}</p>

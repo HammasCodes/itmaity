@@ -347,6 +347,15 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 - Lighthouse on the two new pages: 100 / 100 / 100 / 100.
 - Deployed the India build on 2026-12-07. Verified live: home, `/services/` hub, all eight India service pages, `/services/digital-marketing/`, `/blog/` and the four India guides return 200. Sitemap 78 URLs, `llms-full.txt` 200 `text/plain`, `/services/ai-development-india.md` 200 `text/markdown`, RSS 13 items. No old phone or Gmail on the live pages; `99072` present.
 
+### Internal links, answer coverage and GEO refresh (2026-12-08)
+
+- Internal linking was the biggest gap: the new India pages had 1 to 2 inbound links each. Added a rotating "More India services" block to the service template, an `IndiaServicesLinks` component on the home and about pages, and a `Services used` block on every case study driven by the new `caseStudyServices.ts`. Every India page now has at least 9 inbound internal links.
+- Answer blocks completed. All 23 case studies, all 4 sector pages and all 3 location pages now have one, as do the 5 older guides and the 4 hubs. 74 of 78 pages carry an in-range block (130-180 words); only Home, About, Contact and Privacy do not, by design.
+- Added two guides: `/blog/ai-automation-cost-india/` and `/blog/custom-vs-readymade-software-india/`. Both are in the sitemap, `llms.txt` and `llms-full.txt`.
+- Sitemap 80 URLs, RSS 15 items, markdown endpoints 66, `llms-full.txt` 221,626 bytes.
+- Re-verified live: `Google-InspectionTool`, `OAI-SearchBot`, `GPTBot`, `PerplexityBot` and `Claude-SearchBot` all return 200 against `/services/ai-development-india/`.
+- Lighthouse on a case study, a new guide, an India service page and a second case study: 100 across all four categories.
+
 ## Next
 
 - Submit the live 62-URL sitemap to GSC and Bing; request indexing for the hubs, the three strongest case studies and the six guides.
