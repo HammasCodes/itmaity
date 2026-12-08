@@ -144,14 +144,9 @@ Still open: `SEO cost per month in India` is a strong commercial query. The Indi
 
 ## Next content queue, in order
 
-1. `how to choose a CCTV camera` guide.
-2. `LAN cabling cost per point in India` guide.
-3. `ERP and CRM software price in India` guide.
-4. `SEO cost in India` page with the monthly factors.
-5. `website maintenance cost` guide.
-6. `GST billing software for a retail shop` guide.
+Nothing queued. The five built guides covered the topics that had a real source. The three without a source were skipped by the owner on 2026-12-08.
 
-Each needs: one intent, a unique title under 60 characters, a description under 160, an answer block of 134-167 words, 5 FAQs, and internal links back to the matching service or product page.
+Any future page still needs: one intent, a unique title under 60 characters, a description under 160, an answer block of 134-167 words, 5 FAQs, and internal links back to the matching service or product page. And a source that is not invented.
 
 ## Source check against itmaity.com, 2026-12-08
 
@@ -166,7 +161,11 @@ Before writing the queue, each topic was checked against the `.com` site for exi
 | LAN cabling cost per point | **No** | `.com` lists LAN and network setup as a service but has no cost detail and no guide. Not built. |
 | ERP and CRM software price | **No** | `.com` describes ERP and CRM as capabilities but publishes no price material. Not built. |
 
-Three of the six topics have no `.com` source. They need either a decision to write from `.info`'s own field experience, or they wait.
+Three of the six topics have no `.com` source.
+
+**Decision, 2026-12-08: skip them.** The owner chose to skip `how to choose a CCTV camera`, `LAN cabling cost per point` and `ERP and CRM software price`. Do not build these three, and do not raise them again. They are recorded here only so the research is complete.
+
+The reason is worth keeping in plain sight: writing them without a source would mean inventing the cost factors, and that breaks the rule this site runs on.
 
 ## Built on 2026-12-08
 
