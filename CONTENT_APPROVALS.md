@@ -70,6 +70,14 @@ What to send for a location page:
 | DailyFreshNow | Google Play listing | Pending | No | No | No | 10+ downloads is a store fact, not an ITMAITY result |
 | Bahala Lottery | Google Play listing | Pending | No | No | No | 100+ downloads is a store fact, not an ITMAITY result |
 
+## Third-party ratings and listings
+
+A rating collected on another platform belongs to that platform. It can be shown on the site only with attribution and a link, and only after the owner confirms the listing is theirs.
+
+| Platform | What it shows | Owner confirmed | Can show on site | Notes |
+|---|---|---|---|---|
+| Justdial | 5.0 from 29 reviews, 19 photos, listed as `It Maity Raiganj` | Pending | No | Confirm ownership and the current review count before using. Show as `Rated 5.0 on Justdial from 29 reviews` with the listing link. Do not add `AggregateRating` schema. |
+
 ## What to collect from the owner or client
 
 - The exact approved client name and spelling.

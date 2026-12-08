@@ -356,6 +356,17 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 - Re-verified live: `Google-InspectionTool`, `OAI-SearchBot`, `GPTBot`, `PerplexityBot` and `Claude-SearchBot` all return 200 against `/services/ai-development-india/`.
 - Lighthouse on a case study, a new guide, an India service page and a second case study: 100 across all four categories.
 
+### Local authority sprint started (2026-12-08)
+
+- Audit of public listings: a Justdial listing already exists as `It Maity Raiganj` in Chanditala, Computer Repair & Services, 5.0 from 29 reviews with 19 photos. The name does not match `ITMAITY`, so it needs claiming and renaming, not recreating.
+- No Sulekha or IndiaMART listing found. Both are new.
+- The Google Business Profile does not surface for `ITMAITY Raiganj Google Maps`, so verification and name need confirming first.
+- itmaity.com still shows the retired phone and Gmail in Google's index on `/contact/` and `/`, which is a live NAP conflict. The other agent is applying the fix.
+- Added `LOCAL_AUTHORITY_TRACKER.md` with one row per platform, NAP verification, weekly numbers and a private review log.
+- `LOCAL_SEO.md` now carries the exact 15 service descriptions, 10 seeded Q&A answers and a 12-week post plan.
+- `CONTENT_APPROVALS.md` has a third-party ratings table with the Justdial rating pending owner confirmation. No schema change, no reviews page.
+- Owner actions in order: deploy the pending build, confirm the Justdial listing, fix Justdial and GBP, then the social bios, then Sulekha and IndiaMART.
+
 ## Next
 
 - Submit the live 62-URL sitemap to GSC and Bing; request indexing for the hubs, the three strongest case studies and the six guides.

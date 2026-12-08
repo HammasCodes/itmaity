@@ -51,23 +51,25 @@ Rules:
 
 ### Services and products
 
-Add each as a service with a short, plain description. No prices.
+Add each as a service with a short, plain description. No prices. Use these exact strings.
 
-- CCTV installation
-- CCTV repair and maintenance
-- CCTV AMC
-- LAN and structured cabling
-- Wi-Fi setup for offices
-- Computer repair
-- Laptop repair
-- Printer and scanner setup
-- Billing software setup
-- Pathology lab software
-- Clinic management software
-- Hospital management software
-- AI appointment booking
-- Website development
-- Custom software development
+| Service | Description for the profile |
+|---|---|
+| CCTV installation | Camera planning, installation, recording setup and mobile viewing for shops, offices and institutions in Raiganj. |
+| CCTV repair and maintenance | Fault finding, recorder checks, storage and camera replacement for existing systems. |
+| CCTV AMC | Scheduled checks, cleaning, recording verification and a named support route. |
+| LAN and structured cabling | Data points, cable routes, switches and labelled handover for an office. |
+| Wi-Fi setup for offices | Access point placement, coverage testing and a separate guest network where needed. |
+| Computer repair | Desktop diagnostics, repair and upgrades. |
+| Laptop repair | Laptop diagnostics, repair, storage and memory upgrades. |
+| Printer and scanner setup | Installation, driver setup and network printing for the office. |
+| Billing software setup | GST billing, barcode POS, stock, dues and counter training. |
+| Pathology lab software | Registration, worklists, results, reports and home collection. |
+| Clinic management software | Appointments, patient records, prescriptions and billing. |
+| Hospital management software | Bed board, admission, hour-wise bed billing and pharmacy stock. |
+| AI appointment booking | AI reception for patient calls and WhatsApp, with human handover. |
+| Website development | Business, clinic, catalogue and ecommerce websites built for fast phones. |
+| Custom software development | Custom applications, ERP and CRM built around the working day. |
 
 Products, with the itmaity.com link where one exists:
 
@@ -100,25 +102,58 @@ Replace the cover photo seasonally, not weekly. Add 2 to 4 photos a month if the
 
 ### Posts
 
-One post a week is enough. Rotate:
+One post a week is enough. Rotate the four types. Twelve ready topics:
 
-1. A completed job, with the client's permission and no private data.
-2. A guide from the blog, linked to the `.md` or HTML page.
-3. A product update from itmaity.com.
-4. A seasonal maintenance reminder, such as pre-monsoon CCTV checks.
+| Week | Type | Post |
+|---|---|---|
+| 1 | Job | A CCTV installation in Raiganj: what the survey changed about the camera plan. Link `/cctv-installation-raiganj/`. |
+| 2 | Guide | How many CCTV cameras a shop actually needs. Link `/blog/how-many-cctv-cameras-shop-office/`. |
+| 3 | Product | Billing software for a shop counter: GST invoice, barcode billing and dues in one screen. Link `/products/billing-software/`. |
+| 4 | Seasonal | Pre-monsoon CCTV checks: lens cleaning, recorder storage and cable joints. Link `/it-support-amc-raiganj/`. |
+| 5 | Job | An office LAN and Wi-Fi job: what the cable route and access point placement changed. Link `/network-installation-raiganj/`. |
+| 6 | Guide | What a CCTV installation quote should list. Link `/blog/cctv-installation-cost-raiganj/`. |
+| 7 | Product | Pathology lab software: registration to report without a second register. Link `/products/pathology-lab-software/`. |
+| 8 | Seasonal | Before the exam season: computer and printer checks for coaching centres. Link `/computer-hardware-raiganj/`. |
+| 9 | Job | A clinic website project: what the practice needed on a phone. Link `/case-studies/dr-rajdeep-baby-care/`. |
+| 10 | Guide | What an AMC should cover, and what it should not. Link `/blog/amc-cctv-office-networks/`. |
+| 11 | Product | Clinic management: appointments, records and billing in one login. Link `/products/clinic-management-software/`. |
+| 12 | Seasonal | Year-end stock and hardware check for shops. Link `/computer-hardware-raiganj/`. |
+
+Every post must be true and must not include a client name, photo or figure without permission. No prices, no "best" claims.
 
 ### Q&A
 
-Seed the questions the team already hears. Answer them in the owner's voice.
+Seed the questions the team already hears. Answer them in the owner's voice. Use these exact answers.
 
-- Do you install CCTV in Raiganj?
-- Do you repair CCTV cameras or only install new ones?
-- Do you provide CCTV AMC?
-- Do you do LAN cabling for offices?
-- Do you sell billing software for shops?
-- Do you support pathology lab software?
-- Do you visit nearby towns?
-- How do I get a quote?
+**Do you install CCTV in Raiganj?**
+Yes. We survey the site, agree the camera positions and recording, and install in Raiganj and nearby areas. The written quote lists the cameras, cable route, recorder and handover.
+
+**Do you repair CCTV cameras or only install new ones?**
+Both. We repair and maintain systems we installed and systems installed by others, subject to the recorder and camera being serviceable.
+
+**Do you provide CCTV AMC?**
+Yes. The AMC lists the cameras and recorder covered, the checks, the visit frequency and what is chargeable.
+
+**Do you do LAN cabling for offices?**
+Yes. We plan the data points, cable routes and switch location, then label and test every run at handover.
+
+**Do you sell billing software for shops?**
+Yes. ITMAITY Billing Software handles GST invoices, barcode billing, stock, dues and WhatsApp receipts. We set it up and train the counter staff.
+
+**Do you support pathology lab software?**
+Yes. ITMAITY Pathology Lab Software covers registration, worklists, results, pathologist authorisation and reports.
+
+**Do you visit nearby towns?**
+We work in Raiganj and travel for surveyed work in North Bengal, including Siliguri, Malda and Balurghat. Travel terms are confirmed in the written quote.
+
+**How do I get a quote?**
+Call or WhatsApp +91 99072 27112, or use the contact page. We ask a few questions, then send a written scope and quote.
+
+**Do you build websites as well as install CCTV?**
+Yes. The same company builds business, clinic and ecommerce websites and custom software, so one team can cover the field system and the software.
+
+**What areas do you cover?**
+Raiganj and Uttar Dinajpur first, then North Bengal by arrangement. We do not claim an office outside Raiganj.
 
 ### Messaging
 
@@ -213,3 +248,43 @@ Search the platform for `ITMAITY` and the phone number first. If a listing alrea
 - No stock photos presented as completed work.
 - No duplicate listings.
 - No prices or offers that the team cannot honour.
+
+## 7. Audit findings, 2026-12-08
+
+Recorded from public search on 2026-12-08. Live status per platform is in `LOCAL_AUTHORITY_TRACKER.md`.
+
+### Justdial listing exists under the wrong name
+
+There is already a Justdial listing at `It Maity Raiganj`, Chanditala, under Computer Repair & Services. It shows a 5.0 rating from 29 reviews and 19 photos.
+
+Why this matters: the name `It Maity Raiganj` does not match `ITMAITY`. That splits the entity signal between two names, and a citation with the wrong name is weaker than no citation for entity matching.
+
+Action: claim it, rename it to `ITMAITY`, confirm the phone, email, address and category, and keep the 19 photos. Do not create a second listing.
+
+### No Sulekha or IndiaMART listing was found
+
+Both are worth having. IndiaMART suits the products only, not the field services. Sulekha suits the local IT services.
+
+### itmaity.com still shows the retired contacts in Google's index
+
+Search results for the `.com` contact page still show `+91 87590 27112` and `infoitmaity@gmail.com`. That contradicts the new NAP and weakens the entity. The other agent is applying the fix; confirm it lands before starting the citation work, so a platform crawl does not pick up the old details again.
+
+### The Google Business Profile does not surface
+
+A search for `ITMAITY Raiganj Google Maps` returns only the website. The profile exists per earlier notes, so it is probably thin, unverified or under a different name. Confirm the verification and the exact name before anything else.
+
+### The 29 Justdial reviews are a real asset
+
+They are verifiable third-party proof. Two rules:
+
+1. Do not move, copy or restate them as ITMAITY's own review count on the site without attribution.
+2. If the owner confirms the listing is theirs, the site can show a line such as `Rated 5.0 on Justdial from 29 reviews`, linked to the listing. Keep it attributed and keep the date.
+
+Do not add `AggregateRating` schema for a third-party rating. Google's review snippet guidelines do not allow self-serving reviews collected elsewhere.
+
+### What this changes in the plan
+
+- Justdial moves from "create" to "claim and correct". It is the first fix because the listing already has proof attached.
+- Google Business Profile is the second fix because search is not finding it.
+- Sulekha and IndiaMART are new listings, lower priority than the correction.
+- The site change is one attributed line, not a reviews page.
