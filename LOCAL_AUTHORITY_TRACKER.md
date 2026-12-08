@@ -2,6 +2,8 @@
 
 One row per platform. Update this file, not a memory. A listing is only "consistent" when all five NAP fields match the source of truth in `LOCAL_SEO.md`.
 
+Ready-to-paste copy for every platform is in `LISTING_COPY_KIT.md`.
+
 Last updated: 2026-12-08
 
 ## NAP source of truth

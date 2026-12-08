@@ -253,7 +253,7 @@ Search the platform for `ITMAITY` and the phone number first. If a listing alrea
 
 Recorded from public search on 2026-12-08, then corrected by the owner: **the company has no directory listing.**
 
-Live status per platform is in `LOCAL_AUTHORITY_TRACKER.md`.
+Ready-to-paste copy for every platform is in `LISTING_COPY_KIT.md`. Live status per platform is in `LOCAL_AUTHORITY_TRACKER.md`.
 
 ### The Justdial page is not confirmed as ours
 
