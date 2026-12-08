@@ -127,6 +127,11 @@ export const products: Product[] = [
         answer:
           'Send a few products you sell on WhatsApp. We show the invoice, stock and profit report with your kind of items, then confirm the scope and a written quote.',
       },
+      {
+        question: 'How much does billing software cost?',
+        answer:
+          'The price depends on the number of counters, the users, the item count, the hardware, the data to import and the support plan. A single-counter shop and a multi-counter store with barcode billing are different scopes. We send a written quote after the demo, and we do not publish a fixed price because it would hide those items.',
+      },
     ],
   },
   {
@@ -211,6 +216,11 @@ export const products: Product[] = [
         answer:
           'The product uses role-based access and encrypted connections, with cloud backup. The exact setup and access rules are confirmed during onboarding and in the written scope.',
       },
+      {
+        question: 'How much does pathology lab software cost?',
+        answer:
+          'The price depends on the number of users, the test catalogue, the report formats, the sample and worklist workflow, the data to import and the support plan. A single-collection lab and a multi-centre lab with home collection are different scopes. We quote after the demo, against a written scope.',
+      },
     ],
   },
   {
@@ -287,6 +297,11 @@ export const products: Product[] = [
         question: 'How do we start?',
         answer:
           'Ask for a demo with your appointment and billing flow. We confirm the users, the modules and the setup, then send a written quote before anything starts.',
+      },
+      {
+        question: 'How much does clinic management software cost?',
+        answer:
+          'The price depends on the number of doctors and counters, the modules, the appointment rules, the data to import and the support plan. A single-doctor clinic and a multi-specialty practice are different scopes. The written quote follows the demo, so it reflects the workflow you actually run.',
       },
     ],
   },
@@ -365,6 +380,11 @@ export const products: Product[] = [
         answer:
           'The deployment depends on the hospital, the network and the data rules. We confirm the hosting and access model in the written scope before setup.',
       },
+      {
+        question: 'How much does hospital management software cost?',
+        answer:
+          'The price depends on the number of beds, the wards, the users, the modules, the pharmacy setup and the data to import. A small nursing home and a multi-specialty hospital are different scopes. We send a written quote after the demo, and the deployment choice is part of that scope.',
+      },
     ],
   },
   {
@@ -437,6 +457,11 @@ export const products: Product[] = [
         question: 'How do we train it on our slots?',
         answer:
           'We start with your real appointment rules and a set of sample calls or chats. The demo shows how the agent handles them before you commit.',
+      },
+      {
+        question: 'How much does AI appointment booking cost?',
+        answer:
+          'The price depends on the channels, the call volume, the appointment rules, the integrations with your practice software and the handover setup. A single clinic and a multi-branch practice are different scopes. We quote after the demo, against the flow you actually run, and any telephony or messaging costs stay separate.',
       },
     ],
   },

@@ -408,7 +408,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'Maintenance and updates',
         paragraphs: [
           'A website needs updates, backups, security checks and small content changes. Maintenance can be a monthly plan or a call-out arrangement. It should be separate from the build so it can be compared.',
-          'Ask what a content change costs, how backups are kept and who is called if the site goes down. A launch without a support route is only half the project.',
+          'Ask what a content change costs, how backups are kept and who is called if the site goes down. A launch without a support route is only half the project. Website maintenance is usually a monthly or yearly cost, and the figure depends on the platform, the update routine and how often the content changes.',
         ],
       },
     ],
@@ -510,6 +510,13 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           'Google Ads and Meta Ads have two costs: the ad spend and the management. The spend goes to the platform, the management covers the setup, the targeting, the creative and the review.',
           'A campaign should start only when the offer, the landing page and the tracking are ready. Otherwise the budget buys clicks that cannot be followed to an enquiry.',
+        ],
+      },
+      {
+        heading: 'What SEO and Google Ads cost per month',
+        paragraphs: [
+          'SEO is usually a monthly scope rather than a one-time payment, because the work continues: technical checks, new pages, content and reporting. The monthly figure depends on the size of the site, the competition for the keywords, how much content is needed and whether local SEO is included.',
+          'Google Ads has a cost per click and a monthly budget, and both are set by the auction, the keyword and the competition. A small local campaign and a national one are not comparable. Ask for the management fee and the expected spend separately, because a single figure hides which part is the agency and which part is Google.',
         ],
       },
     ],
@@ -1016,6 +1023,13 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           'A CCTV system needs cleaning, checking and storage management. Lenses collect dust, cables move, storage fills and recordings fail quietly. Maintenance can be a visit schedule, an AMC or a call-out arrangement.',
           'Keep maintenance separate when you compare quotes. A low installation price with no maintenance plan is not the same as a slightly higher price with two checks a year and a named support route.',
+        ],
+      },
+      {
+        heading: 'The per-camera figure and the storage calculator',
+        paragraphs: [
+          'Owners often ask for a per-camera price. It only means something once the camera type, the recorder channels, the cable run and the retention days are fixed. A dome camera and an IP camera do not cost the same, and on a difficult site the cable can cost more than the camera.',
+          'Storage is the other variable. The recorder drive is sized from the number of cameras, the resolution and the days you want to keep. A calculator gives an estimate, not a guarantee, because the bitrate and the scene both change the result. We size the drive from the actual camera settings and the retention you ask for.',
         ],
       },
       {

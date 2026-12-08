@@ -367,6 +367,21 @@ Home measured 99 on the first post-link run and 100 on a later run after the typ
 - `CONTENT_APPROVALS.md` marks the Justdial rating as unusable: no owner confirmation, no schema, no site line.
 - Revised order of work: create the Google Business Profile first if none exists, then Bing Places and Apple Business Connect, then Sulekha, IndiaMART, TradeIndia and Justdial as new listings. Verify the Justdial page by phone and address before touching it.
 
+### On-page and keyword research pass two (2026-12-08)
+
+- Harvested 66 seed terms through Google India autocomplete. The phrases are recorded in `KEYWORD_RESEARCH_2026-12-08.md`. No volume figures are invented.
+- Main finding: price intent dominates. Cost, price, charges, per camera, per point, per month and calculator appeared in almost every cluster. A second finding: autocomplete is city-biased by the query location, so it is not evidence of where demand is.
+- On-page changes made from the research:
+  - `/cctv-installation-raiganj/`: title now carries `Shop, Office, Home`; 4 new FAQs (buying cameras in Raiganj, per-camera cost, AMC charges, shop mobile viewing). 9 FAQs total.
+  - `/network-installation-raiganj/`: 3 new FAQs (LAN cost per point, office Wi-Fi setup, adding points to an existing network). 8 total.
+  - `/it-support-amc-raiganj/`: 3 new FAQs (AMC calculation, CCTV-only AMC, AMC versus call-outs). 8 total.
+  - All five product pages gained a price-factor FAQ.
+  - CCTV cost guide gained a per-camera and storage-calculator section.
+  - Website cost guide gained a maintenance cost sentence.
+  - Digital marketing cost guide gained a monthly SEO and Google Ads cost section.
+- Next content queue: choosing a CCTV camera, LAN cost per point, ERP and CRM price, SEO cost in India, website maintenance cost, GST billing for a retail shop.
+- Verified: `astro check` 0 errors, build 80 pages, sitemap 80, markdown 66, RSS 15. Lighthouse 100 on the CCTV page, the AMC page and the CCTV cost guide; billing measured 100 on two re-runs after one 96 from run variance.
+
 ## Next
 
 - Submit the live 62-URL sitemap to GSC and Bing; request indexing for the hubs, the three strongest case studies and the six guides.

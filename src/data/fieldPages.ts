@@ -31,9 +31,9 @@ export type FieldPage = {
 export const fieldPages: FieldPage[] = [
   {
     slug: 'cctv-installation-raiganj',
-    title: 'CCTV Installation in Raiganj | Cameras and AMC | ITMAITY',
+    title: 'CCTV Installation in Raiganj | Shop, Office, Home | ITMAITY',
     description:
-      'CCTV installation in Raiganj for shops, offices and homes. Camera planning, cabling, recording, mobile viewing and maintenance by ITMAITY.',
+      'CCTV installation in Raiganj for shops, offices and homes. Camera supply, cabling, recording, mobile viewing, AMC and repair by ITMAITY.',
     eyebrow: 'CCTV installation',
     h1: 'CCTV installation in Raiganj.',
     intro:
@@ -107,6 +107,26 @@ export const fieldPages: FieldPage[] = [
         question: 'Do you install CCTV outside Raiganj?',
         answer:
           'We take field work across North Bengal and at project sites in other states. Travel and site requirements are agreed in the written quote.',
+      },
+      {
+        question: 'Where can I buy CCTV cameras in Raiganj?',
+        answer:
+          'ITMAITY supplies the cameras and the recorder as part of the installation, so the hardware, the cabling and the configuration come from one team. We do not sell loose cameras without fitting, because an unconfigured recorder and an unlabelled channel are the usual cause of a system nobody can use.',
+      },
+      {
+        question: 'What does CCTV installation cost per camera?',
+        answer:
+          'A per-camera figure only makes sense once the camera type, the recorder channels, the cable length and the storage days are known. A dome camera and an IP camera do not cost the same, and the cable run can cost more than the camera. We quote the whole system, then show the per-camera figure inside it so you can compare.',
+      },
+      {
+        question: 'How are CCTV AMC charges calculated?',
+        answer:
+          'The AMC depends on the number of cameras, the recorder, the number of visits a year and whether the site needs a same-day response. We list the assets covered, the checks, the visit frequency and what is chargeable, so the annual figure matches a written scope rather than a verbal promise.',
+      },
+      {
+        question: 'Do you install CCTV for a shop with mobile viewing?',
+        answer:
+          'Yes. A shop system usually covers the entry, the counter and the stock or cash area, with mobile viewing on the owner phone. We set up the channels, label them and show you how to check live view and playback before handover.',
       },
     ],
     related: [
@@ -188,6 +208,21 @@ export const fieldPages: FieldPage[] = [
         question: 'Do you support the network after installation?',
         answer:
           'Yes. We offer on-site support and maintenance for the systems we install. The scope and response process are agreed in writing.',
+      },
+      {
+        question: 'What does LAN cabling cost per point?',
+        answer:
+          'A per-point figure depends on the cable run, the wall or ceiling route, the switch and the termination work. A run above a false ceiling and a run through concrete are not the same job. We survey the route, count the points and quote the run, so the per-point figure is real rather than an estimate.',
+      },
+      {
+        question: 'Do you set up office Wi-Fi as well as cabling?',
+        answer:
+          'Yes. We place the access points from the floor plan, test the coverage at the desks that matter and separate the guest network where the office needs it. A cabling job without a coverage test usually ends with a dead corner.',
+      },
+      {
+        question: 'Can you add data points to an existing network?',
+        answer:
+          'Yes, where the existing switch has spare ports and the cable route allows it. We check the current setup first and tell you if a switch or a run needs replacing before adding points.',
       },
     ],
     related: [
@@ -350,6 +385,21 @@ export const fieldPages: FieldPage[] = [
         question: 'Do you maintain CCTV and networks together?',
         answer:
           'Yes. CCTV, network and computer systems often fail together, so one maintenance scope for the site is usually simpler than three separate vendors.',
+      },
+      {
+        question: 'How are AMC charges calculated?',
+        answer:
+          'The annual figure depends on the number of assets, the mix of CCTV, network and computers, the number of scheduled visits and the response time you need. We list the assets and the checks first, then quote against that list. A per-device figure without the asset list is not comparable.',
+      },
+      {
+        question: 'Do you offer AMC for CCTV only?',
+        answer:
+          'Yes, where the site only needs the cameras and recorder covered. We inspect the system first, record what is serviceable, and state plainly what we will not cover, such as a recorder that is already failing.',
+      },
+      {
+        question: 'Is AMC cheaper than paying per visit?',
+        answer:
+          'It depends on how often the site needs attention. A site with cameras, a network and several computers usually spends less on a planned AMC than on repeated call-outs, because the preventive checks catch the small failures first. We will say so if a site does not need the plan.',
       },
     ],
     related: [
