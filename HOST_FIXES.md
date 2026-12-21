@@ -32,6 +32,20 @@ Expected output starts with `<?xml`. A spinner means the block is still active.
 
 This is site-wide, not a sitemap problem. While the challenge is active, Googlebot cannot crawl any page on itmaity.info, which pauses indexing for the whole domain. Fix the WAF before any other SEO work.
 
+### Why itmaity.com is not affected
+
+Checked on 2026-12-21 with the Googlebot user agent:
+
+| Site | Resolves to | Googlebot receives |
+|---|---|---|
+| itmaity.com | 160.153.0.37 (GoDaddy, behind Cloudflare) | The full 981 KB page. No spinner. |
+| aartisteelfurniture.com | 65.21.215.19 (s6519) | The spinner page. |
+| itmaity.info | 65.21.215.19 (s6519) | The spinner page. |
+
+So the challenge is not specific to itmaity.info. It is the host bot-check on the s6519 cPanel account, and it hits every site pointed directly at 65.21.215.19. itmaity.com escapes only because it moved to GoDaddy with Cloudflare in front.
+
+aartisteelfurniture.com is affected too. Check its Search Console; it will likely show the same crawl failure.
+
 This is the runbook for the two server-side blockers. Both need the cPanel or Search Console login, so the commands are ready but not executed here.
 
 ## 1. The 307 captcha block (Malware.Expert ModSecurity)
