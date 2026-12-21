@@ -4,6 +4,16 @@ Site: https://itmaity.info
 Started: 2026-12-03
 Owner: ITMAITY. All changes verified locally and by build output before deploy.
 
+## Indexing audit, 2026-12-21 (Search Console API)
+
+Full audit of all 83 sitemap URLs through the API:
+
+- 80 indexed, "Submitted and indexed", all passing with Breadcrumbs rich results.
+- India cluster (8 services, 12 guides): all indexed, crawled 2026-12-10.
+- Only 2 URLs unknown to Google: `/sectors/services/` and `/products/hospital-management-software/`. Action: URL Inspection, live test, then Request indexing.
+- Sitemap record `sitemap.php` is pending since the 06:55 submission; Google retries for a few days. Do not resubmit. Monitor via `mcporter call gsc.get_sitemap_details site_url=sc-domain:itmaity.info sitemap_url=https://itmaity.info/sitemap.php`.
+- Home page: 81 impressions, 2 clicks, position 7.1 over 28 days. The diagnosis for the historic "Couldn't fetch" status is crawl demand on a new property, per Google's documentation and John Mueller (October 2026). No ticket, no server change involved.
+
 ## Decisions taken 2026-12-03
 
 - **Domain role**: .info keeps the full service menu but targets local and field-work demand (Raiganj, Uttar Dinajpur, North Bengal, hardware, networking, CCTV). itmaity.com stays the national commercial site. This is the agreed split to avoid doorway and cannibalisation risk. The owner asked for "everything just like itmaity.com"; the professional split above was chosen because identical national keywords are the highest-risk option.
