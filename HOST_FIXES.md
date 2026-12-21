@@ -16,7 +16,15 @@ This is why Search Console shows `Couldn't fetch` and `Type: Unknown` for the si
 ### Fix, in order
 
 1. cPanel > Security > ModSecurity: check the toggle for itmaity.info. If it is ON, turn it OFF, like on 2026-12-07.
-2. If the spinner persists while the toggle is OFF, the block is coming from a new WAF layer, not ModSecurity. The stack change to nginx means the host may have moved the account. Raise a ticket in these words: the bot-check interstitial (`One moment, please...`) is served to Googlebot and Google-InspectionTool for itmaity.info; please disable the bot-check for this domain or allowlist verified bots and Google's published IP ranges. Do not disable it server-wide.
+2. If the spinner persists while the toggle is OFF, the block is coming from a new WAF layer, not ModSecurity. The stack change to nginx means the host may have moved the account. Raise a ticket in these words:
+
+> itmaity.info is a fully static website: no PHP, no login, no database, no admin panel, and no form handler. The contact method is a mailto link. There is nothing on this domain for a web attack to target, so the bot-check provides no security benefit here.
+>
+> At the same time the bot-check interstitial ("One moment, please...") is being served to Googlebot and Google-InspectionTool for itmaity.info, returning HTTP 200 with an HTML spinner instead of the real content. Googlebot is therefore unable to crawl the site, and Search Console reports "Couldn't fetch" for the sitemap.
+>
+> Please disable the bot-check for itmaity.info only, or allowlist verified bots and Google's published IP ranges for this domain. Do not disable it server-wide, and note that other domains on this account, which do run PHP, can keep their protection.
+
+The static-site point matters because it is the reason the host can approve this without risk. A shared server runs PHP for other domains on the same account, which is why the bot-check exists as a default; this domain simply does not use it.
 3. Verify with the curl below. The sitemap must return `<?xml` to the Googlebot user agent.
 4. Only then, in Search Console: remove the stale sitemap row, submit `sitemap.xml` once, and wait 24 to 48 hours. Do not resubmit repeatedly; each attempt adds another stale row.
 
