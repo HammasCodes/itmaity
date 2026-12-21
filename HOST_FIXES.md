@@ -1,5 +1,37 @@
 # Host and Search Console fixes
 
+## 0. Site-wide bot challenge, 2026-12-21
+
+The bot-protection interstitial is back, and it is now blocking **every URL**, not only the sitemap.
+
+Evidence, checked live on 2026-12-21:
+
+- `https://itmaity.info/sitemap.xml` returns `HTTP 200` with `Content-Type: text/html` and a 12 KB spinner page titled `One moment, please...`. It is not XML.
+- The same spinner is returned to Googlebot and Google-InspectionTool user agents. Both get HTML, not the XML.
+- Home, robots.txt, llms.txt, the blog and every service page return the same spinner.
+- The response header is `Server: nginx/1.31.9` with a strict per-request CSP. The host stack changed: it was LiteSpeed before.
+
+This is why Search Console shows `Couldn't fetch` and `Type: Unknown` for the sitemap. Google fetches an HTML challenge instead of XML. The sitemap file itself is fine: 83 URLs, well-formed, single urlset.
+
+### Fix, in order
+
+1. cPanel > Security > ModSecurity: check the toggle for itmaity.info. If it is ON, turn it OFF, like on 2026-12-07.
+2. If the spinner persists while the toggle is OFF, the block is coming from a new WAF layer, not ModSecurity. The stack change to nginx means the host may have moved the account. Raise a ticket in these words: the bot-check interstitial (`One moment, please...`) is served to Googlebot and Google-InspectionTool for itmaity.info; please disable the bot-check for this domain or allowlist verified bots and Google's published IP ranges. Do not disable it server-wide.
+3. Verify with the curl below. The sitemap must return `<?xml` to the Googlebot user agent.
+4. Only then, in Search Console: remove the stale sitemap row, submit `sitemap.xml` once, and wait 24 to 48 hours. Do not resubmit repeatedly; each attempt adds another stale row.
+
+### Verify
+
+```bash
+curl -s -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" https://itmaity.info/sitemap.xml | head -c 60
+```
+
+Expected output starts with `<?xml`. A spinner means the block is still active.
+
+### Urgency
+
+This is site-wide, not a sitemap problem. While the challenge is active, Googlebot cannot crawl any page on itmaity.info, which pauses indexing for the whole domain. Fix the WAF before any other SEO work.
+
 This is the runbook for the two server-side blockers. Both need the cPanel or Search Console login, so the commands are ready but not executed here.
 
 ## 1. The 307 captcha block (Malware.Expert ModSecurity)
