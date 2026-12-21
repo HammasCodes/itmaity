@@ -65,9 +65,27 @@ So the challenge is not specific to itmaity.info. It is the host bot-check on th
 
 aartisteelfurniture.com is affected too. Check its Search Console; it will likely show the same crawl failure.
 
-### Definitive evidence, 2026-12-21: the block is at the front proxy, not the site
+### Final diagnosis, 2026-12-21: crawl demand, confirmed with the Search Console API
 
-The sitemap is now served through PHP (`sitemap.php`, matching the aartisteelfurniture.com mechanism). Comparing the same URL from inside the server and from outside settles where the block lives:
+The Search Console API was queried directly for all three properties on the same server (65.21.215.19, same nameservers ns1/ns2.dnspark.in, same robots.txt structure):
+
+- aartisteelfurniture.com/sitemap.xml: submitted 2026-12-16 07:45, **last_downloaded 2026-12-21 06:44 (today)**, Valid, 53 URLs, 0 indexed of them.
+- shritijewellers.com/sitemap.xml: last_downloaded 2026-12-15, Valid, 49 URLs.
+- itmaity.info/sitemap.php: submitted 2026-12-21 06:55, status **pending**, last_downloaded null, retries in progress.
+
+Page-level data for itmaity.info:
+
+- Home page: Submitted and indexed, last crawled 2026-12-11, 81 impressions and 2 clicks in 28 days, average position 7.1.
+- services/mobile-apps-india: Submitted and indexed, last crawled 2026-12-10, Breadcrumbs rich result passing.
+- Many blog, case-study and service pages showing impressions in search.
+
+Conclusion: nothing technical is broken. DNS resolves identically through Google's own resolver, robots.txt allows Googlebot, the sitemap file is complete valid XML served with the right content type and reachable from external networks, and Google's fetcher demonstrably works on this server (it re-read the aartisteelfurniture.com sitemap hours earlier). The failure matches the two causes Google documents and John Mueller confirmed in October 2026 for technically perfect sitemaps: host load and, chiefly for a new property, crawl demand. Google deprioritizes the sitemap fetch for a three-week-old site with a small indexed footprint while it happily re-reads the older, larger sites on the same server. No ticket can change this; more crawl activity and more indexed pages do.
+
+Actions: leave the pending sitemap.php row alone (Google retries for a few days after submission), never resubmit more rows, request indexing for the unindexed pages to raise crawl activity, and watch the row through the API rather than the UI.
+
+### Historical note: the front-proxy theory
+
+The sitemap is now served through PHP (`sitemap.php`, matching the aartisteelfurniture.com mechanism). Comparing the same URL from inside the server and from outside settles where the challenge lives:
 
 From the cPanel terminal (bypasses the front layer):
 
