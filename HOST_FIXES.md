@@ -65,11 +65,40 @@ So the challenge is not specific to itmaity.info. It is the host bot-check on th
 
 aartisteelfurniture.com is affected too. Check its Search Console; it will likely show the same crawl failure.
 
+### Definitive evidence, 2026-12-21: the block is at the front proxy, not the site
+
+The sitemap is now served through PHP (`sitemap.php`, matching the aartisteelfurniture.com mechanism). Comparing the same URL from inside the server and from outside settles where the block lives:
+
+From the cPanel terminal (bypasses the front layer):
+
+```
+server: LiteSpeed
+x-powered-by: PHP/8.3.38
+content-type: application/xml; charset=utf-8
+```
+
+Body starts with `<?xml`. The site serves the sitemap perfectly.
+
+From outside:
+
+```
+server: nginx/1.31.9
+content-type: text/html
+content-security-policy: default-src 'none'; script-src 'nonce-...'
+cache-control: private, no-cache, no-store, must-revalidate, max-age=0
+```
+
+Body is the "One moment, please..." spinner.
+
+So the stack is an nginx front proxy in front of LiteSpeed. The bot-challenge fires at the nginx layer, before the request reaches LiteSpeed. No change on the site side, PHP or otherwise, can bypass it, because the request is answered before it arrives.
+
+This is also strong evidence for the host ticket: the site demonstrably serves the correct XML with the right content type, and the challenge is injected by their front layer. There is nothing on the site to fix.
+
 ### Update, 2026-12-21 later: the sitemap is publicly fetchable
 
 Fetching `https://itmaity.info/sitemap.xml` from a network outside the owner's connection returned the complete, valid XML: all 83 URLs, correct namespace and lastmod values, including every page added on 2026-12-07 and 2026-12-08.
 
-So the blanket-block theory is wrong. The site is fetchable, the file is correct, and the spinner seen from the owner's network was the bot-check challenging that specific IP, which is expected for an unverified client.
+So the blanket-block theory is wrong. The site is fetchable, the file is correct, and the spinner seen from the owner's network was the bot-check challenging that specific IP, which is expected for an unverified client. The challenge is intermittent and fingerprint based: some external clients pass it, some do not, and Google's fetchers are currently among those that do not.
 
 ### The refined diagnosis: XML file requests are challenged, HTML pages are not
 
