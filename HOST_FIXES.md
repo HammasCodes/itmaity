@@ -19,6 +19,8 @@ This is why Search Console shows `Couldn't fetch` and `Type: Unknown` for the si
 2. The spinner is the **Imunify360 bot WAF**. It is a separate product from ModSecurity, it runs at the server level, and it is managed by the host. There is no user toggle for it in cPanel, which is exactly why the domain does not appear in the ModSecurity list.
 3. Raise a host ticket now. This is not optional and it cannot be fixed from cPanel. Use the wording below.
 4. If the host exposes an Imunify360 interface in the cPanel sidebar, check it for a whitelist or a bot-protection setting for your account. Some hosts expose it, some do not.
+
+Confirmed on 2026-12-21: the user-level Imunify360 panel shows only four tabs, Malware Scanner, Email, Proactive Defense and CMS WAF. None of them control the bot-check interstitial. The captcha and browser-protection settings are admin-side only (WHM, Imunify360 dashboard), which is why this needs the host. Send the host a screenshot of that panel alongside the ticket, so they can see the account is on the user view and cannot change it.
 5. Verify with the curl below. The sitemap must return `<?xml` to the Googlebot user agent.
 6. Only then, in Search Console: remove the stale sitemap row, submit `sitemap.xml` once, and wait 24 to 48 hours. Do not resubmit repeatedly; each attempt adds another stale row.
 
