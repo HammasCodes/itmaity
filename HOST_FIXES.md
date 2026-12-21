@@ -15,18 +15,27 @@ This is why Search Console shows `Couldn't fetch` and `Type: Unknown` for the si
 
 ### Fix, in order
 
-1. cPanel > Security > ModSecurity: check the toggle for itmaity.info. If it is ON, turn it OFF, like on 2026-12-07.
-2. If the spinner persists while the toggle is OFF, the block is coming from a new WAF layer, not ModSecurity. The stack change to nginx means the host may have moved the account. Raise a ticket in these words:
+1. cPanel > Security > ModSecurity: check whether `itmaity.info` appears in the domain list at all. On 2026-12-21 the owner reported it does not appear, which confirms the challenge is **not** coming from cPanel ModSecurity. Skip the toggle; there is nothing to turn off there.
+2. The spinner is the **Imunify360 bot WAF**. It is a separate product from ModSecurity, it runs at the server level, and it is managed by the host. There is no user toggle for it in cPanel, which is exactly why the domain does not appear in the ModSecurity list.
+3. Raise a host ticket now. This is not optional and it cannot be fixed from cPanel. Use the wording below.
+4. If the host exposes an Imunify360 interface in the cPanel sidebar, check it for a whitelist or a bot-protection setting for your account. Some hosts expose it, some do not.
+5. Verify with the curl below. The sitemap must return `<?xml` to the Googlebot user agent.
+6. Only then, in Search Console: remove the stale sitemap row, submit `sitemap.xml` once, and wait 24 to 48 hours. Do not resubmit repeatedly; each attempt adds another stale row.
 
-> itmaity.info is a fully static website: no PHP, no login, no database, no admin panel, and no form handler. The contact method is a mailto link. There is nothing on this domain for a web attack to target, so the bot-check provides no security benefit here.
->
-> At the same time the bot-check interstitial ("One moment, please...") is being served to Googlebot and Google-InspectionTool for itmaity.info, returning HTTP 200 with an HTML spinner instead of the real content. Googlebot is therefore unable to crawl the site, and Search Console reports "Couldn't fetch" for the sitemap.
->
-> Please disable the bot-check for itmaity.info only, or allowlist verified bots and Google's published IP ranges for this domain. Do not disable it server-wide, and note that other domains on this account, which do run PHP, can keep their protection.
+### Host ticket wording
 
-The static-site point matters because it is the reason the host can approve this without risk. A shared server runs PHP for other domains on the same account, which is why the bot-check exists as a default; this domain simply does not use it.
-3. Verify with the curl below. The sitemap must return `<?xml` to the Googlebot user agent.
-4. Only then, in Search Console: remove the stale sitemap row, submit `sitemap.xml` once, and wait 24 to 48 hours. Do not resubmit repeatedly; each attempt adds another stale row.
+> Subject: Imunify360 bot protection is blocking Googlebot on itmaity.info and aartisteelfurniture.com
+>
+> Your server's bot-protection interstitial ("One moment, please...") is being served to Googlebot and Google-InspectionTool for itmaity.info and aartisteelfurniture.com. Both domains return HTTP 200 with an HTML spinner instead of the real content, so Google cannot crawl either site. Google Search Console reports "Couldn't fetch" for the sitemap of itmaity.info.
+>
+> itmaity.info is a fully static website: no PHP, no login, no database, no admin panel, and no form handler. There is nothing on it for a web attack to target, so the bot-check provides no security benefit there.
+>
+> Please whitelist verified bots (Googlebot, Bingbot) and Google's published IP ranges for these two domains, or disable the bot-check for them. Do not disable Imunify360 server-wide; other domains that run PHP can keep their protection.
+>
+> For verification, this request must return the real content and not the spinner:
+> `curl -s -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" https://itmaity.info/sitemap.xml | head -c 60`
+
+The static-site argument and the fact that two domains on the same account are affected make this an easy ticket for the host to action without weakening anything that matters.
 
 ### Verify
 
